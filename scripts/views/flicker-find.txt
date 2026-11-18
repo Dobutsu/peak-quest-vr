@@ -1,0 +1,13 @@
+# The user's flicker in the Airport (04.11, sp78): find the pose of their view (the palms, the grille panel, the chess
+# pieces, gate 7's sign) around where they stood (-8..-5, 2, 72..76)
+solo
+wait 8
+pose y000 -6 1.7 76 0 8
+pose y045 -6 1.7 76 45 8
+pose y090 -6 1.7 76 90 8
+pose y135 -6 1.7 76 135 8
+pose y180 -6 1.7 76 180 8
+pose y225 -6 1.7 76 225 8
+pose y270 -6 1.7 76 270 8
+pose y315 -6 1.7 76 315 8
+quit

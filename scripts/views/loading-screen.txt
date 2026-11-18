@@ -1,0 +1,8 @@
+# The loading screen from the Airport to a level, for both eyes' captures while it shows (work/scratch/loading-eyes.sh
+# watches logcat for the level's bundle check and captures every ~2 s): does the Airport show through, where does the
+# screen sit, what is in the frame that stays up while the level's scene activates (16.8 s on 17.11)
+solo
+wait 25
+level 102
+wait 20
+quit

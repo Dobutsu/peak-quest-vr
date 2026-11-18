@@ -1,0 +1,21 @@
+# The Roots' slowest point of Level_1: the creatures out of the level's root (QuestMovers, the default) against
+# the level as it is.
+solo
+level {level}
+time 12
+wait 25
+call PeakQuest.QuestSpaceWarp.Set True
+segment Tropics
+wait 6
+warp -11.6 236.3 255.8
+wait 5
+bench movers-on 8
+cpu movers-on 4
+call PeakQuest.QuestMovers.Set False
+wait 3
+bench movers-off 8
+call PeakQuest.QuestMovers.Set True
+wait 8
+bench movers-on-again 8
+transforms on 30
+quit

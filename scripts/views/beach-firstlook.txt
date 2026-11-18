@@ -1,0 +1,48 @@
+# The beach's first-look hitch (docs/next-session.md, item 3): 1-2 s of 130-160 ms GPU frames right after the
+# level test's warp from the spawn to beach-1 (Level_96, 104, 121, at random). Suspect: the game's ParticleCuller
+# (ParticleManager scans 3 a frame, Play() within 50 m of the character), so every particle system around a new
+# point starts at once after a warp. A/B in one load: warps between the beach's points with the manager on, then
+# the same warps with it off (the systems keep the state they had). A revisit telling apart: particles restart
+# (the hitch again) against first uses of shaders and textures (no hitch). `warp` waits 3 s itself; in lt7 the
+# GPU time peaked 4-5 s after the warp, about one full ParticleManager cycle. Read VrApi's App= per second in the logcat and
+# the benches' app_gpu_ms. Level 121 had the hitch in lt4 and lt5.
+solo
+level 121
+time 12
+wait 15
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+bench warmup 6
+# A: the game as it is
+warp 13.26 13.78 -326.42
+bench a-b1 4
+warp 5.61 11.06 -199.92
+bench a-b2 4
+warp 16.1 2.9 -373.9
+bench a-spawn 4
+warp 13.26 13.78 -326.42
+bench a-b1-again 4
+warp 5.61 11.06 -199.92
+bench a-b2-again 4
+wait 4
+# B: ParticleManager off at b2, then the same warps
+component ParticleManager off
+wait 2
+warp 13.26 13.78 -326.42
+bench b-b1 4
+warp 16.1 2.9 -373.9
+bench b-spawn 4
+warp 13.26 13.78 -326.42
+bench b-b1-again 4
+warp 5.61 11.06 -199.92
+bench b-b2 4
+component ParticleManager on
+wait 2
+# C: back on, one more far jump to see the hitch come back
+warp 16.1 2.9 -373.9
+bench c-spawn 4
+warp 13.26 13.78 -326.42
+bench c-b1 4
+# D: the level test's own route (the view sweeping up and down), its points seen before
+route beach 4 6
+quit

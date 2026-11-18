@@ -1,0 +1,18 @@
+# Performance benchmark for PEAK VR on Pico.
+# Each 'bench <name> <seconds>' writes <name>.bench.txt with frame times
+# (mean / p50 / p95 ms; frames per second = 1000 / mean).
+solo
+level 102
+time 12
+wait 15
+bench beach 15
+segment Tropics
+wait 8
+bench tropics 15
+segment Alpine
+wait 8
+bench alpine 15
+segment Caldera
+wait 8
+bench caldera 15
+quit

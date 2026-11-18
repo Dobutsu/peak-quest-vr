@@ -1,0 +1,24 @@
+# SpaceWarp's motion vectors in the player's own view (not pinned: PeakVR's rig follows the character) with the
+# headset still on a table: whatever colour the static world takes in Meta's overlay is the rig's motion. The overlay
+# is set from the host during the long wait (scripts/quest-asw-overlay.sh on), the benches recorded by
+# rec-benches.sh. Objects' pass on, off, then on with the view pinned (the rig's motion gone).
+solo
+wait 10
+call PeakQuest.QuestSpaceWarp.Set True
+call PeakQuest.QuestSpaceWarp.Passes True
+wait 45
+call PeakQuest.QuestSpaceWarp.Log
+bench mv-on 15
+call PeakQuest.QuestSpaceWarp.Log
+call PeakQuest.QuestSpaceWarp.Passes False
+wait 2
+call PeakQuest.QuestSpaceWarp.Log
+bench mv-off 15
+call PeakQuest.QuestSpaceWarp.Log
+call PeakQuest.QuestSpaceWarp.Passes True
+around airport 1 0
+bench mv-pinned 15 @airport-000
+call PeakQuest.QuestSpaceWarp.Log
+call PeakQuest.QuestSpaceWarp.Set False
+wait 3
+quit

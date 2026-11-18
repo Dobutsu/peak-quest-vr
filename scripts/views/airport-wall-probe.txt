@@ -1,0 +1,8 @@
+# sp55: are the mirror wall's bands drawn? close shots and the renderers in front of the shot
+solo
+wait 8
+pose near -19 2.5 85.8 270 0
+probe W/Peak_Standard 12
+scene near
+pose near-side -19 2.5 80 230 0
+quit

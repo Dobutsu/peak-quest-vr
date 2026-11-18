@@ -1,0 +1,22 @@
+# The Airport's flicker where the user stood when it was filmed (sp82, flicker4/5.mp4: the game's log puts the player
+# at -4 2 92 the whole time): four directions, each still (@x) and alternating every frame with a pose 10 cm and
+# 2 degrees off (@x/x2). Eyes recorded per bench (rec-benches), counted by scripts/flicker_ab.py
+solo
+wait 10
+pose y0 -4 1.7 92 0 8
+pose y0b -3.9 1.7 92 2 8
+pose y90 -4 1.7 92 90 8
+pose y90b -3.9 1.7 92 92 8
+pose y180 -4 1.7 92 180 8
+pose y180b -3.9 1.7 92 182 8
+pose y270 -4 1.7 92 270 8
+pose y270b -3.9 1.7 92 272 8
+bench s0 7 @y0
+bench ab0 7 @y0/y0b
+bench s90 7 @y90
+bench ab90 7 @y90/y90b
+bench s180 7 @y180
+bench ab180 7 @y180/y180b
+bench s270 7 @y270
+bench ab270 7 @y270/y270b
+quit

@@ -1,0 +1,90 @@
+# The grille panel (and the palm, the chess pieces?) drops out of the frame for single frames (sp79-mm: one shot of
+# six shows the wall behind it): which culling. 15 shots of the same pose per variant, counted by flicker-count
+solo
+wait 10
+pose base-00 -6.5 1.7 73.5 20 10
+pose base-01 -6.5 1.7 73.5 20 10
+pose base-02 -6.5 1.7 73.5 20 10
+pose base-03 -6.5 1.7 73.5 20 10
+pose base-04 -6.5 1.7 73.5 20 10
+pose base-05 -6.5 1.7 73.5 20 10
+pose base-06 -6.5 1.7 73.5 20 10
+pose base-07 -6.5 1.7 73.5 20 10
+pose base-08 -6.5 1.7 73.5 20 10
+pose base-09 -6.5 1.7 73.5 20 10
+pose base-10 -6.5 1.7 73.5 20 10
+pose base-11 -6.5 1.7 73.5 20 10
+pose base-12 -6.5 1.7 73.5 20 10
+pose base-13 -6.5 1.7 73.5 20 10
+pose base-14 -6.5 1.7 73.5 20 10
+occlusion off
+wait 3
+pose nocc-00 -6.5 1.7 73.5 20 10
+pose nocc-01 -6.5 1.7 73.5 20 10
+pose nocc-02 -6.5 1.7 73.5 20 10
+pose nocc-03 -6.5 1.7 73.5 20 10
+pose nocc-04 -6.5 1.7 73.5 20 10
+pose nocc-05 -6.5 1.7 73.5 20 10
+pose nocc-06 -6.5 1.7 73.5 20 10
+pose nocc-07 -6.5 1.7 73.5 20 10
+pose nocc-08 -6.5 1.7 73.5 20 10
+pose nocc-09 -6.5 1.7 73.5 20 10
+pose nocc-10 -6.5 1.7 73.5 20 10
+pose nocc-11 -6.5 1.7 73.5 20 10
+pose nocc-12 -6.5 1.7 73.5 20 10
+pose nocc-13 -6.5 1.7 73.5 20 10
+pose nocc-14 -6.5 1.7 73.5 20 10
+call PeakQuest.QuestPerformance.ResidentDrawer off
+wait 3
+pose nodrawer-00 -6.5 1.7 73.5 20 10
+pose nodrawer-01 -6.5 1.7 73.5 20 10
+pose nodrawer-02 -6.5 1.7 73.5 20 10
+pose nodrawer-03 -6.5 1.7 73.5 20 10
+pose nodrawer-04 -6.5 1.7 73.5 20 10
+pose nodrawer-05 -6.5 1.7 73.5 20 10
+pose nodrawer-06 -6.5 1.7 73.5 20 10
+pose nodrawer-07 -6.5 1.7 73.5 20 10
+pose nodrawer-08 -6.5 1.7 73.5 20 10
+pose nodrawer-09 -6.5 1.7 73.5 20 10
+pose nodrawer-10 -6.5 1.7 73.5 20 10
+pose nodrawer-11 -6.5 1.7 73.5 20 10
+pose nodrawer-12 -6.5 1.7 73.5 20 10
+pose nodrawer-13 -6.5 1.7 73.5 20 10
+pose nodrawer-14 -6.5 1.7 73.5 20 10
+call PeakQuest.QuestPerformance.ResidentDrawer on
+call PeakQuest.QuestPerformance.SmallMesh 0
+wait 3
+pose nosmall-00 -6.5 1.7 73.5 20 10
+pose nosmall-01 -6.5 1.7 73.5 20 10
+pose nosmall-02 -6.5 1.7 73.5 20 10
+pose nosmall-03 -6.5 1.7 73.5 20 10
+pose nosmall-04 -6.5 1.7 73.5 20 10
+pose nosmall-05 -6.5 1.7 73.5 20 10
+pose nosmall-06 -6.5 1.7 73.5 20 10
+pose nosmall-07 -6.5 1.7 73.5 20 10
+pose nosmall-08 -6.5 1.7 73.5 20 10
+pose nosmall-09 -6.5 1.7 73.5 20 10
+pose nosmall-10 -6.5 1.7 73.5 20 10
+pose nosmall-11 -6.5 1.7 73.5 20 10
+pose nosmall-12 -6.5 1.7 73.5 20 10
+pose nosmall-13 -6.5 1.7 73.5 20 10
+pose nosmall-14 -6.5 1.7 73.5 20 10
+call PeakQuest.QuestPerformance.SmallMesh 0.5
+occlusion main
+wait 3
+pose base2-00 -6.5 1.7 73.5 20 10
+pose base2-01 -6.5 1.7 73.5 20 10
+pose base2-02 -6.5 1.7 73.5 20 10
+pose base2-03 -6.5 1.7 73.5 20 10
+pose base2-04 -6.5 1.7 73.5 20 10
+pose base2-05 -6.5 1.7 73.5 20 10
+pose base2-06 -6.5 1.7 73.5 20 10
+pose base2-07 -6.5 1.7 73.5 20 10
+pose base2-08 -6.5 1.7 73.5 20 10
+pose base2-09 -6.5 1.7 73.5 20 10
+pose base2-10 -6.5 1.7 73.5 20 10
+pose base2-11 -6.5 1.7 73.5 20 10
+pose base2-12 -6.5 1.7 73.5 20 10
+pose base2-13 -6.5 1.7 73.5 20 10
+pose base2-14 -6.5 1.7 73.5 20 10
+quit

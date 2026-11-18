@@ -1,0 +1,34 @@
+PEAK Quest Builder - third-party software
+=========================================
+
+Inside PeakQuestBuilder.exe
+- .NET runtime, System.Collections.Immutable (MIT) - https://github.com/dotnet/runtime
+- Avalonia (MIT) - https://github.com/AvaloniaUI/Avalonia
+- CommunityToolkit.Mvvm (MIT) - https://github.com/CommunityToolkit/dotnet
+- HarmonyX (MIT) - https://github.com/BepInEx/HarmonyX
+- MonoMod (MIT) - https://github.com/MonoMod/MonoMod
+- Mono.Cecil (MIT) - https://github.com/jbevain/cecil
+- PeakVR by Andrey04o, with the port's patches (GPL-3.0) - https://github.com/Andrey04o/PeakVR
+- SteamKit2 2.5.0 (LGPL-2.1) - https://github.com/SteamRE/SteamKit
+- protobuf-net (Apache-2.0) - https://github.com/protobuf-net/protobuf-net
+- libopus 1.5.2 (BSD-3-Clause) - https://opus-codec.org
+- SPIRV-Cross (Apache-2.0) - https://github.com/KhronosGroup/SPIRV-Cross
+- smol-v (MIT) - https://github.com/aras-p/smol-v
+The license texts are in the kit the builder unpacks into its working folder (kit\<version>\licenses).
+
+Downloaded by the builder from their publishers (not included; their own licenses apply)
+- Unity Hub and Unity 6000.3.15f1 with Android Build Support - Unity's terms: https://unity.com/legal
+- Android SDK and NDK (via Unity Hub) - https://developer.android.com/studio/terms
+- AssetRipper 2.0.0 (GPL-3.0) - https://github.com/AssetRipper/AssetRipper
+- uv and a Python 3.13 build (MIT/Apache-2.0; PSF license) - https://github.com/astral-sh/uv
+- Python packages: UnityPy (MIT), astc-encoder-py (Apache-2.0), dnfile (MIT), certifi (MPL-2.0) and their
+  dependencies
+- PeakVR 1.6.0 release (GPL-3.0; its RuntimeDeps and asset bundle) - https://thunderstore.io/c/peak/p/Andrey04o/PeakVR/
+- BepInExPack_PEAK 5.4.75301 (LGPL-2.1) - https://thunderstore.io/c/peak/p/BepInEx/BepInExPack_PEAK/
+- NuGet packages PeakVR builds against: BepInEx.BaseLib, BepInEx.Core (LGPL-2.1), PEAKLib.Core, PEAKLib.UI,
+  MonoDetour
+- Unity packages from packages.unity.com (Unity Companion License)
+
+PEAK is a game by Aggro Crab and Landfall. This builder is a fan project, not affiliated with them, Valve, Meta or
+Unity. It contains no part of the game: the game's files come from the player's own copy and stay on the player's
+computer.

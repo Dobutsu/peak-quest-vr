@@ -1,0 +1,32 @@
+# The Airport's flicker with the GPU Resident Drawer on, sixth offline attempt: the drawer's instance list changing
+# every frame. Still, alternating, wiggled and sweeping views at the filmed spot (-4 1.7 92) showed none (05.11-06.11);
+# a real play differs by tracked hands and controllers coming and going, held items, the booth's cards: renderers
+# enabled, disabled, created and destroyed while the view is drawn. churn does that to renderers behind the camera
+# (the view itself does not change). Eyes recorded per bench (rec-benches), spikes counted by flicker_spikes.py.
+# The sweep is narrow (yaw 30..50) so that what churns stays out of view. The last benches take every mesh renderer
+# out of the drawer (DrawerExclude *): the Airport's cost without it, and whether a reproduced flicker goes.
+solo
+wait 10
+pose s0 -4 1.7 92 30 8
+pose s1 -4 1.7 92 50 8
+pose w1 -4 1.7 92 40 8
+bench still 10 @w1
+churn * 300 toggle
+bench toggle 12 @w1
+bench toggle-yaw 13 @s0~s1
+churn -
+churn * 300 clone
+bench clone 12 @w1
+bench clone-yaw 13 @s0~s1
+churn -
+bench still2 10 @w1
+call PeakQuest.QuestPerformance.DrawerExclude *
+wait 2
+bench excl 10 @w1
+churn * 300 clone
+bench excl-clone 12 @w1
+churn -
+call PeakQuest.QuestPerformance.DrawerInclude *
+wait 2
+bench still3 10 @w1
+quit

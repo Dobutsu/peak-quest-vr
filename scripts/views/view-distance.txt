@@ -1,0 +1,19 @@
+# The menu's View Distance setting switched from a script (PeakVR's setting itself, as the menu changes it):
+# each change must log 'far clip <m>' within a second. Level 100's beach; the setting is put back to 250 m.
+solo
+level 100
+time 12
+wait 15
+bench v250 6
+call PeakQuest.QuestPerformance.PeakVr ViewDistance 400_m
+wait 4
+bench v400 6
+call PeakQuest.QuestPerformance.PeakVr ViewDistance 1000_m
+wait 4
+bench v1000 6
+call PeakQuest.QuestPerformance.PeakVr ViewDistance 600_m
+wait 4
+bench v600 6
+call PeakQuest.QuestPerformance.PeakVr ViewDistance 250_m
+wait 4
+bench v250 6

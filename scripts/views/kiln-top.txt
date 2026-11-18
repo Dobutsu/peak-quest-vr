@@ -1,0 +1,21 @@
+# The Kiln's upper part, where the user's sp45 play ran at 15-21 fps at 72 Hz (Level_90, 02.11): what it draws
+solo
+level 90
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+segment TheKiln
+wait 8
+around kcamp 4 0
+bench kcamp 8 @kcamp-000
+warp 31 1192 2103
+wait 5
+around kmid 4 0
+bench kmid 8 @kmid-000
+bench kmid-90 8 @kmid-090
+warp 18 1229 2241
+wait 5
+around ktop 4 0
+bench ktop 8 @ktop-000
+bench ktop-90 8 @ktop-090
+quit

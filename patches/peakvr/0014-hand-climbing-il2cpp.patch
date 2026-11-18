@@ -1,0 +1,42 @@
+--- a/src/PeakVR/VRHandClimb.cs	2026-11-17 01:00:50
++++ b/src/PeakVR/VRHandClimb.cs	2026-11-17 01:00:50
+@@ -151,8 +151,10 @@
+     private static readonly Collider[] Overlaps = new Collider[16];
+     private static readonly List<MeshRenderer> HandleRenderers = new();
+ 
+-    private static readonly AccessTools.FieldRef<CharacterVineClimbing, float> AttachVel =
+-        AccessTools.FieldRefAccess<CharacterVineClimbing, float>("attachVel");
++    // Plain reflection, not AccessTools.FieldRefAccess: that one emits a DynamicMethod, which IL2CPP (the Quest
++    // build) cannot run, and its failure in this static constructor broke every hand climbing patch
++    private static readonly System.Reflection.FieldInfo AttachVel = AccessTools.Field(typeof(CharacterVineClimbing), "attachVel");
++    private static readonly object ZeroVelocity = 0f;
+ 
+     private const float MoveSoundDistance = 0.45f;
+ 
+@@ -297,7 +299,7 @@
+             hand.IsVine = true;
+             hand.Vine = vine;
+             percent = Mathf.Clamp(percent, VinePercentMin, VinePercentMax);
+-            AttachVel(c.refs.vineClimbing) = 0f;
++            AttachVel?.SetValue(c.refs.vineClimbing, ZeroVelocity);
+         }
+         hand.Percent = percent;
+         hand.Normal = Vector3.zero;
+@@ -446,7 +448,7 @@
+         {
+             c.refs.view.RPC("GrabVineRpc", RpcTarget.All, objectView, hand.Vine.GetIndexFromPercentage(hand.Percent));
+             data.vinePercent = Mathf.Clamp(hand.Percent, VinePercentMin, VinePercentMax);
+-            AttachVel(c.refs.vineClimbing) = 0f;
++            AttachVel?.SetValue(c.refs.vineClimbing, ZeroVelocity);
+         }
+         else
+             objectView.RPC("RPCA_Hang", RpcTarget.All, c.refs.view);
+@@ -1194,7 +1196,7 @@
+             return;
+ 
+         CharacterVineClimbing vineClimbing = c.refs.vineClimbing;
+-        AttachVel(vineClimbing) = 0f;
++        AttachVel?.SetValue(vineClimbing, ZeroVelocity);
+ 
+         float dt = Time.fixedDeltaTime;
+         Vector3 torso = c.TorsoPos();

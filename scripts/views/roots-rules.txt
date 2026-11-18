@@ -1,0 +1,22 @@
+# Level 100's forest (Roots), the character inside it: the main thread with the hiding rules on, off and on
+# again (marker 'PeakQuest detail cull'), far plane as the menu setting leaves it (250 m).
+solo
+level 100
+time 12
+wait 15
+segment Tropics
+wait 6
+warp 0.4 294.2 332.0
+wait 6
+cpu on 8
+bench on 6
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 6
+cpu off 8
+bench off 6
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+cpu on2 8
+bench on2 6

@@ -1,0 +1,38 @@
+# The Kiln's campfire (Campfire-Kiln at -1.5 861 1959; the user's play there at 28-39 fps): where its GPU time goes.
+# (segment Caldera then warp did not take: warpto found the Caldera's campfire at -2.8 867 1217, 15 ms, sp52)
+solo
+level 90
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+segment TheKiln
+wait 8
+warp -1 862 1950
+wait 6
+warpto camp Campfire 0 5
+scene camp
+bench warm 6 @camp
+bench base 6 @camp
+call PeakQuest.QuestPerformance.FarClip 80
+wait 2
+bench far80 6 @camp
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.ShaderOff Particle false
+wait 2
+bench noparticles 6 @camp
+call PeakQuest.QuestPerformance.ShaderOff Particle true
+call PeakQuest.QuestPerformance.ShaderOff Fog false
+wait 2
+bench nofog 6 @camp
+call PeakQuest.QuestPerformance.ShaderOff Fog true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock false
+wait 2
+bench norock 6 @camp
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock true
+call PeakQuest.QuestPerformance.Scale 0.5
+wait 2
+bench half-res 6 @camp
+call PeakQuest.QuestPerformance.Scale 1
+wait 2
+bench base2 6 @camp
+quit

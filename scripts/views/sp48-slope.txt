@@ -1,0 +1,46 @@
+# sp48: the volcano's slope (31 1192 2103) with the cloud rings off (the default from sp48) against on, then
+# where the rest of its GPU time goes
+solo
+level 90
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+segment TheKiln
+wait 8
+warp 31 1192 2103
+wait 8
+pose k 31 1193.6 2103 0 0
+pose k-side 31 1193.6 2103 90 0
+bench off 6 @k
+call PeakQuest.QuestPerformance.CloudRings True
+wait 12
+pose k-rings 31 1193.6 2103 0 0
+bench rings 6 @k
+call PeakQuest.QuestPerformance.CloudRings False
+wait 3
+bench off2 6 @k
+call PeakQuest.QuestPerformance.Scale 0.5
+wait 2
+bench half-res 6 @k
+call PeakQuest.QuestPerformance.Scale 1
+call PeakQuest.QuestPerformance.Shadows 0
+wait 2
+bench noshadow 6 @k
+call PeakQuest.QuestPerformance.Shadows 60
+call PeakQuest.QuestPerformance.FarClip 80
+wait 2
+bench far80 6 @k
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.ShaderOff Particles false
+wait 2
+pose k-noparticles 31 1193.6 2103 0 0
+bench noparticles 6 @k
+call PeakQuest.QuestPerformance.ShaderOff Particles true
+call PeakQuest.QuestPerformance.ShaderOff Sky false
+wait 2
+pose k-nosky 31 1193.6 2103 0 0
+bench nosky 6 @k
+call PeakQuest.QuestPerformance.ShaderOff Sky true
+wait 2
+bench off3 6 @k
+quit

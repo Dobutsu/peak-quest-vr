@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- Starts PeakVR without BepInEx's preloader/chainloader, in the Quest build where its patches are baked in -->
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <Nullable>disable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <RootNamespace>PeakVR.Bootstrap</RootNamespace>
+        <GameManaged Condition="'$(GameManaged)' == ''">$(MSBuildThisFileDirectory)../../work/game/PEAK_Data/Managed</GameManaged>
+        <BepInExCore Condition="'$(BepInExCore)' == ''">$(MSBuildThisFileDirectory)../../work/downloads/BepInExPack_PEAK/BepInEx/core</BepInExCore>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Reference Include="UnityEngine.CoreModule">
+            <HintPath>$(GameManaged)/UnityEngine.CoreModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+<!-- SteamMenu: the game's main menu and modal (Assembly-CSharp becomes PEAK.Game in make-project.sh) -->
+        <Reference Include="Assembly-CSharp">
+            <HintPath>$(GameManaged)/Assembly-CSharp.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="Zorro.UI.Runtime">
+            <HintPath>$(GameManaged)/Zorro.UI.Runtime.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="Unity.TextMeshPro">
+            <HintPath>$(GameManaged)/Unity.TextMeshPro.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.UI">
+            <HintPath>$(GameManaged)/UnityEngine.UI.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.UIModule">
+            <HintPath>$(GameManaged)/UnityEngine.UIModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.AndroidJNIModule">
+            <HintPath>$(GameManaged)/UnityEngine.AndroidJNIModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="Zorro.Core.Runtime">
+            <HintPath>$(GameManaged)/Zorro.Core.Runtime.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.TextRenderingModule">
+            <HintPath>$(GameManaged)/UnityEngine.TextRenderingModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="BepInEx">
+            <HintPath>$(BepInExCore)/BepInEx.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- SteamSetup: the Steamworks.NET stand-in, copied into the project by make-project.sh -->
+        <ProjectReference Include="../SteamShim/SteamShim.csproj" Private="false" />
+    </ItemGroup>
+
+</Project>

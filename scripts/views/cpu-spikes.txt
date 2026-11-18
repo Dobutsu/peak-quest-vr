@@ -1,0 +1,22 @@
+# The main thread's slow frames in the levels (sp89, 09.11: on the beach, in Tropics and at the Peak the main
+# thread's median frame is 14-21 ms and its p95 35-46 ms, while the Airport's p95 is 13.6; about three frames a second
+# take twice as long, and under Application SpaceWarp those are the frames that miss the 27.8 ms slot). cpu's "slow
+# frames" section: which markers are longer in them. Twice at each place.
+solo
+wait 10
+around airport 8 0
+bench ap 6 @airport-000
+cpu ap 6
+level 79
+time 12
+wait 15
+around beach 8 0
+bench beach 6 @beach-000
+cpu beach 8
+cpu beach2 8
+segment Peak
+around peak 4 0
+bench peak 6 @peak-000
+cpu peak 8
+cpu peak2 8
+quit

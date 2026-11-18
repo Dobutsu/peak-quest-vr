@@ -1,0 +1,78 @@
+# Tropics at a 1000 m far plane, still views: where the 140 ms frames of the sweeping benches are (5 % of the
+# frames; the median stays at 30 ms) and what takes them away. The simple rock fragment (RockFar) gave nothing
+# (run quest-asw12-tropics-rock), render scale 0.7 and the rocks off did (quest-asw11-tropics-bisect).
+call PeakQuest.QuestFarProxies.SetFar 0
+call PeakQuest.QuestFarProxies.Merge False
+solo
+level 79
+time 12
+wait 15
+segment Tropics
+around tropics 8 0
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 6
+bench d000-far250 6 @tropics-000
+bench d045-far250 6 @tropics-045
+bench d090-far250 6 @tropics-090
+bench d135-far250 6 @tropics-135
+bench d180-far250 6 @tropics-180
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+bench d000-far1000 6 @tropics-000
+bench d045-far1000 6 @tropics-045
+bench d090-far1000 6 @tropics-090
+bench d135-far1000 6 @tropics-135
+bench d180-far1000 6 @tropics-180
+around tropics 2 0
+scene far1000
+call PeakQuest.QuestPerformance.FarClip 400
+wait 4
+bench d000-far400 6 @tropics-000
+bench d045-far400 6 @tropics-045
+call PeakQuest.QuestPerformance.FarClip 600
+wait 4
+bench d000-far600 6 @tropics-000
+bench d045-far600 6 @tropics-045
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.LodBias 0.2
+wait 4
+bench d000-lod02 6 @tropics-000
+bench d045-lod02 6 @tropics-045
+call PeakQuest.QuestPerformance.LodBias 0.4
+call PeakQuest.QuestPerformance.SmallMesh 2
+wait 4
+bench d000-smallmesh2 6 @tropics-000
+bench d045-smallmesh2 6 @tropics-045
+call PeakQuest.QuestPerformance.SmallMesh 0.5
+call PeakQuest.QuestPerformance.Scale 0.7
+wait 4
+bench d000-scale07 6 @tropics-000
+bench d045-scale07 6 @tropics-045
+call PeakQuest.QuestPerformance.Scale 0.85
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock false
+wait 4
+bench d000-norock 6 @tropics-000
+bench d045-norock 6 @tropics-045
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock true
+call PeakQuest.QuestPerformance.SmallRadius 40
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 4
+bench d000-small40 6 @tropics-000
+bench d045-small40 6 @tropics-045
+call PeakQuest.QuestPerformance.SmallRadius 10
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 4
+bench d000-far1000b 6 @tropics-000
+bench d045-far1000b 6 @tropics-045
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 6
+bench d000-far250b 6 @tropics-000
+bench d045-far250b 6 @tropics-045

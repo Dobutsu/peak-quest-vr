@@ -1,0 +1,22 @@
+# Level 100's forest (Roots): what the physics works on with the character inside it, against the beach of the
+# same level (bodies-*.txt: counters, rigidbodies by kind, moved colliders), with the main thread's markers.
+solo
+level 100
+time 12
+wait 15
+bodies beach 3
+cpu beach 6
+segment Tropics
+wait 6
+bodies roots-start 3
+warp -14.0 238.5 220.6
+wait 8
+bodies roots-a 3
+cpu roots-a 6
+warp 0.4 294.2 332.0
+wait 8
+bodies roots-b 3
+cpu roots-b 6
+wait 15
+bodies roots-b2 3
+cpu roots-b2 6

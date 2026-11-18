@@ -1,0 +1,33 @@
+# E3: Alpine r5 (Level_91, -44 545 898): the ice rocks cost ~15 ms of fragments (Scale 0.7: -10 ms) and neither
+# their shader (W/Peak_Standard costs the same) nor overdraw (a depth prepass of them: +6-12 ms) explains it. Their
+# triangles (LOD0 of 7-9k at 10-60 m, ~1M in the view): the LOD bias and MSAA, interleaved with the base
+solo
+level 91
+time 12
+wait 15
+segment Alpine
+wait 10
+warp -44 545 898
+wait 8
+pose r5 -44 546.6 898 345 0
+bench warm 6 @r5
+bench base 8 @r5
+call PeakQuest.QuestPerformance.LodBias 0.2
+wait 3
+pose r5-lod02 -44 546.6 898 345 0
+scene r5-lod02
+bench lod02 8 @r5
+call PeakQuest.QuestPerformance.LodBias 0.1
+wait 3
+pose r5-lod01 -44 546.6 898 345 0
+bench lod01 8 @r5
+call PeakQuest.QuestPerformance.LodBias 0.4
+wait 3
+bench base2 8 @r5
+call PeakQuest.QuestPerformance.Msaa 1
+wait 3
+bench msaa1 8 @r5
+call PeakQuest.QuestPerformance.Msaa 4
+wait 3
+bench base3 8 @r5
+quit

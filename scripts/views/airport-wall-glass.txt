@@ -1,0 +1,15 @@
+# sp56: the milky veil over the Airport's former mirror wall: which glass is it
+solo
+wait 8
+pose near -19 2.5 85.8 270 0
+pose near-side -19 2.5 80 230 0
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Glass false
+wait 1
+pose near-nopeakglass -19 2.5 85.8 270 0
+pose near-side-nopeakglass -19 2.5 80 230 0
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Glass true
+call PeakQuest.QuestPerformance.ShaderOff Pipeline/Lit false
+wait 1
+pose near-nolit -19 2.5 85.8 270 0
+pose near-side-nolit -19 2.5 80 230 0
+quit

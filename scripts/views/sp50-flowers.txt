@@ -1,0 +1,46 @@
+# sp50: the wildflowers drawn by QuestFlowers within FlowersFar of the camera (40 by default) against the game's
+# own drawing (-1) and 25/60 m, on the slope (31 1192 2103) and at two spots of the user's play further up
+solo
+level 90
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+segment TheKiln
+wait 8
+warp 31 1192 2103
+wait 8
+pose k 31 1193.6 2103 0 0
+bench warm 6 @k
+bench far40 6 @k
+call PeakQuest.QuestPerformance.FlowersFar -1
+wait 2
+pose k-game 31 1193.6 2103 0 0
+bench game 6 @k
+call PeakQuest.QuestPerformance.FlowersFar 60
+wait 2
+pose k-far60 31 1193.6 2103 0 0
+bench far60 6 @k
+call PeakQuest.QuestPerformance.FlowersFar 25
+wait 2
+pose k-far25 31 1193.6 2103 0 0
+bench far25 6 @k
+call PeakQuest.QuestPerformance.FlowersFar 40
+wait 2
+bench far40b 6 @k
+warp 7 1189 2136
+wait 5
+pose u1 7 1190.6 2136 0 0
+bench u1 6 @u1
+call PeakQuest.QuestPerformance.FlowersFar -1
+wait 2
+bench u1-game 6 @u1
+call PeakQuest.QuestPerformance.FlowersFar 40
+warp 42 1182 2049
+wait 5
+pose u2 42 1183.6 2049 0 0
+bench u2 6 @u2
+call PeakQuest.QuestPerformance.FlowersFar -1
+wait 2
+bench u2-game 6 @u2
+call PeakQuest.QuestPerformance.FlowersFar 40
+quit

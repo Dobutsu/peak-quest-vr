@@ -1,0 +1,25 @@
+# The main thread's slow frame every 15 frames in the levels (sp91: +14 ms in the scripts' Update, +4 in LateUpdate,
+# +2 in coroutines, +1 in beginCameraRendering, exactly at every 15th frame). The port has two pieces of code with
+# that period: the Steam menu's search for the main menu (PeakVR.Bootstrap.SteamMenu.Update: FindObjectOfType every
+# 15 frames once the menu is gone) and QuestPerformance's read of the edge detection's opacity. One taken away at
+# a time, on the beach.
+solo
+wait 10
+level 79
+time 12
+wait 15
+around beach 8 0
+bench base 6 @beach-000
+cpu base 6
+component SteamMenu off
+bench nosteam 6 @beach-000
+cpu nosteam 6
+set PeakQuest.QuestPerformance.EdgeCheckEvery 0
+bench noedge 6 @beach-000
+cpu noedge 6
+component SteamMenu on
+bench steamback 6 @beach-000
+cpu steamback 6
+set PeakQuest.QuestPerformance.EdgeCheckEvery 15
+bench base2 6 @beach-000
+quit

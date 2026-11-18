@@ -1,0 +1,9 @@
+# Start-up and loading only (docs/next-session.md item 6): the game's own log has the [hitch] lines of the first
+# frame (garbage collections), the main menu's foliage scan, the Airport and a level's activation; compare builds
+# with scripts/quest-logs.sh. Level 121 as in beach-firstlook.txt
+solo
+level 121
+time 12
+wait 15
+bench settled 6
+quit

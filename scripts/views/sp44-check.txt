@@ -1,0 +1,28 @@
+# sp44: the photo booth's screen in the on-tile frame with MSAA 4x (sp43: black, 1 fps inside the booth), shots
+# held as built, the Kiln's vines with VineFar 120 against all of them
+solo
+wait 8
+warp -25.5 1.8 96.5
+wait 3
+pose booth -26.4 3.4 98.6 180 0
+bench eyes-booth 15 @booth
+level 79
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+pose beach-000 15.949 3.566 -373.628 0.0 0.0
+bench beach 8 @beach-000
+segment Tropics
+wait 5
+pose t0 -11.029 286.979 101.746 0.0 0.0
+bench tropics 8 @t0
+segment TheKiln
+wait 5
+around kiln 4 0
+bench kiln 8 @kiln-000
+call PeakQuest.QuestPerformance.VineFar 0
+wait 3
+around kiln-allvines 4 0
+bench kiln-allvines 8 @kiln-000
+call PeakQuest.QuestPerformance.VineFar 120
+quit

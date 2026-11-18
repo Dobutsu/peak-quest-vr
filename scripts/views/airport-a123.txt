@@ -1,0 +1,55 @@
+# Tasks A1-A3 (04.11, the user's look at the PC): the Airport's walls lost their tile grout and the floor's blue tiles
+# barely show. Suspects: texture quality Low (mip limit 3: the 1024 masks at 128), no shadows (the hall fully sunlit),
+# HDR off (LDR clips before the tone mapping). The PC shoots at mip limit 0, shadows 150 m, HDR on. Same poses as
+# pc-biomes' airport-000/270 plus the wall and the floor, each variant after the base; HDR last (it changes the
+# frame's format), then the photo booth (A3: the strip shown in the room and saved to Pictures/PEAK).
+solo
+time 12
+wait 8
+pose a-000 -9.468 2.526 50.449 0 0
+pose a-270 -9.468 2.526 50.449 270 0
+pose wall-far -2 1.6 70 290 0
+pose floor -9.468 2.526 50.449 0 50
+bench base 6 @a-000
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 1
+wait 4
+pose a-000-t1 -9.468 2.526 50.449 0 0
+pose a-270-t1 -9.468 2.526 50.449 270 0
+pose wall-far-t1 -2 1.6 70 290 0
+pose floor-t1 -9.468 2.526 50.449 0 50
+bench t1 6 @a-000
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 0
+wait 4
+pose a-000-t0 -9.468 2.526 50.449 0 0
+pose a-270-t0 -9.468 2.526 50.449 270 0
+pose wall-far-t0 -2 1.6 70 290 0
+pose floor-t0 -9.468 2.526 50.449 0 50
+bench t0 6 @a-000
+call PeakQuest.QuestPerformance.Shadows 75
+wait 2
+pose a-000-t0s -9.468 2.526 50.449 0 0
+pose a-270-t0s -9.468 2.526 50.449 270 0
+pose wall-far-t0s -2 1.6 70 290 0
+pose floor-t0s -9.468 2.526 50.449 0 50
+bench t0s 6 @a-000
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 3
+wait 4
+pose a-000-t3s -9.468 2.526 50.449 0 0
+pose a-270-t3s -9.468 2.526 50.449 270 0
+pose wall-far-t3s -2 1.6 70 290 0
+pose floor-t3s -9.468 2.526 50.449 0 50
+bench t3s 6 @a-000
+call PeakQuest.QuestPerformance.Shadows 0
+wait 2
+bench base2 6 @a-000
+call PeakQuest.QuestPhotobooth.Take
+wait 24
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 0
+call PeakQuest.QuestPerformance.Hdr True
+wait 3
+pose a-000-t0h -9.468 2.526 50.449 0 0
+pose a-270-t0h -9.468 2.526 50.449 270 0
+pose wall-far-t0h -2 1.6 70 290 0
+pose floor-t0h -9.468 2.526 50.449 0 50
+bench t0h 6 @a-000
+quit

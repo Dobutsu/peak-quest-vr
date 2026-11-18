@@ -1,0 +1,55 @@
+# What the Tropics slot's GPU time (24-29 ms of the 27.8 ms SpaceWarp slot, Level_102) is made of, and whether the
+# Roots' rule (small things and foliage to 100 m, QuestBiome) helps there. Pinned views at the route's first points,
+# each change benched against a base before and after it. docs/level-tests.md
+solo
+level 102
+time 12
+wait 15
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+segment Tropics
+wait 8
+bench warmup 6
+pose a -11.4 275.8 141.6 270 0
+bench a-base 6
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD False
+bench a-nofoliage 6
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD True
+call PeakQuest.QuestPerformance.ShaderOff W/Vine False
+bench a-novine 6
+call PeakQuest.QuestPerformance.ShaderOff W/Vine True
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock False
+bench a-norock 6
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock True
+call PeakQuest.QuestPerformance.ShaderOff Particle False
+bench a-noparticles 6
+call PeakQuest.QuestPerformance.ShaderOff Particle True
+bench a-base2 6
+call PeakQuest.QuestPerformance.FoliageFar 100
+call PeakQuest.QuestPerformance.SmallFar 100
+wait 3
+bench a-far100 6
+call PeakQuest.QuestPerformance.FoliageFar 150
+call PeakQuest.QuestPerformance.SmallFar 150
+wait 3
+bench a-far150 6
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 3
+bench a-base3 6
+call PeakQuest.QuestPerformance.Scale 0.75
+wait 2
+bench a-scale75 6
+call PeakQuest.QuestPerformance.Scale 0.85
+wait 2
+pose b -12.0 216.8 254.6 180 0
+bench b-base 6
+call PeakQuest.QuestPerformance.FoliageFar 100
+call PeakQuest.QuestPerformance.SmallFar 100
+wait 3
+bench b-far100 6
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 3
+bench b-base2 6
+quit

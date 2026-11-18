@@ -1,0 +1,21 @@
+<!-- IL2CPP's linker keeps what the scenes reference; nothing references the bootstrap (it runs via
+     RuntimeInitializeOnLoadMethod), and PeakVR reaches XR types through reflection and ScriptableObject.CreateInstance -->
+<linker>
+  <assembly fullname="PeakVR.Bootstrap" preserve="all"/>
+  <assembly fullname="com.andrey04o.PeakVR" preserve="all"/>
+  <assembly fullname="BepInEx" preserve="all"/>
+  <!-- its menu hooks are called by reflection (patches/peakvr/0004) -->
+  <assembly fullname="com.github.PEAKModding.PEAKLib.UI" preserve="all"/>
+  <assembly fullname="Unity.XR.Interaction.Toolkit" preserve="all"/>
+  <assembly fullname="Unity.XR.OpenXR" preserve="all"/>
+  <assembly fullname="Unity.XR.Management" preserve="all"/>
+  <assembly fullname="Unity.XR.CoreUtils" preserve="all"/>
+  <assembly fullname="UnityEngine.SpatialTracking" preserve="all"/>
+  <!-- Steam without the client (roadmap B2): the stand-in is reached from the game and the bootstrap's SteamSetup;
+       SteamKit2 and protobuf-net (de)serialize Steam's messages through reflection -->
+  <assembly fullname="com.rlabrecque.steamworks.net" preserve="all"/>
+  <assembly fullname="SteamKit2" preserve="all"/>
+  <assembly fullname="protobuf-net" preserve="all"/>
+  <assembly fullname="protobuf-net.Core" preserve="all"/>
+  <assembly fullname="System.Collections.Immutable" preserve="all"/>
+</linker>

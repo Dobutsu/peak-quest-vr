@@ -1,0 +1,19 @@
+# The Airport's flicker with the GPU Resident Drawer on: a still view (flicker-booth.txt) and a view alternating
+# between two poses every frame (flicker-ab.txt) show none. Here the view stays still while mesh renderers move by
+# half a millimetre every frame (wiggle), so the drawer uploads their transforms every frame, as it does for the
+# scout's hat and face cards with every movement of the player's head. Eyes recorded per bench (rec-benches)
+solo
+wait 10
+pose a -6.5 1.7 73.5 20 10
+bench still 10 @a
+wiggle Character 0.0005
+bench wchar 10 @a
+wiggle -
+wiggle * 0.0005 50
+bench w50 10 @a
+wiggle -
+wiggle * 0.0005 2000
+bench w2000 10 @a
+wiggle -
+bench still2 10 @a
+quit

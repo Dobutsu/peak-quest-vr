@@ -1,0 +1,69 @@
+# C2: the heat haze off by default, edge detection only while its volume opacity shows it (sp19), against the
+# haze on; the Airport (CityPost profile: edges drawn) and every biome
+solo
+time 12
+pose airport-000 -9.468 2.526 50.449 0.0 0.0
+wait 10
+call PeakVR.VRFrameTiming.Toggle
+bench airport_nohaze 8 @airport-000
+bench eyes-airport 25 @airport-000
+call PeakQuest.QuestPerformance.HazeOn True
+wait 2
+bench airport_haze 8 @airport-000
+call PeakQuest.QuestPerformance.HazeOn False
+level 79
+time 12
+wait 15
+pose beach-000 15.949 3.566 -373.628 0.0 0.0
+wait 2
+bench beach_nohaze 8 @beach-000
+call PeakQuest.QuestPerformance.HazeOn True
+wait 2
+bench beach_haze 8 @beach-000
+call PeakQuest.QuestPerformance.HazeOn False
+wait 2
+bench beach_nohaze2 8 @beach-000
+segment Tropics
+wait 5
+pose tropics-000 -11.029 286.979 101.746 0.0 0.0
+wait 2
+bench tropics_nohaze 8 @tropics-000
+call PeakQuest.QuestPerformance.HazeOn True
+wait 2
+bench tropics_haze 8 @tropics-000
+call PeakQuest.QuestPerformance.HazeOn False
+wait 2
+bench tropics_nohaze2 8 @tropics-000
+segment Alpine
+wait 5
+pose alpine-000 -11.203 566.594 522.294 0.0 0.0
+wait 2
+bench alpine_nohaze 8 @alpine-000
+call PeakQuest.QuestPerformance.HazeOn True
+wait 2
+bench alpine_haze 8 @alpine-000
+call PeakQuest.QuestPerformance.HazeOn False
+wait 2
+bench alpine_nohaze2 8 @alpine-000
+segment Caldera
+wait 5
+pose caldera-000 -4.098 868.258 1215.620 0.0 0.0
+wait 2
+bench caldera_nohaze 8 @caldera-000
+call PeakQuest.QuestPerformance.HazeOn True
+wait 2
+bench caldera_haze 8 @caldera-000
+call PeakQuest.QuestPerformance.HazeOn False
+wait 2
+bench caldera_nohaze2 8 @caldera-000
+segment TheKiln
+wait 5
+pose kiln-000 4.849 807.575 1977.376 0.0 0.0
+wait 2
+bench kiln_nohaze 8 @kiln-000
+call PeakQuest.QuestPerformance.HazeOn True
+wait 2
+bench kiln_haze 8 @kiln-000
+call PeakQuest.QuestPerformance.HazeOn False
+wait 2
+bench kiln_nohaze2 8 @kiln-000

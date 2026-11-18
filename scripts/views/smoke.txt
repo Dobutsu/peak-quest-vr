@@ -1,0 +1,10 @@
+# A short run to check the pipeline: the Airport, then Level_79's beach and the Tropics at noon
+solo
+time 12
+around airport 4 0
+level 79
+time 12
+wait 15   # the scouts wake up lying on the beach: blur and vignette for a while
+around beach 8 0
+segment Tropics
+around tropics 4 0

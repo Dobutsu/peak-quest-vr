@@ -1,0 +1,28 @@
+# Tropics' heavy still view (tropics-000) held for the headset's GPU profiler (adb shell ovrgpuprofiler -r):
+# the 250 m far plane, 1000 m, 1000 m at render scale 0.7, 1000 m without W/Peak_Rock, 20 s each.
+call PeakQuest.QuestFarProxies.SetFar 0
+solo
+level 79
+time 12
+wait 15
+segment Tropics
+around tropics 2 0
+call PeakQuest.QuestPerformance.FarClip 250
+wait 5
+bench g-far250 20 @tropics-000
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 5
+bench g-far1000 20 @tropics-000
+call PeakQuest.QuestPerformance.Scale 0.7
+wait 3
+bench g-scale07 20 @tropics-000
+call PeakQuest.QuestPerformance.Scale 0.85
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock false
+wait 3
+bench g-norock 20 @tropics-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock true
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0

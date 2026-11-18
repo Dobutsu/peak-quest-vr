@@ -1,0 +1,54 @@
+--- a/src/PeakVR/Config.cs	2026-10-23 13:24:10
++++ b/src/PeakVR/Config.cs	2026-10-23 14:06:03
+@@ -134,7 +134,8 @@
+             new ConfigDescription("Smooth turn speed in degrees per second.",
+                 new AcceptableValueRange<float>(45f, 240f)));
+ 
+-        MovementTunneling = file.Bind("Comfort", "Movement Tunneling", true,
++        // Off by default on the Quest (the user's call: the vignette while walking is unwanted)
++        MovementTunneling = file.Bind("Comfort", "Movement Tunneling", !PeakVR.Plugin.IsAndroid,
+             "Close a tunnel around your view while moving or falling to reduce motion sickness.");
+         TunnelingStrength = file.Bind("Comfort", "Tunneling Strength", 0.7f,
+             new ConfigDescription("How far the tunnel closes in (smaller circle). 0 disables it.",
+@@ -200,10 +201,13 @@
+                 "stick drifts and turns the view, scrolls the inventory or moves menu sliders on its own.",
+                 new AcceptableValueRange<float>(0f, 0.6f)));
+ 
+-        LodBias = file.Bind("VR Graphics", "LOD Bias", 2.5f,
++        // Quest (Android) defaults: the Quest build's measured settings (unity-tools/Runtime/QuestPerformance.cs: lodBias
++        // 0.4, far plane 250 m); Foreground UI garbles the whole frame there (rows smeared, black bands); the depth
++        // prepass cost 58 -> 43 fps in the main menu
++        LodBias = file.Bind("VR Graphics", "LOD Bias", PeakVR.Plugin.IsAndroid ? 0.4f : 2.5f,
+             new ConfigDescription("Level-of-detail bias in VR. Higher keeps distant objects detailed; " +
+                 "lower boosts performance. Applies immediately.",
+-                new AcceptableValueRange<float>(0.5f, 5f)));
++                new AcceptableValueRange<float>(0.2f, 5f)));
+         LodBias.SettingChanged += (_, _) => PeakVR.RenderDiagnostics.ApplyLodBias();
+ 
+         SharpenImage = file.Bind("VR Graphics", "Make Image Sharper", "Enable",
+@@ -225,21 +229,21 @@
+                 "(URP 17.3) and costs performance. On by default; turn off to keep the game's ambient occlusion."));
+         ForceDisableHBAO.SettingChanged += (_, _) => PeakVR.VRRender.ApplyHBAO();
+ 
+-        FarPlane = file.Bind("VR Graphics", "Far Plane Culling Distance", 3000f,
++        FarPlane = file.Bind("VR Graphics", "Far Plane Culling Distance", PeakVR.Plugin.IsAndroid ? 250f : 3000f,
+             new ConfigDescription(
+                 "How far away the game still draws things, in metres. Lower values cull distant scenery " +
+                 "and gain performance; too low and far islands or mountain tops pop out of view.",
+-                new AcceptableValueRange<float>(500f, 20000f)));
++                new AcceptableValueRange<float>(100f, 20000f)));
+         FarPlane.SettingChanged += (_, _) => PeakVR.VRRender.ApplyFarPlane();
+ 
+-        DepthPrepass = file.Bind("VR Graphics", "Depth Prepass", true,
++        DepthPrepass = file.Bind("VR Graphics", "Depth Prepass", !PeakVR.Plugin.IsAndroid,
+             new ConfigDescription(
+                 "Draw scene depth first so hidden pixels are skipped instead of shaded. Grass and leaves " +
+                 "are alpha-clipped, which normally defeats that optimisation, and they are the most " +
+                 "expensive thing on screen in VR - this can nearly double the framerate with no visual " +
+                 "change. Takes effect on restart."));
+ 
+-        ForegroundUI = file.Bind("VR Graphics", "Foreground UI", true,
++        ForegroundUI = file.Bind("VR Graphics", "Foreground UI", !PeakVR.Plugin.IsAndroid,
+             new ConfigDescription(
+                 "Draw the VR interface in its own render pass after everything else, so world glass, " +
+                 "rain and fog can never cover the wrist HUD, menus or the stamina bar. Replaces the old " +

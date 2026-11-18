@@ -1,0 +1,46 @@
+# Tropics at a 1000 m far plane, still views: where the 140 ms frames of the sweeping benches are (5 % of the
+# frames; the median stays at 30 ms) and what takes them away. The simple rock fragment (RockFar) gave nothing
+# (run quest-asw12-tropics-rock), render scale 0.7 and the rocks off did (quest-asw11-tropics-bisect).
+call PeakQuest.QuestFarProxies.SetFar 0
+call PeakQuest.QuestFarProxies.Merge False
+solo
+level 79
+time 12
+wait 15
+segment Tropics
+around tropics 8 0
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+call PeakQuest.QuestPerformance.SpikesThin 0
+wait 6
+bench s0-d000 6 @tropics-000
+bench s0-d045 6 @tropics-045
+call PeakQuest.QuestPerformance.SpikesThin 4
+wait 6
+bench s4-d000 6 @tropics-000
+bench s4-d045 6 @tropics-045
+call PeakQuest.QuestPerformance.SpikesThin 8
+wait 6
+bench s8-d000 6 @tropics-000
+bench s8-d045 6 @tropics-045
+call PeakQuest.QuestPerformance.SpikesThin 0
+wait 6
+bench s0b-d000 6 @tropics-000
+bench s0b-d045 6 @tropics-045
+call PeakQuest.QuestPerformance.SpikesThin 4
+wait 6
+bench s4b-d000 6 @tropics-000
+bench s4b-d045 6 @tropics-045
+bench s4-sweep 10 @tropics-000~tropics-180
+around tropics 8 0
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 6
+bench s4-far250-d000 6 @tropics-000
+call PeakQuest.QuestPerformance.SpikesThin 0
+wait 6
+bench s0-far250-d000 6 @tropics-000
+call PeakQuest.QuestPerformance.SpikesThin 4

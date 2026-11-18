@@ -1,0 +1,18 @@
+--- a/src/PeakVR/OpenXR.cs	2026-10-23 11:11:09
++++ b/src/PeakVR/OpenXR.cs	2026-10-23 11:11:09
+@@ -673,9 +673,12 @@
+                 return;
+             }
+ 
+-            OpenXRSettings.Instance.renderMode = PeakVR.Plugin.IsAndroid
+-                ? OpenXRSettings.RenderMode.SinglePassInstanced
+-                : OpenXRSettings.RenderMode.MultiPass;
++            // Single pass instanced on the Quest (the port's only mode, docs/roadmap.md), multi-pass when
++            // <persistent data>/PeakVR/multi-pass exists: a switch for bisecting and A/B, not a mode to ship
++            var multiPass = !PeakVR.Plugin.IsAndroid || System.IO.File.Exists(System.IO.Path.Combine(UnityEngine.Application.persistentDataPath, "PeakVR", "multi-pass"));
++            OpenXRSettings.Instance.renderMode = multiPass
++                ? OpenXRSettings.RenderMode.MultiPass
++                : OpenXRSettings.RenderMode.SinglePassInstanced;
+             OpenXRSettings.Instance.depthSubmissionMode = OpenXRSettings.DepthSubmissionMode.None;
+ 
+             OpenXRSettings.Instance.optimizeBufferDiscards = true;

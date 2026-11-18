@@ -1,0 +1,101 @@
+--- a/src/PeakVR/Config.cs
++++ b/src/PeakVR/Config.cs
+@@ -282,9 +282,11 @@
+                 "Measured no framerate gain in PEAK, which is limited by the processor rather than the " +
+                 "graphics card, so leave it off unless you want to experiment. Takes effect on restart."));
+ 
+-        FoveationLevel = file.Bind("VR Graphics", "Foveated Rendering", 0f,
++        // Medium on the Quest (0.5; 1 = high cut the sharp area just above the horizon, the user's call 02.11):
++        // with full-size eye textures the coarse shading pays for them (docs/roadmap.md, C3)
++        FoveationLevel = file.Bind("VR Graphics", "Foveated Rendering", PeakVR.Plugin.IsAndroid ? 0.5f : 0f,
+             new ConfigDescription(
+-                "Render the periphery at lower detail to save GPU. Seems like it don't work." + 
++                "Render the periphery at lower detail to save GPU. " +
+                 "0 = off, 1 = strongest.",
+                 new AcceptableValueRange<float>(0f, 1f)));
+         FoveationLevel.SettingChanged += (_, _) => PeakVR.VRFoveation.Apply();
+--- a/src/PeakVR/Plugin.cs
++++ b/src/PeakVR/Plugin.cs
+@@ -108,6 +108,7 @@
+ 
+         VRFrameTiming.Tick();
+         VRSessionWatch.Tick();
++        VRFoveation.Poll();
+ 
+         if (!VrEnabled)
+             return;
+--- a/src/PeakVR/VRFoveation.cs
++++ b/src/PeakVR/VRFoveation.cs
+@@ -11,6 +11,50 @@
+     private static bool logged;
+     private static readonly List<XRDisplaySubsystem> displays = new();
+ 
++    // Quest: with foveation on while XR starts up, the frame comes out as garbage (older frames and rows repeated
++    // over the view, 2026-10-29 and 2026-11-01); raised once the display runs, it is clean through scene loads. So on
++    // Android the level stays 0 until the display has run for a few seconds (Poll, every frame from Plugin.Update)
++    private const float StartupDelay = 5f;
++    private static float runningSince = -1f;
++    private static bool pending;
++
++    public static void Poll()
++    {
++        if (!Plugin.IsAndroid || !Plugin.VrEnabled)
++            return;
++        if (!pending && Time.frameCount % 30 != 0)
++            return;
++
++        SubsystemManager.GetSubsystems(displays);
++        bool running = false;
++        foreach (XRDisplaySubsystem d in displays)
++            if (d != null && d.running)
++                running = true;
++
++        if (!running)
++        {
++            // XR stopped: when it starts again the level has to wait again
++            if (runningSince >= 0f)
++            {
++                runningSince = -1f;
++                pending = true;
++                foreach (XRDisplaySubsystem d in displays)
++                    try { if (d != null) d.foveatedRenderingLevel = 0f; } catch { }
++            }
++            return;
++        }
++
++        if (runningSince < 0f)
++            runningSince = Time.realtimeSinceStartup;
++        if (pending && Time.realtimeSinceStartup - runningSince >= StartupDelay)
++        {
++            pending = false;
++            Tick();
++            Plugin.Log.LogInfo($"[PeakVR][Foveation] level {(Plugin.Config != null ? Plugin.Config.FoveationLevel.Value : 0f)} " +
++                               $"after the display's first {StartupDelay} s");
++        }
++    }
++
+     public static void Tick()
+     {
+         if (!Plugin.VrEnabled)
+@@ -19,6 +63,21 @@
+         float level = Plugin.Config != null ? Plugin.Config.FoveationLevel.Value : 0f;
+ 
+         SubsystemManager.GetSubsystems(displays);
++        if (Plugin.IsAndroid && level > 0f)
++        {
++            bool running = false;
++            foreach (XRDisplaySubsystem d in displays)
++                if (d != null && d.running)
++                    running = true;
++            if (running && runningSince < 0f)
++                runningSince = Time.realtimeSinceStartup;
++            if (!running || Time.realtimeSinceStartup - runningSince < StartupDelay)
++            {
++                pending = true;
++                level = 0f;
++            }
++        }
++
+         foreach (XRDisplaySubsystem d in displays)
+         {
+             if (d == null || !d.running)

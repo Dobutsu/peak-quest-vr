@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- The PC side of the fixed views (unity-tools/Runtime/PeakViews.cs): a BepInEx plugin for the PC game in
+         CrossOver, the reference for the port's look (scripts/peak_views.py pc) -->
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <Nullable>disable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <AssemblyName>PeakQuest.Views</AssemblyName>
+        <RootNamespace>PeakQuest</RootNamespace>
+        <GameManaged Condition="'$(GameManaged)' == ''">$(MSBuildThisFileDirectory)../../work/game/PEAK_Data/Managed</GameManaged>
+        <BepInExCore Condition="'$(BepInExCore)' == ''">$(MSBuildThisFileDirectory)../../work/downloads/BepInExPack_PEAK/BepInEx/core</BepInExCore>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Include="../../unity-tools/Runtime/PeakViews.cs" Link="PeakViews.cs" />
+        <Reference Include="BepInEx">
+            <HintPath>$(BepInExCore)/BepInEx.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+    <ItemGroup>
+        <!-- The engine modules the views use; the game's own types are reached by reflection -->
+        <GameReference Include="UnityEngine;UnityEngine.CoreModule;UnityEngine.ImageConversionModule;UnityEngine.PhysicsModule;Unity.RenderPipelines.Universal.Runtime;Unity.RenderPipelines.Core.Runtime" />
+        <Reference Include="@(GameReference)">
+            <HintPath>$(GameManaged)/%(Identity).dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+</Project>

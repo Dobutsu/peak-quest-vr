@@ -1,0 +1,87 @@
+diff -ru a/src/PeakVR/Config.cs b/src/PeakVR/Config.cs
+--- a/src/PeakVR/Config.cs	2026-10-25 00:17:40
++++ b/src/PeakVR/Config.cs	2026-10-25 00:17:40
+@@ -37,6 +37,7 @@
+     public ConfigEntry<float> TunnelingStrength { get; }
+ 
+     public ConfigEntry<bool> CameraRoll { get; }
++    public ConfigEntry<float> HeadBob { get; }
+     public ConfigEntry<bool> CopyHeadRotation { get; }
+ 
+     public ConfigEntry<bool> HideControllers { get; }
+@@ -144,6 +145,11 @@
+         CameraRoll = file.Bind("Comfort", "Camera Roll", false,
+             "Roll and tumble the headset view along with the character camera during backflips, falls " +
+             "and ragdolls, matching the flat game. More immersive but can cause motion sickness.");
++
++        HeadBob = file.Bind("Comfort", "Head Bob", 0f,
++            new ConfigDescription("How much the view bobs up and down with the character's steps while walking. " +
++                "0 keeps the view level (the ground is still followed); 1 is the game's full head bob.",
++                new AcceptableValueRange<float>(0f, 1f)));
+ 
+         CopyHeadRotation = file.Bind("Special", "Copy Head Rotation", false,
+             "Copy the character's head-bone tilt (the subtle head lean/bob during movement) onto the view. " +
+diff -ru a/src/PeakVR/VRHeadRig.cs b/src/PeakVR/VRHeadRig.cs
+--- a/src/PeakVR/VRHeadRig.cs	2026-10-25 00:17:40
++++ b/src/PeakVR/VRHeadRig.cs	2026-10-25 00:17:40
+@@ -188,6 +188,7 @@
+         transform.rotation = Quaternion.Euler(0f, turnYaw, 0f);
+ 
+         var anchor = character.GetCameraPos(0f);
++        anchor.y += HeadBobCorrection(character, anchor);
+         var scaledHmd = transform.rotation * (hmdOffset * HandScale);
+         var anchorXZ = new Vector2(anchor.x, anchor.z);
+ 
+@@ -324,6 +325,41 @@
+         transform.localScale = Vector3.one * HandScale;
+         transform.rotation = rot;
+         transform.position = pivot + rot * new Vector3(0f, SpecHeight, -distance);
++    }
++
++    // The camera follows the head bone, which bobs with every step: on the ground the head's height above it is
++    // smoothed (Head Bob 0 = fully, 1 = the raw bone), so slopes and steps are still followed at once. Climbing, in the
++    // air or ragdolled the view is the head's again, the correction fading out instead of jumping
++    private const float BobSmoothTime = 0.45f;
++    private const float BobFadeTime = 0.15f;
++    private float bobHeight, bobHeightVelocity, bobCorrection, bobCorrectionVelocity;
++    private bool bobWalking;
++
++    private float HeadBobCorrection(Character character, Vector3 anchor)
++    {
++        var data = character.data;
++        var height = anchor.y - data.groundPos.y;
++        var walking = data.isGrounded && !data.isClimbingAnything && !data.passedOut && data.currentRagdollControll > 0.9f;
++        var keep = 1f - Mathf.Clamp01(Plugin.Config.HeadBob.Value);
++
++        if (walking && !bobWalking)
++        {
++            // Back on the ground: start from where the view is now
++            bobHeight = height + bobCorrection;
++            bobHeightVelocity = 0f;
++        }
++        bobWalking = walking;
++
++        if (walking && keep > 0f)
++        {
++            bobHeight = Mathf.SmoothDamp(bobHeight, height, ref bobHeightVelocity, BobSmoothTime);
++            bobCorrection = (bobHeight - height) * keep;
++            bobCorrectionVelocity = 0f;
++        }
++        else
++            bobCorrection = Mathf.SmoothDamp(bobCorrection, 0f, ref bobCorrectionVelocity, BobFadeTime);
++
++        return bobCorrection;
+     }
+ 
+     private float ComputeRigY(Vector3 anchor)
+diff -ru a/src/PeakVR/VRSettingsPage.cs b/src/PeakVR/VRSettingsPage.cs
+--- a/src/PeakVR/VRSettingsPage.cs	2026-10-25 00:17:40
++++ b/src/PeakVR/VRSettingsPage.cs	2026-10-25 00:17:40
+@@ -86,6 +86,7 @@
+             Row.Setting("Movement Tunneling"),
+             Row.Setting("Tunneling Strength"),
+             Row.Setting("Camera Roll"),
++            Row.Setting("Head Bob"),
+         }),
+ 
+         ("VR Graphics", new[]

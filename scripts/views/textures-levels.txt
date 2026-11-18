@@ -1,0 +1,106 @@
+# A1/A2 follow-up: what texture quality (mip limit) and shadows (75 m) cost in the levels: memory (bench's
+# memory line) and GPU, Level_79 at noon, each biome: mip 3 (now), 1, 0, then 0 with shadows; the Kiln last
+# (sp47 died of OOM in Level_90 at ~1.76 GB)
+solo
+level 79
+time 12
+wait 15
+pose beach 15.949 3.566 -373.628 0 0
+bench beach-warm 4 @beach
+bench beach-m3 8 @beach
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 1
+wait 4
+bench beach-m1 8 @beach
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 0
+wait 4
+pose beach-m0 15.949 3.566 -373.628 0 0
+bench beach-m0 8 @beach
+call PeakQuest.QuestPerformance.Shadows 75
+wait 3
+pose beach-m0s 15.949 3.566 -373.628 0 0
+bench beach-m0s 8 @beach
+call PeakQuest.QuestPerformance.Shadows 0
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 3
+wait 4
+bench beach-m3b 8 @beach
+segment Tropics
+wait 8
+pose tropics -11.029 286.979 101.746 0 0
+bench tropics-warm 4 @tropics
+bench tropics-m3 8 @tropics
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 1
+wait 4
+bench tropics-m1 8 @tropics
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 0
+wait 4
+pose tropics-m0 -11.029 286.979 101.746 0 0
+bench tropics-m0 8 @tropics
+call PeakQuest.QuestPerformance.Shadows 75
+wait 3
+pose tropics-m0s -11.029 286.979 101.746 0 0
+bench tropics-m0s 8 @tropics
+call PeakQuest.QuestPerformance.Shadows 0
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 3
+wait 4
+bench tropics-m3b 8 @tropics
+segment Alpine
+wait 8
+pose alpine -11.203 566.594 522.294 0 0
+bench alpine-warm 4 @alpine
+bench alpine-m3 8 @alpine
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 1
+wait 4
+bench alpine-m1 8 @alpine
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 0
+wait 4
+pose alpine-m0 -11.203 566.594 522.294 0 0
+bench alpine-m0 8 @alpine
+call PeakQuest.QuestPerformance.Shadows 75
+wait 3
+pose alpine-m0s -11.203 566.594 522.294 0 0
+bench alpine-m0s 8 @alpine
+call PeakQuest.QuestPerformance.Shadows 0
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 3
+wait 4
+bench alpine-m3b 8 @alpine
+segment Caldera
+wait 8
+pose caldera -4.098 868.258 1215.620 0 0
+bench caldera-warm 4 @caldera
+bench caldera-m3 8 @caldera
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 1
+wait 4
+bench caldera-m1 8 @caldera
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 0
+wait 4
+pose caldera-m0 -4.098 868.258 1215.620 0 0
+bench caldera-m0 8 @caldera
+call PeakQuest.QuestPerformance.Shadows 75
+wait 3
+pose caldera-m0s -4.098 868.258 1215.620 0 0
+bench caldera-m0s 8 @caldera
+call PeakQuest.QuestPerformance.Shadows 0
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 3
+wait 4
+bench caldera-m3b 8 @caldera
+segment TheKiln
+wait 8
+pose kiln 4.849 807.575 1977.376 0 0
+bench kiln-warm 4 @kiln
+bench kiln-m3 8 @kiln
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 1
+wait 4
+bench kiln-m1 8 @kiln
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 0
+wait 4
+pose kiln-m0 4.849 807.575 1977.376 0 0
+bench kiln-m0 8 @kiln
+call PeakQuest.QuestPerformance.Shadows 75
+wait 3
+pose kiln-m0s 4.849 807.575 1977.376 0 0
+bench kiln-m0s 8 @kiln
+call PeakQuest.QuestPerformance.Shadows 0
+set UnityEngine.QualitySettings.globalTextureMipmapLimit 3
+wait 4
+bench kiln-m3b 8 @kiln
+quit

@@ -1,0 +1,56 @@
+# Application SpaceWarp, the probe (sp88): the game at 36 frames a second, the runtime making the frames between
+# from URP's XR motion vector pass (QuestSpaceWarp, PeakQuestMotion.hlsl). At each place: off / on / off again
+# with a still pinned view and on with the view sweeping (the synthesized frames need motion to go wrong), the main
+# thread by marker with it on, both eyes captured (bench eyes-*: quest-eyes-watch.sh). VrApi's line gives the frame
+# rate the compositor sees (FPS=36/72 and VSnc=2 with SpaceWarp) and App= the GPU time of a rendered frame.
+solo
+wait 10
+call PeakQuest.QuestSpaceWarp.Log
+around airport 8 0
+bench ap-off 10 @airport-000
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+call PeakQuest.QuestSpaceWarp.Log
+bench ap-on 10 @airport-000
+bench eyes-apon 12 @airport-000
+bench ap-on-sweep 12 @airport-000~airport-045
+call PeakQuest.QuestSpaceWarp.Set False
+wait 3
+bench ap-off2 10 @airport-000
+level 79
+time 12
+wait 15
+around beach 8 0
+bench beach-off 10 @beach-000
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+bench beach-on 10 @beach-000
+bench eyes-beachon 12 @beach-000
+bench beach-on-sweep 12 @beach-000~beach-045
+cpu beach-on 4
+call PeakQuest.QuestSpaceWarp.Set False
+wait 3
+bench beach-off2 10 @beach-000
+segment Tropics
+around tropics 8 0
+bench tropics-off 10 @tropics-000
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+bench tropics-on 10 @tropics-000
+bench eyes-tropicson 12 @tropics-000
+bench tropics-on-sweep 12 @tropics-000~tropics-045
+call PeakQuest.QuestSpaceWarp.Set False
+wait 3
+bench tropics-off2 10 @tropics-000
+segment Alpine
+around alpine 8 0
+bench alpine-off 10 @alpine-000
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+bench alpine-on 10 @alpine-000
+bench eyes-alpineon 12 @alpine-000
+bench alpine-on-sweep 12 @alpine-000~alpine-045
+call PeakQuest.QuestSpaceWarp.Set False
+wait 3
+bench alpine-off2 10 @alpine-000
+quit

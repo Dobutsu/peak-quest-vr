@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!--
+        Stand-in for Steamworks.NET (com.rlabrecque.steamworks.net, which P/Invokes steam_api64, absent on the Quest).
+        Same assembly name and version, and the types and members PEAK 3.0 uses (work/steamworks-refs.txt, from
+        tools/SteamRefScan); the Steam side is a pluggable backend (Backend.cs, SteamKit/). Roadmap B2.
+        Types/ are Steamworks.NET's own (MIT, Riley Labrecque), decompiled from the game's copy; Api.cs and
+        Dispatch.cs are rewritten without native code.
+    -->
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <AssemblyName>com.rlabrecque.steamworks.net</AssemblyName>
+        <RootNamespace>Steamworks</RootNamespace>
+        <AssemblyVersion>0.0.0.0</AssemblyVersion>
+        <FileVersion>0.0.0.0</FileVersion>
+        <LangVersion>latest</LangVersion>
+        <Nullable>disable</Nullable>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- 2.5 is the last SteamKit with a netstandard build Unity can use; 3.x targets .NET 8 only -->
+        <PackageReference Include="SteamKit2" Version="2.5.0" />
+    </ItemGroup>
+
+</Project>

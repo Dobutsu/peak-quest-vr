@@ -1,0 +1,34 @@
+# The 125 ms spot on the volcano's slope (31 1192 2103, facing north): which shader
+solo
+level 90
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+segment TheKiln
+wait 8
+warp 31 1192 2103
+wait 5
+pose kmid 31 1193.6 2103 0 0
+bench base 6 @kmid
+call PeakQuest.QuestPerformance.ShaderOff VolumeParticles false
+wait 2
+pose kmid-novol 31 1193.6 2103 0 0
+bench novol 6 @kmid
+call PeakQuest.QuestPerformance.ShaderOff VolumeParticles true
+wait 2
+bench base2 6 @kmid
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock false
+wait 2
+bench norock 6 @kmid
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard false
+wait 2
+bench nostd 6 @kmid
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard true
+call PeakQuest.QuestPerformance.Frame built
+wait 3
+bench built 6 @kmid
+call PeakQuest.QuestPerformance.Frame auto
+wait 3
+bench base3 6 @kmid
+quit

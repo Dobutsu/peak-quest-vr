@@ -1,0 +1,9 @@
+# sp55: the mirror wall with the grey and blue bands (QuestPerformance.WallBands) next to the hall's own bands
+solo
+wait 8
+pose wall -12 1.6 85.8 270 0
+pose wall-edge -12 1.6 76 250 0
+pose wall-far -2 1.6 70 290 0
+pose near -19 2.5 85.8 270 0
+pose near-side -19 2.5 80 230 0
+quit

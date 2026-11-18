@@ -1,0 +1,36 @@
+diff -ruN a/src/PeakVR/Config.cs b/src/PeakVR/Config.cs
+--- a/src/PeakVR/Config.cs	2026-11-09 22:38:11
++++ b/src/PeakVR/Config.cs	2026-11-09 22:38:44
+@@ -55,6 +55,7 @@
+     public ConfigEntry<bool> ForceDisableHBAO { get; }
+     public ConfigEntry<float> FoveationLevel { get; }
+     public ConfigEntry<bool> ShowFps { get; }
++    public ConfigEntry<bool> SpaceWarp { get; }
+     public ConfigEntry<bool> FixPerEyeCulling { get; }
+     public ConfigEntry<bool> GpuOcclusionCulling { get; }
+     public ConfigEntry<float> FoliageDistance { get; }
+@@ -297,6 +298,13 @@
+                 "Show the frame rate low in the left of your view: frames per second, the average frame time and " +
+                 "the slowest frame of the last half second, then the main thread's time. The Quest " +
+                 "runs the game at 72 FPS: green at 68 and above, yellow from 50, red below."));
++
++        SpaceWarp = file.Bind("VR Graphics", "SpaceWarp", true,
++            new ConfigDescription(
++                "The game draws 36 frames a second and the headset makes the frames between (Application " +
++                "SpaceWarp): steady motion where the game cannot hold 72 FPS, at the price of a little jitter " +
++                "on your hands and what they hold. Off: the game's own frame rate, up to 72 FPS. The Quest " +
++                "port applies it (PeakQuest.QuestSpaceWarp); it does nothing elsewhere."));
+ 
+         OpenXRRuntimeFile = file.Bind("Internal", "OpenXRRuntimeFile", "",
+             new ConfigDescription("FOR INTERNAL USE ONLY, DO NOT EDIT", null, "Hidden"));
+diff -ruN a/src/PeakVR/VRSettingsPage.cs b/src/PeakVR/VRSettingsPage.cs
+--- a/src/PeakVR/VRSettingsPage.cs	2026-11-09 22:38:11
++++ b/src/PeakVR/VRSettingsPage.cs	2026-11-09 22:38:44
+@@ -93,6 +93,7 @@
+         {
+             Row.Heading("Graphics"),
+             Row.Setting("FPS Counter"),
++            Row.Setting("SpaceWarp"),
+             Row.Setting("LOD Bias"),
+             Row.Setting("Make Image Sharper"),
+             Row.Setting("Far Plane Culling Distance"),

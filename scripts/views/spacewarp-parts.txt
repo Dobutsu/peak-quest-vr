@@ -1,0 +1,69 @@
+# Application SpaceWarp: what its motion vector pass costs (sp89). At each place, pinned: off / on / on with no
+# object in the motion pass (Passes False: the pass's fixed cost) / on with objects within 30 m (Far 30) / on with
+# all again / off. The Peak has almost no geometry, Tropics the most.
+solo
+wait 10
+around airport 8 0
+bench ap-off 8 @airport-000
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+bench ap-on 8 @airport-000
+call PeakQuest.QuestSpaceWarp.Passes False
+bench ap-nopass 8 @airport-000
+call PeakQuest.QuestSpaceWarp.Passes True
+call PeakQuest.QuestSpaceWarp.Far 30
+bench ap-far30 8 @airport-000
+call PeakQuest.QuestSpaceWarp.Far 0
+bench ap-on2 8 @airport-000
+bench ap-sweep 12 @airport-000~airport-045
+call PeakQuest.QuestSpaceWarp.Set False
+wait 3
+bench ap-off2 8 @airport-000
+level 79
+time 12
+wait 15
+around beach 8 0
+bench beach-off 8 @beach-000
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+bench beach-on 8 @beach-000
+call PeakQuest.QuestSpaceWarp.Passes False
+bench beach-nopass 8 @beach-000
+call PeakQuest.QuestSpaceWarp.Passes True
+call PeakQuest.QuestSpaceWarp.Far 30
+bench beach-far30 8 @beach-000
+call PeakQuest.QuestSpaceWarp.Far 0
+bench beach-on2 8 @beach-000
+bench beach-sweep 12 @beach-000~beach-045
+call PeakQuest.QuestSpaceWarp.Set False
+wait 3
+bench beach-off2 8 @beach-000
+segment Tropics
+around tropics 8 0
+bench tropics-off 8 @tropics-000
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+bench tropics-on 8 @tropics-000
+call PeakQuest.QuestSpaceWarp.Passes False
+bench tropics-nopass 8 @tropics-000
+call PeakQuest.QuestSpaceWarp.Passes True
+call PeakQuest.QuestSpaceWarp.Far 30
+bench tropics-far30 8 @tropics-000
+call PeakQuest.QuestSpaceWarp.Far 0
+bench tropics-on2 8 @tropics-000
+call PeakQuest.QuestSpaceWarp.Set False
+wait 3
+bench tropics-off2 8 @tropics-000
+segment Peak
+around peak 4 0
+bench peak-off 8 @peak-000
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+bench peak-on 8 @peak-000
+call PeakQuest.QuestSpaceWarp.Passes False
+bench peak-nopass 8 @peak-000
+call PeakQuest.QuestSpaceWarp.Passes True
+call PeakQuest.QuestSpaceWarp.Set False
+wait 3
+bench peak-off2 8 @peak-000
+quit

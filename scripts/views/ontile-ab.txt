@@ -1,0 +1,46 @@
+# sp32's report on tile was no lighter than the frame as built (quest-copies, 28.10). Since then: foveation 1 -> 0.5,
+# MSAA 4x, the 14 opaque-copy readers run their fragment twice (the sea among them), glow thinning. On the beach and
+# in the Tropics: the frame as built against on tile, at foveation 1 and 0.5, alternated, the baseline repeated.
+# Ends on foveation 0.5 (PeakVR saves it).
+solo
+level 79
+time 12
+wait 15
+pose beach 15.949 3.566 -373.628 180.0 0.0
+call PeakVR.VRFrameTiming.Toggle
+call PeakQuest.QuestPerformance.Foveation 1
+wait 2
+bench ontile-fov1 8 @beach
+call PeakQuest.QuestPerformance.Frame built
+wait 2
+bench built-fov1 8 @beach
+call PeakQuest.QuestPerformance.Foveation 0.5
+wait 2
+bench built-fov05 8 @beach
+call PeakQuest.QuestPerformance.Frame auto
+wait 2
+bench ontile-fov05 8 @beach
+call PeakQuest.QuestPerformance.Foveation 1
+wait 2
+bench ontile-fov1b 8 @beach
+call PeakQuest.QuestPerformance.Frame built
+wait 2
+bench built-fov1b 8 @beach
+call PeakQuest.QuestPerformance.Frame auto
+call PeakQuest.QuestPerformance.Foveation 0.5
+segment Tropics
+around tropics 1 0
+bench tropics-ontile-fov05 8 @tropics-000
+call PeakQuest.QuestPerformance.Frame built
+wait 2
+bench tropics-built-fov05 8 @tropics-000
+call PeakQuest.QuestPerformance.Foveation 1
+wait 2
+bench tropics-built-fov1 8 @tropics-000
+call PeakQuest.QuestPerformance.Frame auto
+wait 2
+bench tropics-ontile-fov1 8 @tropics-000
+call PeakQuest.QuestPerformance.Foveation 0.5
+wait 2
+bench tropics-ontile-fov05b 8 @tropics-000
+quit

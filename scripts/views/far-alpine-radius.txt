@@ -1,0 +1,57 @@
+# Alpine at 1000 m: how big the things hidden beyond 250 m may be (SmallRadius 10/20/30/50), still views of the two
+# heavy directions; the shots at the end are taken with SmallRadius 30.
+call PeakQuest.QuestFarProxies.SetFar 0
+call PeakQuest.QuestFarProxies.Merge False
+solo
+level 79
+time 12
+wait 15
+segment Alpine
+around alpine 8 0
+call PeakQuest.QuestPerformance.FarClip 250
+wait 6
+cpu c250a 8
+call PeakQuest.QuestPerformance.FarClip 1000
+wait 6
+cpu c1000a 8
+call PeakQuest.QuestPerformance.FarClip 250
+wait 6
+cpu c250b 8
+call PeakQuest.QuestPerformance.FarClip 1000
+wait 6
+cpu c1000b 8
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.SmallRadius 10
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+bench r10-d000 6 @alpine-000
+bench r10-d045 6 @alpine-045
+call PeakQuest.QuestPerformance.SmallRadius 20
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+bench r20-d000 6 @alpine-000
+bench r20-d045 6 @alpine-045
+call PeakQuest.QuestPerformance.SmallRadius 30
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+bench r30-d000 6 @alpine-000
+bench r30-d045 6 @alpine-045
+call PeakQuest.QuestPerformance.SmallRadius 50
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+bench r50-d000 6 @alpine-000
+bench r50-d045 6 @alpine-045
+call PeakQuest.QuestPerformance.SmallRadius 10
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+bench r10b-d000 6 @alpine-000
+bench r10b-d045 6 @alpine-045
+call PeakQuest.QuestPerformance.SmallRadius 30
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+bench r30b-d000 6 @alpine-000
+bench r30b-d045 6 @alpine-045
+around alpine 8 0
+call PeakQuest.QuestPerformance.SmallRadius 10
+call PeakQuest.QuestPerformance.SmallFar 250

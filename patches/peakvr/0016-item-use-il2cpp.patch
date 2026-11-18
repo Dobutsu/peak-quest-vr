@@ -1,0 +1,66 @@
+--- a/src/PeakVR/LiveItemPatch.cs	2026-11-17 14:05:42
++++ b/src/PeakVR/LiveItemPatch.cs	2026-11-17 14:05:42
+@@ -84,12 +84,11 @@
+ [HarmonyPatch(typeof(Item), "SetState")]
+ internal static class GroundMassPatch
+ {
+-    private static readonly AccessTools.FieldRef<CenterOfMass, Rigidbody> BodyRef =
+-        AccessTools.FieldRefAccess<CenterOfMass, Rigidbody>("rb");
++    // Quest port: plain reflection, not AccessTools.FieldRefAccess, which emits a DynamicMethod that IL2CPP cannot
++    // run; its failure in the static constructor would break the patched method itself (as in patch 0014)
++    private static readonly System.Reflection.FieldInfo BodyField = AccessTools.Field(typeof(CenterOfMass), "rb");
++    private static readonly System.Reflection.FieldInfo ItemField = AccessTools.Field(typeof(CenterOfMass), "item");
+ 
+-    private static readonly AccessTools.FieldRef<CenterOfMass, Item> ItemRef =
+-        AccessTools.FieldRefAccess<CenterOfMass, Item>("item");
+-
+     [HarmonyPostfix]
+     private static void Postfix(Item __instance, ItemState setState)
+     {
+@@ -97,11 +96,11 @@
+             return;
+ 
+         CenterOfMass mass = __instance.GetComponent<CenterOfMass>();
+-        if (mass == null || BodyRef(mass) != null)
++        if (mass == null || (BodyField?.GetValue(mass) as Rigidbody) != null)
+             return;
+ 
+-        BodyRef(mass) = __instance.rig;
+-        ItemRef(mass) = __instance;
++        BodyField?.SetValue(mass, __instance.rig);
++        ItemField?.SetValue(mass, __instance);
+         __instance.rig.centerOfMass = mass.centerOfMassTransform != null
+             ? mass.centerOfMassTransform.localPosition
+             : mass.localCenterOfMass;
+--- a/src/PeakVR/VRItemUse.cs	2026-11-17 14:05:42
++++ b/src/PeakVR/VRItemUse.cs	2026-11-17 14:05:42
+@@ -27,10 +27,12 @@
+     private static GameObject spikePreview;
+     private static readonly Dictionary<ushort, bool> RopeCache = new Dictionary<ushort, bool>();
+     private static readonly Dictionary<ushort, bool> HookCache = new Dictionary<ushort, bool>();
+-    private static readonly AccessTools.FieldRef<RescueHook, bool> HookPullingRef =
+-        AccessTools.FieldRefAccess<RescueHook, bool>("isPulling");
+-    private static readonly AccessTools.FieldRef<RescueHook, Character> HookTargetRef =
+-        AccessTools.FieldRefAccess<RescueHook, Character>("targetPlayer");
++    // Quest port: plain reflection, not AccessTools.FieldRefAccess, which emits a DynamicMethod that IL2CPP cannot
++    // run; its failure in the static constructor would break the patched method itself (as in patch 0014)
++    private static readonly FieldInfo HookPullingField = AccessTools.Field(typeof(RescueHook), "isPulling");
++    private static readonly FieldInfo HookTargetField = AccessTools.Field(typeof(RescueHook), "targetPlayer");
++    private static bool HookPullingRef(RescueHook hook) => HookPullingField?.GetValue(hook) is bool pulling && pulling;
++    private static Character HookTargetRef(RescueHook hook) => HookTargetField?.GetValue(hook) as Character;
+     private static readonly MethodInfo LetGoMethod = AccessTools.Method(typeof(RescueHook), "RPCA_LetGo");
+     private static Item ropeItem;
+     private static bool isRopePressed;
+@@ -588,8 +590,10 @@
+ [HarmonyPatch(typeof(ItemAudioManager), "Update")]
+ internal static class LeftUseAnimationPatch
+ {
+-    private static readonly AccessTools.FieldRef<ItemAudioManager, Character> CharacterRef =
+-        AccessTools.FieldRefAccess<ItemAudioManager, Character>("character");
++    // Quest port: plain reflection, not AccessTools.FieldRefAccess, which emits a DynamicMethod that IL2CPP cannot
++    // run; its failure in the static constructor would break the patched method itself (as in patch 0014)
++    private static readonly System.Reflection.FieldInfo CharacterField = AccessTools.Field(typeof(ItemAudioManager), "character");
++    private static Character CharacterRef(ItemAudioManager manager) => CharacterField?.GetValue(manager) as Character;
+ 
+     [HarmonyPostfix]
+     private static void Postfix(ItemAudioManager __instance)

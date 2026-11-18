@@ -1,0 +1,38 @@
+# The Roots' route with the small objects' and the foliage's far distances, one at a time and together (the physics
+# as it is), every route from the segment's spawn; shots around the route's second point as it is and with both.
+solo
+level {level}
+time 12
+wait 25
+call PeakQuest.QuestSpaceWarp.Set True
+segment Tropics
+wait 6
+bench warmup 6
+warp -12 287.5 100
+wait 4
+route a 4 6
+warp -11.6 290 258.5
+wait 4
+around asis 4
+call PeakQuest.QuestPerformance.SmallFar 100
+warp -12 287.5 100
+wait 8
+route small 4 6
+call PeakQuest.QuestPerformance.SmallFar 250
+call PeakQuest.QuestPerformance.FoliageFar 100
+warp -12 287.5 100
+wait 8
+route foliage 4 6
+call PeakQuest.QuestPerformance.SmallFar 100
+warp -12 287.5 100
+wait 8
+route both 4 6
+warp -11.6 290 258.5
+wait 4
+around both 4
+call PeakQuest.QuestPerformance.SmallFar 250
+call PeakQuest.QuestPerformance.FoliageFar 250
+warp -12 287.5 100
+wait 8
+route a2 4 6
+quit

@@ -1,0 +1,40 @@
+# sp94 without a person: the Airport with its renderers out of the GPU Resident Drawer by default (the log's
+# "out of the resident drawer" line, the frame rate at the flicker's spot and at the reference pose), the level's
+# renderers back in it, the main thread without the timed scans (cpu's slow frames), SpaceWarp through its script call
+solo
+wait 12
+pose w1 -4 1.7 92 40 8
+bench spot 8 @w1
+around airport 8 0
+bench ap 8 @airport-000
+level 79
+time 12
+wait 15
+around beach 8 0
+bench beach 8 @beach-000
+cpu beach 8
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+bench beach-sw 8 @beach-000
+call PeakQuest.QuestSpaceWarp.Set False
+wait 3
+segment Tropics
+wait 20
+around tropics 8 0
+bench tropics 8 @tropics-000
+cpu tropics 8
+# The far ivy clumps (a quarter of the triangles beyond IvyFar, 200 m by default): nearer, with a shot each
+call PeakVR.VRFrameTiming.Toggle
+bench ivy200 8 @tropics-000
+call PeakQuest.QuestPerformance.IvyFar 120
+wait 4
+pose ivy120 -11.029 286.979 101.746 0.0 0.0
+bench ivy120 8 @tropics-000
+call PeakQuest.QuestPerformance.IvyFar 70
+wait 4
+pose ivy70 -11.029 286.979 101.746 0.0 0.0
+bench ivy70 8 @tropics-000
+call PeakQuest.QuestPerformance.IvyFar 200
+wait 4
+bench ivy200b 8 @tropics-000
+quit

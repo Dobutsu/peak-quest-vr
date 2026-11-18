@@ -1,0 +1,204 @@
+diff -ruN a/src/PeakVR/VRFoliage.cs b/src/PeakVR/VRFoliage.cs
+--- a/src/PeakVR/VRFoliage.cs	2026-10-22 16:52:11
++++ b/src/PeakVR/VRFoliage.cs	2026-11-09 22:36:48
+@@ -5,13 +5,11 @@
+ 
+ internal static class VRFoliage
+ {
+-    private const float ScanInterval = 3f;
+     private const int SpreadFrames = 4;
+ 
+     private static readonly List<Renderer> foliage = new();
+     private static readonly HashSet<Renderer> tracked = new();
+ 
+-    private static float nextScan;
+     private static int cursor;
+     private static bool culling;
+ 
+@@ -19,10 +17,12 @@
+     {
+         foliage.Clear();
+         tracked.Clear();
+-        nextScan = 0f;
++        schedule.Reset();
+         cursor = 0;
+     }
+ 
++    private static VRSceneScan.Schedule schedule;
++
+     public static void Tick(Camera cam)
+     {
+         if (cam == null || Plugin.Config == null)
+@@ -38,11 +38,9 @@
+ 
+         culling = true;
+ 
+-        if (Time.time >= nextScan)
+-        {
+-            nextScan = Time.time + ScanInterval;
++        // Quest port: after a scene load or a new segment, then once a minute (VRSceneScan), not every 3 s
++        if (schedule.Due())
+             Rescan();
+-        }
+ 
+         var count = foliage.Count;
+         if (count == 0)
+diff -ruN a/src/PeakVR/VRHazardLayer.cs b/src/PeakVR/VRHazardLayer.cs
+--- a/src/PeakVR/VRHazardLayer.cs	2026-10-22 16:52:11
++++ b/src/PeakVR/VRHazardLayer.cs	2026-11-09 22:36:48
+@@ -6,19 +6,19 @@
+ internal static class VRHazardLayer
+ {
+     private const string LayerName = "Hazard";
+-    private const float ScanInterval = 5f;
+ 
+     private static readonly Dictionary<GameObject, int> Original = new();
+-    private static float nextScan;
+     private static int moved;
+ 
+     public static void ScheduleScan()
+     {
+         Original.Clear();
+-        nextScan = 0f;
++        schedule.Reset();
+         moved = 0;
+     }
+ 
++    private static VRSceneScan.Schedule schedule;
++
+     public static void Tick()
+     {
+         if (!Plugin.VrEnabled || Plugin.Config == null)
+@@ -30,10 +30,10 @@
+             return;
+         }
+ 
+-        if (Time.time < nextScan)
++        // Quest port: after a scene load or a new segment, then once a minute (VRSceneScan), not every 5 s
++        if (!schedule.Due())
+             return;
+ 
+-        nextScan = Time.time + ScanInterval;
+         Apply();
+     }
+ 
+diff -ruN a/src/PeakVR/VRRemoteBinoculars.cs b/src/PeakVR/VRRemoteBinoculars.cs
+--- a/src/PeakVR/VRRemoteBinoculars.cs	2026-10-22 16:52:11
++++ b/src/PeakVR/VRRemoteBinoculars.cs	2026-11-09 22:36:42
+@@ -237,6 +237,35 @@
+     private void Rescan()
+     {
+         overlays.Clear();
+-        overlays.AddRange(FindObjectsByType<Action_ShowBinocularOverlay>(FindObjectsSortMode.None));
++
++        // Quest port: not FindObjectsByType (a walk over every script of the level, ~20 ms each second on the Quest).
++        // Binoculars are items or props in a scout's hand: the game's own lists of both, and only while another VR
++        // player is in the room
++        var remoteVr = false;
++        foreach (var character in Character.AllCharacters)
++        {
++            if (character == null || character.IsLocal || !VRNetworking.IsActiveRemote(character))
++                continue;
++
++            remoteVr = true;
++            character.GetComponentsInChildren(true, found);
++            overlays.AddRange(found);
++        }
++
++        if (!remoteVr)
++            return;
++
++        foreach (var item in Item.ALL_ITEMS)
++        {
++            if (item == null)
++                continue;
++
++            item.GetComponentsInChildren(true, found);
++            foreach (var overlay in found)
++                if (!overlays.Contains(overlay))
++                    overlays.Add(overlay);
++        }
+     }
++
++    private readonly List<Action_ShowBinocularOverlay> found = new();
+ }
+diff -ruN a/src/PeakVR/VRSceneScan.cs b/src/PeakVR/VRSceneScan.cs
+--- a/src/PeakVR/VRSceneScan.cs	1970-01-01 01:00:00
++++ b/src/PeakVR/VRSceneScan.cs	2026-11-09 22:36:42
+@@ -0,0 +1,76 @@
++using UnityEngine;
++using UnityEngine.SceneManagement;
++
++namespace PeakVR;
++
++/// <summary>
++/// When a walk over every object of the scene is due (Quest port). FindObjectsByType over a level's ~90,000 renderers,
++/// or over its ~50,000 scripts for one script type, takes about 20 ms on the Quest: on a timer of a few seconds it is a
++/// dropped frame each time (the port's sp91, 09.11: PeakVR's and the port's own timers together made five to six of
++/// them a second in every level). The scene's content changes when a scene loads and when the mountain moves on to its
++/// next segment, so a scan runs 1 s, 5 s and 15 s after either, and then once a minute for what was spawned since.
++/// </summary>
++internal static class VRSceneScan
++{
++    public struct Schedule
++    {
++        private int revision;
++        private int step;
++        private float next;
++
++        /// <summary>True when the scan should run now; asks again after the next change or interval</summary>
++        public bool Due()
++        {
++            Watch();
++            var now = Time.unscaledTime;
++            if (revision != Revision)
++            {
++                revision = Revision;
++                step = 0;
++                next = now + 1f;
++            }
++
++            if (now < next)
++                return false;
++
++            step++;
++            next = now + (step == 1 ? 4f : step == 2 ? 10f : 60f);
++            return true;
++        }
++
++        /// <summary>The next call of Due runs the scan (the owner's own reset)</summary>
++        public void Reset()
++        {
++            revision = Revision;
++            step = 0;
++            next = 0f;
++        }
++    }
++
++    public static int Revision { get; private set; } = 1;
++
++    private static bool hooked;
++    private static float nextPoll;
++    private static int segment = -1;
++
++    private static void Watch()
++    {
++        if (!hooked)
++        {
++            hooked = true;
++            SceneManager.sceneLoaded += (_, _) => Revision++;
++        }
++
++        var now = Time.unscaledTime;
++        if (now < nextPoll)
++            return;
++
++        nextPoll = now + 1f;
++        var current = MapHandler.Exists ? (int)MapHandler.CurrentSegmentNumber : -1;
++        if (current == segment)
++            return;
++
++        segment = current;
++        Revision++;
++    }
++}

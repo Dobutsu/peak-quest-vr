@@ -1,0 +1,380 @@
+--- a/src/PeakVR/Native.cs
++++ b/src/PeakVR/Native.cs
+@@ -62,10 +62,19 @@ internal static class Native
+     [DllImport("advapi32.dll")]
+     public static extern int RegCloseKey(IntPtr hKey);
+ 
+-    [DllImport("Shlwapi.dll", CharSet = CharSet.Ansi)]
+-    public static extern int ShellMessageBox(IntPtr hAppInst, IntPtr hWnd, string lpcText, string lpcTitle,
++    [DllImport("Shlwapi.dll", CharSet = CharSet.Ansi, EntryPoint = "ShellMessageBoxA")]
++    private static extern int ShellMessageBoxNative(IntPtr hAppInst, IntPtr hWnd, string lpcText, string lpcTitle,
+         uint fuStyle);
+ 
++    public static int ShellMessageBox(IntPtr hAppInst, IntPtr hWnd, string lpcText, string lpcTitle,
++        uint fuStyle)
++    {
++        if (PeakVR.Plugin.IsAndroid)
++            return 0;
++
++        return ShellMessageBoxNative(hAppInst, hWnd, lpcText, lpcTitle, fuStyle);
++    }
++
+     [DllImport("kernel32.dll", SetLastError = true)]
+     private static extern IntPtr GetCurrentProcess();
+ 
+@@ -84,6 +93,9 @@ internal static class Native
+     
+     public static bool RegOpenSubKey(ref IntPtr hKey, string lpSubKey, int samDesired)
+     {
++        if (PeakVR.Plugin.IsAndroid)
++            return false;
++
+         var result = RegOpenKeyEx(hKey, lpSubKey, 0, samDesired, out var hNewKey) == 0;
+         if (!result)
+             return false;
+@@ -130,6 +142,9 @@ internal static class Native
+ 
+     public static void BringGameWindowToFront()
+     {
++        if (PeakVR.Plugin.IsAndroid)
++            return;
++
+         var currentPid = GetCurrentProcessId();
+ 
+         var gameWindows = FindWindows(delegate(IntPtr hWnd, IntPtr lParam)
+@@ -158,6 +173,9 @@ internal static class Native
+ 
+     public static bool IsElevated()
+     {
++        if (PeakVR.Plugin.IsAndroid)
++            return false;
++
+         var hToken = IntPtr.Zero;
+         var data = IntPtr.Zero;
+ 
+--- a/src/PeakVR/OpenVRBackend.cs
++++ b/src/PeakVR/OpenVRBackend.cs
+@@ -28,16 +28,19 @@ internal static class OpenVRBackend
+     public const string Choice = "SteamVR (OpenVR)";
+ 
+     public static bool Preferred =>
+-        Plugin.Config != null && Plugin.Config.OpenXRRuntime.Value == Choice;
++        !Plugin.IsAndroid && Plugin.Config != null && Plugin.Config.OpenXRRuntime.Value == Choice;
+ 
+     public static bool Active { get; set; }
+ 
+-    public static bool Installed() => Query(OpenVR.IsRuntimeInstalled);
++    public static bool Installed() => !Plugin.IsAndroid && Query(OpenVR.IsRuntimeInstalled);
+ 
+-    public static bool HeadsetPresent() => Query(OpenVR.IsHmdPresent);
++    public static bool HeadsetPresent() => !Plugin.IsAndroid && Query(OpenVR.IsHmdPresent);
+ 
+     private static bool Query(System.Func<bool> check)
+     {
++        if (Plugin.IsAndroid)
++            return false;
++
+         try
+         {
+             return check();
+@@ -54,6 +57,9 @@ internal static class OpenVRBackend
+ 
+     public static void Configure()
+     {
++        if (Plugin.IsAndroid)
++            return;
++
+         UserDefinedSettings settings = new UserDefinedSettings
+         {
+             stereoRenderingMode = (ushort)OpenVRSettings.StereoRenderingModes.MultiPass,
+@@ -70,6 +76,9 @@ internal static class OpenVRBackend
+ 
+     public static string InitError()
+     {
++        if (Plugin.IsAndroid)
++            return "unavailable (Android)";
++
+         try
+         {
+             return GetInitializationResult().ToString();
+--- a/src/PeakVR/OpenVRInput.cs
++++ b/src/PeakVR/OpenVRInput.cs
+@@ -89,6 +89,9 @@ internal static class OpenVRInput
+ 
+     public static void Start()
+     {
++        if (Plugin.IsAndroid)
++            return;
++
+         wanted = true;
+ 
+         if (runner != null)
+@@ -101,13 +104,16 @@ internal static class OpenVRInput
+ 
+     public static void Stop()
+     {
++        if (Plugin.IsAndroid)
++            return;
++
+         wanted = false;
+         Deactivate();
+     }
+ 
+     public static void Activate()
+     {
+-        if (!wanted || active || failed)
++        if (Plugin.IsAndroid || !wanted || active || failed)
+             return;
+ 
+         try
+@@ -166,7 +172,7 @@ internal static class OpenVRInput
+ 
+     private static void Poll()
+     {
+-        if (!active || InputState.currentUpdateType == InputUpdateType.BeforeRender)
++        if (Plugin.IsAndroid || !active || InputState.currentUpdateType == InputUpdateType.BeforeRender)
+             return;
+ 
+         CVRSystem system = OpenVR.System;
+--- a/src/PeakVR/OpenXR.cs
++++ b/src/PeakVR/OpenXR.cs
+@@ -52,6 +52,10 @@ internal static class OpenXR
+     /// </summary>
+     public static Runtimes GetRuntimes()
+     {
++        // Android: one runtime (the headset's), found by the Android OpenXR loader; nothing to enumerate
++        if (PeakVR.Plugin.IsAndroid)
++            return new Runtimes([]);
++
+         var runtimes = new HashSet<Runtime>();
+ 
+         foreach (var rt in LocateCommonRuntimes())
+@@ -121,6 +125,9 @@ internal static class OpenXR
+     [CanBeNull]
+     private static string GetDefaultRuntimePath()
+     {
++        if (PeakVR.Plugin.IsAndroid)
++            return null;
++
+         if (Native.RegOpenKeyEx(Native.HKEY_LOCAL_MACHINE, "SOFTWARE\\Khronos\\OpenXR\\1", 0, 0x20019, out var hKey) !=
+             0)
+             return null;
+@@ -164,11 +171,14 @@ internal static class OpenXR
+     /// </summary>
+     private static IEnumerable<Runtime> LocateCommonRuntimes()
+     {
++        if (PeakVR.Plugin.IsAndroid)
++            yield break;
++
+         Runtime rt;
+ 
+         // 1. SteamVR — ask Steam directly for the SteamVR install dir (app id 250820) via Steamworks,
+         // the same way CWVR does, instead of parsing the registry + libraryfolders.vdf ourselves.
+         if (SteamAPI.Init() && SteamApps.GetAppInstallDir(new AppId_t(250820), out var path, 240) > 0)
+         {
+             if (Runtime.ReadFromJson(Path.Combine(path, "steamxr_win64.json"), out rt))
+                 yield return rt;
+@@ -412,10 +422,12 @@ internal static class OpenXR
+             if (!xrManagerSettings.isInitializationComplete)
+                 return true;
+ 
+-            PeakVR.OpenVRInput.Stop();
++            if (!PeakVR.Plugin.IsAndroid)
++                PeakVR.OpenVRInput.Stop();
+             xrManagerSettings.StopSubsystems();
+             xrManagerSettings.DeinitializeLoader();
+-            PeakVR.OpenVRBackend.Active = false;
++            if (!PeakVR.Plugin.IsAndroid)
++                PeakVR.OpenVRBackend.Active = false;
+             return true;
+         }
+ 
+@@ -434,13 +446,13 @@ internal static class OpenXR
+         {
+             steamVrHasNoHeadset = false;
+ 
+-            if (PeakVR.OpenVRBackend.Preferred && InitializeOpenVR(false))
++            if (!PeakVR.Plugin.IsAndroid && PeakVR.OpenVRBackend.Preferred && InitializeOpenVR(false))
+                 return true;
+ 
+             if (InitializeOpenXR())
+                 return true;
+ 
+-            if (!PeakVR.OpenVRBackend.Preferred && InitializeOpenVR(atBoot))
++            if (!PeakVR.Plugin.IsAndroid && !PeakVR.OpenVRBackend.Preferred && InitializeOpenVR(atBoot))
+                 return true;
+ 
+             Logger.LogError("Neither OpenXR nor OpenVR could start VR.");
+@@ -474,7 +486,7 @@ internal static class OpenXR
+                 return false;
+             }
+ 
+-            if (Native.IsElevated())
++            if (!PeakVR.Plugin.IsAndroid && Native.IsElevated())
+             {
+                 Logger.LogWarning(
+                     "Application is elevated! Unable to override the XR runtime! Only the system default OpenXR runtime will be available.");
+@@ -532,6 +544,9 @@ internal static class OpenXR
+ 
+         private static bool InitializeOpenVR(bool skipWithoutHeadset)
+         {
++            if (PeakVR.Plugin.IsAndroid)
++                return false;
++
+             if (!PeakVR.OpenVRBackend.Installed())
+             {
+                 Logger.LogInfo("SteamVR is not installed, skipping OpenVR");
+@@ -597,12 +612,14 @@ internal static class OpenXR
+             if (runtime is { } rt)
+             {
+                 Logger.LogInfo($"Attempting to initialize OpenXR on {rt.Name}");
+-                Environment.SetEnvironmentVariable("XR_RUNTIME_JSON", rt.Path);
++                if (!PeakVR.Plugin.IsAndroid)
++                    Environment.SetEnvironmentVariable("XR_RUNTIME_JSON", rt.Path);
+             }
+             else
+             {
+                 Logger.LogInfo("Attempting to initialize OpenXR using default runtime");
+-                Environment.SetEnvironmentVariable("XR_RUNTIME_JSON", null);
++                if (!PeakVR.Plugin.IsAndroid)
++                    Environment.SetEnvironmentVariable("XR_RUNTIME_JSON", null);
+             }
+ 
+             xrGeneralSettings.InitXRSDK();
+@@ -639,23 +656,26 @@ internal static class OpenXR
+             xrGeneralSettings ??= ScriptableObject.CreateInstance<XRGeneralSettings>();
+             xrManagerSettings ??= ScriptableObject.CreateInstance<XRManagerSettings>();
+ 
+-            XRLoader xrLoader = openVR
++            XRLoader xrLoader = !PeakVR.Plugin.IsAndroid && openVR
+                 ? openVRLoader ??= ScriptableObject.CreateInstance<Unity.XR.OpenVR.OpenVRLoader>()
+                 : openXRLoader ??= ScriptableObject.CreateInstance<OpenXRLoader>();
+ 
+-            PeakVR.OpenVRBackend.Active = openVR;
++            if (!PeakVR.Plugin.IsAndroid)
++                PeakVR.OpenVRBackend.Active = openVR;
+             xrGeneralSettings.Manager = xrManagerSettings;
+ 
+             ((List<XRLoader>)xrManagerSettings.activeLoaders).Clear();
+             ((List<XRLoader>)xrManagerSettings.activeLoaders).Add(xrLoader);
+ 
+-            if (openVR)
++            if (!PeakVR.Plugin.IsAndroid && openVR)
+             {
+                 PeakVR.OpenVRBackend.Configure();
+                 return;
+             }
+ 
+-            OpenXRSettings.Instance.renderMode = OpenXRSettings.RenderMode.MultiPass;
++            OpenXRSettings.Instance.renderMode = PeakVR.Plugin.IsAndroid
++                ? OpenXRSettings.RenderMode.SinglePassInstanced
++                : OpenXRSettings.RenderMode.MultiPass;
+             OpenXRSettings.Instance.depthSubmissionMode = OpenXRSettings.DepthSubmissionMode.None;
+ 
+             OpenXRSettings.Instance.optimizeBufferDiscards = true;
+@@ -678,7 +698,7 @@ internal static class OpenXR
+                 Logger.LogWarning($"Could not set SRP foveation API: {e.Message}");
+             }
+ 
+-            if (OpenXRSettings.Instance.features.Length != 0)
++            if (!PeakVR.Plugin.IsAndroid && OpenXRSettings.Instance.features.Length != 0)
+                 return;
+ 
+             var valveIndex = ScriptableObject.CreateInstance<ValveIndexControllerProfile>();
+@@ -699,7 +719,7 @@ internal static class OpenXR
+             oculusTouch.enabled = true;
+             sessionMonitor.enabled = true;
+ 
+-            OpenXRSettings.Instance.features =
++            UnityEngine.XR.OpenXR.Features.OpenXRFeature[] features =
+             [
+                 valveIndex,
+                 hpReverb,
+@@ -710,6 +730,14 @@ internal static class OpenXR
+                 oculusTouch,
+                 sessionMonitor
+             ];
++            // Android: the APK's own features (Meta Quest support, Touch profiles) must stay; add PeakVR's to them
++            if (PeakVR.Plugin.IsAndroid)
++                features = OpenXRSettings.Instance.features
++                    .Concat(features.Where(feature =>
++                        OpenXRSettings.Instance.features.All(existing => existing.GetType() != feature.GetType())))
++                    .ToArray();
++
++            OpenXRSettings.Instance.features = features;
+ 
+             EnableFoveationFeature();
+         }
+--- a/src/PeakVR/Plugin.cs
++++ b/src/PeakVR/Plugin.cs
+@@ -24,6 +24,8 @@ public partial class Plugin : BaseUnityPlugin
+ 
+     internal static void SetVrEnabled(bool value) => VrEnabled = value;
+     public static bool DebugButtons { get; private set; }
++    internal static bool IsAndroid => UnityEngine.Application.platform == UnityEngine.RuntimePlatform.Android;
++
+     private void Awake()
+     {
+         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+@@ -60,7 +62,7 @@ public partial class Plugin : BaseUnityPlugin
+ 
+         gameObject.AddComponent<VRRemoteBinoculars>();
+ 
+-        if (!PreloadRuntimeDependencies())
++        if (!IsAndroid && !PreloadRuntimeDependencies())
+         {
+             Logger.LogError("Disabling mod because required runtime dependencies could not be loaded!");
+             return;
+@@ -113,7 +115,7 @@ public partial class Plugin : BaseUnityPlugin
+         TryBindAnyKey();
+ 
+         mirrorFrame++;
+-        if (mirrorFrame % 60 == 0)
++        if (!IsAndroid && mirrorFrame % 60 == 0)
+         {
+             XRMirror.Assert();
+             XRMirror.AssertBlitMode();
+--- a/src/PeakVR/VRAboutPanel.cs
++++ b/src/PeakVR/VRAboutPanel.cs
+@@ -54,7 +54,7 @@ internal static class VRAboutPanel
+ 
+         // Yellow performance tip — only in VR on DirectX 12, since DX11 is notably faster on PEAK's
+         // Unity 6.3. When shown, shift the lower block down to make room for it.
+-        bool showDx11Tip = Plugin.VrEnabled
++        bool showDx11Tip = !Plugin.IsAndroid && Plugin.VrEnabled
+             && UnityEngine.SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Direct3D12;
+         float dy = showDx11Tip ? -56f : 0f;
+ 
+--- a/src/PeakVR/XRMirror.cs
++++ b/src/PeakVR/XRMirror.cs
+@@ -20,6 +20,9 @@ internal static class XRMirror
+ 
+     public static void Setup()
+     {
++        if (Plugin.IsAndroid)
++            return;
++
+         if (!Resolve())
+             return;
+ 
+@@ -28,6 +31,9 @@ internal static class XRMirror
+ 
+     public static void AssertBlitMode()
+     {
++        if (Plugin.IsAndroid)
++            return;
++
+         var displays = new List<XRDisplaySubsystem>();
+         SubsystemManager.GetInstances(displays);
+ 
+@@ -54,6 +60,9 @@ internal static class XRMirror
+ 
+     public static void Assert()
+     {
++        if (Plugin.IsAndroid)
++            return;
++
+         if (materialField == null)
+             return;
+ 
+

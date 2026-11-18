@@ -1,0 +1,8 @@
+# For the user to look by themselves: Level_90, the Kiln's segment, the volcano's slope (31 1192 2103); the game
+# stays running (no quit)
+solo
+level 90
+wait 10
+segment TheKiln
+wait 8
+warp 31 1192 2103

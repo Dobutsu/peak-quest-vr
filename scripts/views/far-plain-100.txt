@@ -1,0 +1,130 @@
+# far-plain.txt on level 100 (the map of 12.11.2026: Roots in place of Tropics), not level 79.
+# without the far stand-ins (SetFar 0, Merge False from the start).
+# Four variants per place: FarClip 250/600/1000/250 with SmallFar 0/250/250/0,
+# The foliage rule owns its renderers (FoliageFar 250 with the far variants); 4 shots at 1000 m per place;
+# to measure the cost of the plain geometry at increasing distances.
+call PeakQuest.QuestFarProxies.SetFar 0
+call PeakQuest.QuestFarProxies.Merge False
+solo
+level 100
+time 12
+wait 15
+around beach 8 0
+around beach-down 4 35
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 8
+bench beach-far250 10 @beach-000~beach-180
+call PeakQuest.QuestPerformance.FarClip 600
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 8
+bench beach-far600 10 @beach-000~beach-180
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 8
+bench beach-far1000 10 @beach-000~beach-180
+around beach 8 0
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 8
+bench beach-far250b 10 @beach-000~beach-180
+segment Tropics
+around tropics 8 0
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 8
+bench tropics-far250 10 @tropics-000~tropics-180
+call PeakQuest.QuestPerformance.FarClip 600
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 8
+bench tropics-far600 10 @tropics-000~tropics-180
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 8
+bench tropics-far1000 10 @tropics-000~tropics-180
+around tropics 8 0
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 8
+bench tropics-far250b 10 @tropics-000~tropics-180
+segment Alpine
+around alpine 8 0
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 8
+bench alpine-far250 10 @alpine-000~alpine-180
+call PeakQuest.QuestPerformance.FarClip 600
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 8
+bench alpine-far600 10 @alpine-000~alpine-180
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 8
+bench alpine-far1000 10 @alpine-000~alpine-180
+around alpine 8 0
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 8
+bench alpine-far250b 10 @alpine-000~alpine-180
+segment Caldera
+around caldera 8 0
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 8
+bench caldera-far250 10 @caldera-000~caldera-180
+call PeakQuest.QuestPerformance.FarClip 600
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 8
+bench caldera-far600 10 @caldera-000~caldera-180
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 8
+bench caldera-far1000 10 @caldera-000~caldera-180
+around caldera 8 0
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 8
+bench caldera-far250b 10 @caldera-000~caldera-180
+segment Peak
+around peak 4 0
+around peak-down 4 35
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 8
+bench peak-far250 10 @peak-down-000~peak-down-180
+call PeakQuest.QuestPerformance.FarClip 600
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 8
+bench peak-far600 10 @peak-down-000~peak-down-180
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 8
+bench peak-far1000 10 @peak-down-000~peak-down-180
+around peak-down 4 35
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 8
+bench peak-far250b 10 @peak-down-000~peak-down-180
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0

@@ -1,0 +1,66 @@
+# E4/C2 from sp42: the frame keeps MSAA 4x (until sp41 PeakVR's sharpening set 1x at every camera build, so the levels
+# ran without MSAA) and the vines go beyond 120 m (VineFar). MSAA 4x against 1x in every biome, alternated; in Tropics
+# and the Kiln the vines' cut against none, with shots
+solo
+level 79
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+pose beach-000 15.949 3.566 -373.628 0.0 0.0
+bench beach-m4 8 @beach-000
+call PeakQuest.QuestPerformance.Msaa 1
+wait 3
+bench beach-m1 8 @beach-000
+call PeakQuest.QuestPerformance.Msaa 4
+wait 3
+bench beach-m4b 8 @beach-000
+segment Tropics
+wait 5
+pose t0 -11.029 286.979 101.746 0.0 0.0
+bench tropics-m4 8 @t0
+call PeakQuest.QuestPerformance.Msaa 1
+wait 3
+bench tropics-m1 8 @t0
+call PeakQuest.QuestPerformance.Msaa 4
+wait 3
+bench tropics-m4b 8 @t0
+call PeakQuest.QuestPerformance.VineFar 0
+wait 3
+bench tropics-m4-allvines 8 @t0
+call PeakQuest.QuestPerformance.VineFar 120
+segment Alpine
+wait 5
+pose alpine-000 -11.203 566.594 522.294 0.0 0.0
+bench alpine-m4 8 @alpine-000
+call PeakQuest.QuestPerformance.Msaa 1
+wait 3
+bench alpine-m1 8 @alpine-000
+call PeakQuest.QuestPerformance.Msaa 4
+wait 3
+bench alpine-m4b 8 @alpine-000
+segment Caldera
+wait 5
+pose caldera-000 -4.098 868.258 1215.620 0.0 0.0
+bench caldera-m4 8 @caldera-000
+call PeakQuest.QuestPerformance.Msaa 1
+wait 3
+bench caldera-m1 8 @caldera-000
+call PeakQuest.QuestPerformance.Msaa 4
+wait 3
+bench caldera-m4b 8 @caldera-000
+segment TheKiln
+wait 5
+around kiln 4 0
+bench kiln-m4 8 @kiln-000
+call PeakQuest.QuestPerformance.Msaa 1
+wait 3
+bench kiln-m1 8 @kiln-000
+call PeakQuest.QuestPerformance.Msaa 4
+wait 3
+bench kiln-m4b 8 @kiln-000
+call PeakQuest.QuestPerformance.VineFar 0
+wait 3
+around kiln-allvines 4 0
+bench kiln-m4-allvines 8 @kiln-000
+call PeakQuest.QuestPerformance.VineFar 120
+quit

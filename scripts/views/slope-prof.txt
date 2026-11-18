@@ -1,0 +1,16 @@
+# The volcano's slope (31 1192 2103): long holds at far 250 and far 80 for ovrgpuprofiler -r
+solo
+level 90
+time 12
+wait 15
+segment TheKiln
+wait 8
+warp 31 1192 2103
+wait 8
+pose k 31 1193.6 2103 0 0
+bench far250 40 @k
+call PeakQuest.QuestPerformance.FarClip 80
+wait 2
+bench far80 40 @k
+call PeakQuest.QuestPerformance.FarClip 250
+quit

@@ -1,0 +1,7 @@
+# The once-a-minute freeze in the levels (11.11: 0.86-0.9 s on the beach with SpaceWarp, about 0.5 s in sp94-sp95's
+# logs without): stand on the beach for four minutes; the "[hitch]" lines name the garbage collections and our
+# scans in each frame over 0.25 s (sp96-asw4).
+solo
+level 99
+time 12
+wait 240

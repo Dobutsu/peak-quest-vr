@@ -1,0 +1,24 @@
+# The Tropics slot's heavy view (round 3: the level test's "scout-before" bench, GPU 31-44 ms) on Level_102:
+# the four directions at the route's first point, then what each class of renderer costs in the heaviest one.
+# Shots pin the view; a bench after a shot measures that pose. SpaceWarp on, as in the level test. docs/level-tests.md
+solo
+level 102
+time 12
+wait 15
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+segment Tropics
+wait 8
+bench warmup 6
+pose t1-000 -11.4 275.8 141.6 0 0
+bench t1-000 6
+pose t1-090 -11.4 275.8 141.6 90 0
+bench t1-090 6
+pose t1-180 -11.4 275.8 141.6 180 0
+bench t1-180 6
+pose t1-270 -11.4 275.8 141.6 270 0
+bench t1-270 6
+pose t2-000 -12.0 216.8 254.6 0 0
+bench t2-000 6
+pose t2-180 -12.0 216.8 254.6 180 0
+bench t2-180 6

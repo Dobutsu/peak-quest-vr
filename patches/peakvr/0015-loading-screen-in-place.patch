@@ -1,0 +1,136 @@
+diff -ruN a/src/PeakVR/VRLoadingScreen.cs b/src/PeakVR/VRLoadingScreen.cs
+--- a/src/PeakVR/VRLoadingScreen.cs	2026-11-17 01:32:27
++++ b/src/PeakVR/VRLoadingScreen.cs	2026-11-17 01:33:00
+@@ -28,9 +28,21 @@
+     private bool converted;
+     private VRCanvasState originalState;
+ 
++    // Quest port: the screen stays where it was put (3 m ahead at head height, facing the way the head looked, held in
++    // the rig's tracking space) instead of following the head, and while it is opaque the camera draws only it and the
++    // cover: world transparents above the cover's queue (the Airport terminal's) no longer show through, and the frame
++    // the compositor keeps reprojecting through the scene activation's long stall holds nothing but the loading screen
++    private Camera placedFor;
++    private Vector3 placedPosition;
++    private Quaternion placedRotation;
++    private Camera hiddenFor;
++    private int hiddenMask;
++
+     private void Restore()
+     {
+         converted = false;
++        placedFor = null;
++        ShowWorld();
+         originalState.Apply(loadingScreen.canvas);
+ 
+         if (cover != null)
+@@ -72,8 +84,16 @@
+ 
+         UpdateCover(cam, alpha);
+ 
++        if (alpha >= 0.99f && cover != null && cover.enabled)
++            HideWorld(cam);
++        else
++            ShowWorld();
++
+         if (!showing)
++        {
++            placedFor = null;
+             return;
++        }
+ 
+         if (!converted)
+         {
+@@ -84,17 +104,72 @@
+             converted = true;
+         }
+ 
+-        var head = cam.transform;
++        if (placedFor != cam)
++            Place(cam);
++
++        var rig = cam.transform.parent;
+         var rt = (RectTransform)loadingScreen.canvas.transform;
+         rt.localScale = Vector3.one * Scale;
+-        rt.position = head.position + head.forward * Distance;
+-        rt.rotation = head.rotation;
++        rt.position = rig != null ? rig.TransformPoint(placedPosition) : placedPosition;
++        rt.rotation = rig != null ? rig.rotation * placedRotation : placedRotation;
+     }
+ 
+-    private void OnDisable() => HideCover();
++    private void Place(Camera cam)
++    {
++        var head = cam.transform;
++        var forward = Vector3.ProjectOnPlane(head.forward, Vector3.up);
++        if (forward.sqrMagnitude < 0.0001f)
++            forward = Vector3.ProjectOnPlane(head.up, Vector3.up);
++        if (forward.sqrMagnitude < 0.0001f)
++            forward = Vector3.forward;
++        forward.Normalize();
+ 
+-    private void OnDestroy() => HideCover();
++        var position = head.position + forward * Distance;
++        var rotation = Quaternion.LookRotation(forward, Vector3.up);
++        var rig = head.parent;
++        placedPosition = rig != null ? rig.InverseTransformPoint(position) : position;
++        placedRotation = rig != null ? Quaternion.Inverse(rig.rotation) * rotation : rotation;
++        loadingScreen.canvas.worldCamera = cam;
++        placedFor = cam;
++    }
+ 
++    private void HideWorld(Camera cam)
++    {
++        if (hiddenFor == cam)
++            return;
++        ShowWorld();
++        hiddenFor = cam;
++        hiddenMask = cam.cullingMask;
++        cam.cullingMask = LayersOf(loadingScreen.canvas.transform) | LayersOf(cover.transform);
++    }
++
++    private static int LayersOf(Transform root)
++    {
++        var mask = 0;
++        foreach (var t in root.GetComponentsInChildren<Transform>(true))
++            mask |= 1 << t.gameObject.layer;
++        return mask;
++    }
++
++    private void ShowWorld()
++    {
++        if (hiddenFor != null)
++            hiddenFor.cullingMask = hiddenMask;
++        hiddenFor = null;
++    }
++
++    private void OnDisable()
++    {
++        ShowWorld();
++        HideCover();
++    }
++
++    private void OnDestroy()
++    {
++        ShowWorld();
++        HideCover();
++    }
++
+     private void HideCover()
+     {
+         if (cover != null)
+@@ -127,6 +202,7 @@
+             return true;
+ 
+         var go = new GameObject("PeakVR LoadingCover");
++        go.layer = loadingScreen.canvas.gameObject.layer;
+         go.transform.SetParent(cam.transform, false);
+         go.transform.localPosition = new Vector3(0f, 0f, CoverDistance);
+         go.transform.localRotation = Quaternion.identity;
+@@ -141,6 +217,7 @@
+ 
+         var fill = new GameObject("Fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+         fill.transform.SetParent(rt, false);
++        fill.layer = go.layer;
+ 
+         coverFill = fill.GetComponent<Image>();
+         coverFill.raycastTarget = false;

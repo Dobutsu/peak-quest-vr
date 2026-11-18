@@ -1,0 +1,58 @@
+# sp80: the Airport without occlusion culling (QuestPerformance.AirportOcclusion false) against the game's own:
+# dropouts of the grille panel over 20 shots of the user's view each, and what it costs (benches, interleaved)
+solo
+wait 10
+pose user -6.5 1.7 73.5 20 10
+pose a-000 -9.468 2.526 50.449 0 0
+bench warm 6 @user
+bench off 8 @user
+bench off-a000 8 @a-000
+pose off-00 -6.5 1.7 73.5 20 10
+pose off-01 -6.5 1.7 73.5 20 10
+pose off-02 -6.5 1.7 73.5 20 10
+pose off-03 -6.5 1.7 73.5 20 10
+pose off-04 -6.5 1.7 73.5 20 10
+pose off-05 -6.5 1.7 73.5 20 10
+pose off-06 -6.5 1.7 73.5 20 10
+pose off-07 -6.5 1.7 73.5 20 10
+pose off-08 -6.5 1.7 73.5 20 10
+pose off-09 -6.5 1.7 73.5 20 10
+pose off-10 -6.5 1.7 73.5 20 10
+pose off-11 -6.5 1.7 73.5 20 10
+pose off-12 -6.5 1.7 73.5 20 10
+pose off-13 -6.5 1.7 73.5 20 10
+pose off-14 -6.5 1.7 73.5 20 10
+pose off-15 -6.5 1.7 73.5 20 10
+pose off-16 -6.5 1.7 73.5 20 10
+pose off-17 -6.5 1.7 73.5 20 10
+pose off-18 -6.5 1.7 73.5 20 10
+pose off-19 -6.5 1.7 73.5 20 10
+call PeakQuest.QuestPerformance.Occlusion True
+wait 3
+bench on 8 @user
+bench on-a000 8 @a-000
+pose on-00 -6.5 1.7 73.5 20 10
+pose on-01 -6.5 1.7 73.5 20 10
+pose on-02 -6.5 1.7 73.5 20 10
+pose on-03 -6.5 1.7 73.5 20 10
+pose on-04 -6.5 1.7 73.5 20 10
+pose on-05 -6.5 1.7 73.5 20 10
+pose on-06 -6.5 1.7 73.5 20 10
+pose on-07 -6.5 1.7 73.5 20 10
+pose on-08 -6.5 1.7 73.5 20 10
+pose on-09 -6.5 1.7 73.5 20 10
+pose on-10 -6.5 1.7 73.5 20 10
+pose on-11 -6.5 1.7 73.5 20 10
+pose on-12 -6.5 1.7 73.5 20 10
+pose on-13 -6.5 1.7 73.5 20 10
+pose on-14 -6.5 1.7 73.5 20 10
+pose on-15 -6.5 1.7 73.5 20 10
+pose on-16 -6.5 1.7 73.5 20 10
+pose on-17 -6.5 1.7 73.5 20 10
+pose on-18 -6.5 1.7 73.5 20 10
+pose on-19 -6.5 1.7 73.5 20 10
+call PeakQuest.QuestPerformance.Occlusion False
+wait 3
+bench off2 8 @user
+bench off2-a000 8 @a-000
+quit

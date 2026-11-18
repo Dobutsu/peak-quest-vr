@@ -1,0 +1,56 @@
+# C2/D: the transparents drawn with the scene depth read on tile (QuestTransparents; the shaders through
+# PeakQuestSceneDepth.hlsl) in the on-tile frame, against the frame as built (depth copy) and the on-tile frame without
+# it: the sea's foam, smoke, lava; shots, benches, both eyes
+solo
+call PeakQuest.QuestPerformance.Frame manual   # from sp30: the knobs below by hand, from the frame as built
+time 12
+level 79
+time 12
+wait 15
+pose beach-180 15.949 3.566 -373.628 180.0 0.0
+pose beach-135 15.949 3.566 -373.628 135.0 0.0
+pose beach-000 15.949 3.566 -373.628 0.0 0.0
+call PeakVR.VRFrameTiming.Toggle
+bench beach_built 8 @beach-180
+call PeakQuest.QuestPerformance.Features FullScreenPass False
+call PeakQuest.QuestPerformance.Features EdgeDetection False
+call PeakQuest.QuestPerformance.Features Decal False
+call PeakQuest.QuestPerformance.CameraTextures False False
+call PeakQuest.QuestPerformance.OnTile True
+wait 2
+pose beach-180_ontile 15.949 3.566 -373.628 180.0 0.0
+pose beach-135_ontile 15.949 3.566 -373.628 135.0 0.0
+bench beach_ontile 8 @beach-180
+call PeakQuest.QuestTransparents.On True
+wait 2
+pose beach-180_fetch 15.949 3.566 -373.628 180.0 0.0
+pose beach-135_fetch 15.949 3.566 -373.628 135.0 0.0
+pose beach-000_fetch 15.949 3.566 -373.628 0.0 0.0
+bench beach_fetch 8 @beach-180
+bench eyes-fetch 25 @beach-180
+call PeakQuest.QuestPerformance.Msaa 4
+wait 2
+bench beach_fetch_m4 8 @beach-180
+bench eyes-fetchm4 25 @beach-180
+call PeakQuest.QuestTransparents.On False
+wait 2
+bench beach_ontile_m4 8 @beach-180
+call PeakQuest.QuestTransparents.On True
+segment Caldera
+wait 5
+pose caldera-000_fetch -4.098 868.258 1215.620 0.0 0.0
+pose caldera-045_fetch -4.098 868.258 1215.620 45.0 0.0
+bench caldera_fetch_m4 8 @caldera-000
+call PeakQuest.QuestTransparents.On False
+wait 2
+pose caldera-000_ontile -4.098 868.258 1215.620 0.0 0.0
+bench caldera_ontile_m4 8 @caldera-000
+call PeakQuest.QuestPerformance.Msaa 1
+call PeakQuest.QuestPerformance.OnTile False
+call PeakQuest.QuestPerformance.CameraTextures True True
+call PeakQuest.QuestPerformance.Features Decal True
+call PeakQuest.QuestPerformance.Features FullScreenPass True
+wait 2
+pose caldera-000 -4.098 868.258 1215.620 0.0 0.0
+pose caldera-045 -4.098 868.258 1215.620 45.0 0.0
+bench caldera_built 8 @caldera-000

@@ -1,0 +1,20 @@
+# The Airport's baked sun shadows (QuestStaticShadows) against URP's realtime ones, same poses
+solo
+time 12
+wait 8
+pose a-000 -9.468 2.526 50.449 0 0
+pose wall-far -2 1.6 70 290 0
+pose floor -9.468 2.526 50.449 0 50
+pose booth-out -18 2 92 270 10
+bench baked 8 @a-000
+call PeakQuest.QuestStaticShadows.Use False
+wait 2
+pose a-000-rt -9.468 2.526 50.449 0 0
+pose wall-far-rt -2 1.6 70 290 0
+pose floor-rt -9.468 2.526 50.449 0 50
+pose booth-out-rt -18 2 92 270 10
+bench realtime 8 @a-000
+call PeakQuest.QuestStaticShadows.Use True
+wait 2
+bench baked2 8 @a-000
+quit

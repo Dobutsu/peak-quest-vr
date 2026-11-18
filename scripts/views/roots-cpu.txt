@@ -1,0 +1,21 @@
+# Level 100's forest (Roots): the main thread's markers with the character standing inside it (two points of
+# far-roots.txt), against the beach of the same level. Far plane 250 m.
+solo
+level 100
+time 12
+wait 15
+call PeakQuest.QuestPerformance.FarClip 250
+wait 4
+cpu beach 8
+segment Tropics
+wait 6
+cpu roots-start 8
+warp -14.0 238.5 220.6
+wait 6
+cpu roots-a 8
+bench roots-a 6
+warp 0.4 294.2 332.0
+wait 6
+cpu roots-b 8
+bench roots-b 6
+cpu roots-b2 8

@@ -1,0 +1,36 @@
+# The volcano's slope (31 1192 2103), cloud rings off: which distance and which shader hold the GPU
+solo
+level 90
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+segment TheKiln
+wait 8
+warp 31 1192 2103
+wait 8
+pose k 31 1193.6 2103 0 0
+bench base 6 @k
+call PeakQuest.QuestPerformance.FarClip 120
+wait 2
+bench far120 6 @k
+call PeakQuest.QuestPerformance.FarClip 180
+wait 2
+bench far180 6 @k
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock false
+wait 2
+pose k-norock 31 1193.6 2103 0 0
+bench norock 6 @k
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard false
+wait 2
+pose k-nostd 31 1193.6 2103 0 0
+bench nostd 6 @k
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard true
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD false
+wait 2
+bench nofoliage 6 @k
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD true
+wait 2
+bench base2 6 @k
+quit

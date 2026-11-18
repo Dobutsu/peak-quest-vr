@@ -1,0 +1,19 @@
+# E3: the main thread against all threads (render thread, job workers) by profiler marker, in the Airport and at the
+# Kiln's campfire where the main thread waits 12-13 ms for the render thread (sp53). The view is the headset's own
+solo
+wait 10
+cpu airport 4
+cpu airport-all 4 all
+level 90
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+segment TheKiln
+wait 8
+warp -1 862 1950
+wait 6
+warpto camp Campfire 0 5
+cpu camp 4
+cpu camp-all 4 all
+bench camp 6 @camp
+quit

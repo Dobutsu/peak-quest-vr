@@ -1,0 +1,49 @@
+# E4: Tropics is geometry in the on-tile frame (sp39: W/Vine 16 ms, FoliageGD 26 ms, MSAA 4x 21 ms at tropics-000,
+# most of it far behind the dune: 53 vines and 1540 clumps at 150-250 m). Ways to send less of it, with shots to see
+# what each loses: the GPU Resident Drawer's occlusion culling, vines and leaves hidden beyond 150 / 120 m
+# (FoliageFar, W/Vine added to its shaders), MSAA 2x; the baseline again at the end
+solo
+level 79
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+segment Tropics
+wait 5
+pose t0-base -11.029 286.979 101.746 0.0 0.0
+pose t90-base -11.029 286.979 101.746 90.0 0.0
+bench base 8 @t0-base
+call PeakQuest.QuestPerformance.ResidentDrawer occlusion
+wait 3
+pose t0-occl -11.029 286.979 101.746 0.0 0.0
+pose t90-occl -11.029 286.979 101.746 90.0 0.0
+bench occl 8 @t0-base
+call PeakQuest.QuestPerformance.ResidentDrawer on
+wait 3
+bench base-b 8 @t0-base
+call PeakQuest.QuestPerformance.DetailShader W/Vine
+call PeakQuest.QuestPerformance.FoliageFar 150
+wait 3
+pose t0-far150 -11.029 286.979 101.746 0.0 0.0
+pose t90-far150 -11.029 286.979 101.746 90.0 0.0
+bench far150 8 @t0-base
+call PeakQuest.QuestPerformance.FoliageFar 120
+wait 3
+pose t0-far120 -11.029 286.979 101.746 0.0 0.0
+pose t90-far120 -11.029 286.979 101.746 90.0 0.0
+bench far120 8 @t0-base
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.DetailShader -W/Vine
+call PeakQuest.QuestPerformance.Msaa 2
+wait 3
+bench msaa2 8 @t0-base
+call PeakQuest.QuestPerformance.Msaa 4
+wait 3
+bench base-c 8 @t0-base
+bench t90-base 8 @t90-base
+call PeakQuest.QuestPerformance.DetailShader W/Vine
+call PeakQuest.QuestPerformance.FoliageFar 150
+wait 3
+bench t90-far150 8 @t90-base
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.DetailShader -W/Vine
+quit

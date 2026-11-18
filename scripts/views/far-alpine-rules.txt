@@ -1,0 +1,68 @@
+# Alpine: what the far plane costs the main thread against what our own rules (FoliageFar, SmallFar) cost.
+# Four combinations, each a sweeping bench, a still bench and a cpu recording.
+call PeakQuest.QuestFarProxies.SetFar 0
+call PeakQuest.QuestFarProxies.Merge False
+solo
+level 79
+time 12
+wait 15
+segment Alpine
+around alpine 8 0
+call PeakQuest.QuestPerformance.FarClip 250
+wait 6
+cpu c250a 8
+call PeakQuest.QuestPerformance.FarClip 1000
+wait 6
+cpu c1000a 8
+call PeakQuest.QuestPerformance.FarClip 250
+wait 6
+cpu c250b 8
+call PeakQuest.QuestPerformance.FarClip 1000
+wait 6
+cpu c1000b 8
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 6
+bench f250-off-sweep 8 @alpine-000~alpine-180
+bench f250-off-still 6 @alpine-000
+cpu f250-off 6
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+bench f250-on-sweep 8 @alpine-000~alpine-180
+bench f250-on-still 6 @alpine-000
+cpu f250-on 6
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+bench f1000-on-sweep 8 @alpine-000~alpine-180
+bench f1000-on-still 6 @alpine-000
+cpu f1000-on 6
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 6
+bench f1000-off-sweep 8 @alpine-000~alpine-180
+bench f1000-off-still 6 @alpine-000
+cpu f1000-off 6
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 6
+bench f250-offb-sweep 8 @alpine-000~alpine-180
+bench f250-offb-still 6 @alpine-000
+cpu f250-offb 6
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+bench f1000-onb-sweep 8 @alpine-000~alpine-180
+bench f1000-onb-still 6 @alpine-000
+cpu f1000-onb 6
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250

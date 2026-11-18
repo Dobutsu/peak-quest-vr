@@ -1,0 +1,40 @@
+# The blue glow on the mountain: in the user's play of 02.11 the frame rate was worst there and it made them feel
+# sick ("usually a statue with an artefact"). Which object glows is not known yet: Peak.ScoutStatue (the amulet
+# statue, with imbueLight), Peak.ScoutmasterSoulPillar and RespawnChest are the candidates. In each segment: next to
+# the nearest one, a shot looking at it, and a bench pinned to that view; at the first statue also foveation high (1)
+# against medium (0.5), alternated. Foveation goes into PeakVR's settings file: the script ends on 0.5, the default. The segment's own bench view (as in biomes.txt) is the baseline.
+solo
+level 79
+time 12
+wait 15
+warpto statue-beach Peak.ScoutStatue 0 4
+bench statue-beach 8 @statue-beach
+warpto pillar-beach Peak.ScoutmasterSoulPillar 0 4
+warpto chest-beach RespawnChest 0 4
+segment Tropics
+around tropics 2 0
+bench tropics 8 @tropics-000
+warpto statue-tropics Peak.ScoutStatue 0 4
+bench statue-tropics-fov1 8 @statue-tropics
+call PeakQuest.QuestPerformance.Foveation 0.5
+bench statue-tropics-fov05 8 @statue-tropics
+call PeakQuest.QuestPerformance.Foveation 1
+bench statue-tropics-fov1b 8 @statue-tropics
+call PeakQuest.QuestPerformance.Foveation 0.5
+bench statue-tropics-fov05b 8 @statue-tropics
+call PeakQuest.QuestPerformance.Foveation 0.5
+warpto pillar-tropics Peak.ScoutmasterSoulPillar 0 4
+warpto chest-tropics RespawnChest 0 4
+bench chest-tropics 8 @chest-tropics
+segment Alpine
+around alpine 2 0
+bench alpine 8 @alpine-000
+warpto statue-alpine Peak.ScoutStatue 0 4
+bench statue-alpine 8 @statue-alpine
+warpto chest-alpine RespawnChest 0 4
+bench chest-alpine 8 @chest-alpine
+segment Caldera
+warpto statue-caldera Peak.ScoutStatue 0 4
+bench statue-caldera 8 @statue-caldera
+warpto pillar-caldera Peak.ScoutmasterSoulPillar 0 4
+quit

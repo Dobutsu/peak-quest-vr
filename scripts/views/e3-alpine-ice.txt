@@ -1,0 +1,38 @@
+# E3: Alpine r5 (Level_91, -44 545 898): is the GPU's 26-35 ms the ice rocks (W/Peak_Ice, an auto-ported shader of
+# three triplanar layers, ~all of the view) and is it shading or geometry? Each variant between two bases
+solo
+level 91
+time 12
+wait 15
+segment Alpine
+wait 10
+warp -44 545 898
+wait 8
+pose r5 -44 546.6 898 345 0
+bench warm 6 @r5
+bench base 8 @r5
+call PeakQuest.QuestPerformance.ShaderOff Peak_Ice false
+wait 2
+pose r5-iceoff -44 546.6 898 345 0
+bench iceoff 8 @r5
+call PeakQuest.QuestPerformance.ShaderOff Peak_Ice true
+wait 2
+bench base2 8 @r5
+call PeakQuest.QuestPerformance.ShaderSwap Peak_Ice W/Peak_Standard
+wait 2
+pose r5-std -44 546.6 898 345 0
+bench std 8 @r5
+call PeakQuest.QuestPerformance.ShaderSwap Peak_Ice Universal+Render+Pipeline/Unlit
+wait 2
+pose r5-unlit -44 546.6 898 345 0
+bench unlit 8 @r5
+call PeakQuest.QuestPerformance.ShaderSwap x -
+wait 2
+bench base3 8 @r5
+call PeakQuest.QuestPerformance.Scale 0.7
+wait 2
+bench scale07 8 @r5
+call PeakQuest.QuestPerformance.Scale 1
+wait 2
+bench base4 8 @r5
+quit

@@ -1,0 +1,29 @@
+# The Scoutmaster's effect on the beach of level {level}: the on-tile overlay (the default) against the game's own
+# full-screen pass (the frame as built) and nothing, with him 12 m in front of the character. Eyes: quest-eyes.sh
+# during the `eyes-` benches.
+solo
+level {level}
+time 12
+wait 15
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+bench before 6
+summon scoutmaster 12
+wait 8
+bench eyes-overlay 12
+call PeakQuest.QuestPerformance.ScaryMode full
+summon scoutmaster 12
+wait 6
+bench eyes-full 12
+call PeakQuest.QuestPerformance.ScaryMode off
+summon scoutmaster 12
+wait 6
+bench eyes-off 12
+call PeakQuest.QuestPerformance.ScaryMode overlay
+summon scoutmaster 12
+wait 6
+bench overlay-again 8
+summon off
+wait 8
+bench after 6
+quit

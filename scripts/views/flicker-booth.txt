@@ -1,0 +1,18 @@
+# The Airport's flicker (pieces drawn at another object's place, per eye) with the GPU Resident Drawer on: is it the
+# photo booth's DisplayCamera, a second camera drawing through the drawer every frame (the levels have none)?
+# XR view pinned at the grille panel by the benches; the eyes recorded by adb screenrecord during each bench
+solo
+wait 10
+pose grille -6.5 1.7 73.5 20 10
+bench base 12 @grille
+call PeakQuest.QuestPerformance.CameraOff DisplayCamera False
+wait 3
+bench nobooth 12 @grille
+call PeakQuest.QuestPerformance.CameraOff DisplayCamera True
+wait 3
+bench base2 12 @grille
+call PeakQuest.QuestPerformance.CameraOff DisplayCamera False
+wait 3
+bench nobooth2 12 @grille
+call PeakQuest.QuestPerformance.CameraOff DisplayCamera True
+quit

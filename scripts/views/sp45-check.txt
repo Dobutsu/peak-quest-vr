@@ -1,0 +1,17 @@
+# sp45: the photo booth's screen with the Forward+ buffers at zero (sp44: 1 fps inside the booth), Tropics again
+solo
+wait 8
+call PeakVR.VRFrameTiming.Toggle
+warp -25.5 1.8 96.5
+wait 3
+pose booth -26.4 3.4 98.6 180 0
+bench eyes-booth 15 @booth
+level 79
+time 12
+wait 15
+segment Tropics
+wait 8
+pose t0 -11.029 286.979 101.746 0.0 0.0
+bench tropics 8 @t0
+bench tropics-b 8 @t0
+quit

@@ -1,0 +1,37 @@
+# One level's test, the same for every level (scripts/level-sweep.sh puts the number in): each segment's route from
+# where the game puts the character to the segment's campfire, 4 points of 6 s with the view sweeping, the main
+# thread's markers at the slowest point; then the Scoutmaster in the Tropics slot: the on-tile
+# overlay, then the game's own pass (his throw can kill: `segment` and `route` revive the character). The port's defaults,
+# SpaceWarp on (the target: 36 frames a second). docs/level-tests.md
+solo
+level {level}
+time 12
+wait 15
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+# the first bench after a load has the shaders' first uses in it: one that is not graded
+bench warmup 6
+route beach 4 6
+segment Tropics
+wait 6
+route tropics 4 6
+bench scout-before 6
+summon scoutmaster 12
+wait 8
+bench scout-near 8
+call PeakQuest.QuestPerformance.ScaryMode full
+wait 3
+bench scout-full 8
+call PeakQuest.QuestPerformance.ScaryMode overlay
+summon off
+wait 4
+segment Alpine
+wait 6
+route alpine 4 6
+segment Caldera
+wait 6
+route caldera 4 6
+segment TheKiln
+wait 6
+route kiln 4 6
+quit

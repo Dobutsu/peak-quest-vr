@@ -1,0 +1,67 @@
+# Tropics at a 1000 m far plane, still views: where the 140 ms frames of the sweeping benches are (5 % of the
+# frames; the median stays at 30 ms) and what takes them away. The simple rock fragment (RockFar) gave nothing
+# (run quest-asw12-tropics-rock), render scale 0.7 and the rocks off did (quest-asw11-tropics-bisect).
+call PeakQuest.QuestFarProxies.SetFar 0
+call PeakQuest.QuestFarProxies.Merge False
+solo
+level 79
+time 12
+wait 15
+segment Tropics
+around tropics 8 0
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+bench n-base 6 @tropics-000
+call PeakQuest.QuestPerformance.RockList 250 400
+call PeakQuest.QuestPerformance.RockList 0 250
+call PeakQuest.QuestPerformance.RockBand * 250 400 false
+wait 3
+bench n-band-250-400 6 @tropics-000
+call PeakQuest.QuestPerformance.RockBand * 250 400 true
+call PeakQuest.QuestPerformance.RockBand * 400 1000 false
+wait 3
+bench n-band-400-1000 6 @tropics-000
+call PeakQuest.QuestPerformance.RockBand * 400 1000 true
+call PeakQuest.QuestPerformance.RockBand * 0 250 false
+wait 3
+bench n-band-0-250 6 @tropics-000
+call PeakQuest.QuestPerformance.RockBand * 0 250 true
+call PeakQuest.QuestPerformance.RockBand * 250 300 false
+wait 3
+bench n-band-250-300 6 @tropics-000
+call PeakQuest.QuestPerformance.RockBand * 250 300 true
+call PeakQuest.QuestPerformance.RockBand * 300 350 false
+wait 3
+bench n-band-300-350 6 @tropics-000
+call PeakQuest.QuestPerformance.RockBand * 300 350 true
+call PeakQuest.QuestPerformance.RockBand * 350 400 false
+wait 3
+bench n-band-350-400 6 @tropics-000
+call PeakQuest.QuestPerformance.RockBand * 350 400 true
+call PeakQuest.QuestPerformance.RockBand RockFinal 250 1000 false
+wait 3
+bench n-rockfinal 6 @tropics-000
+call PeakQuest.QuestPerformance.RockBand RockFinal 250 1000 true
+call PeakQuest.QuestPerformance.RockBand Base 250 1000 false
+wait 3
+bench n-basemesh 6 @tropics-000
+call PeakQuest.QuestPerformance.RockBand Base 250 1000 true
+call PeakQuest.QuestPerformance.RockBand Thorns 250 1000 false
+wait 3
+bench n-thorns 6 @tropics-000
+call PeakQuest.QuestPerformance.RockBand Thorns 250 1000 true
+call PeakQuest.QuestPerformance.RockBand GiantTree 250 1000 false
+wait 3
+bench n-gianttree 6 @tropics-000
+call PeakQuest.QuestPerformance.RockBand GiantTree 250 1000 true
+call PeakQuest.QuestPerformance.RockBand Cliff 250 1000 false
+wait 3
+bench n-cliff 6 @tropics-000
+call PeakQuest.QuestPerformance.RockBand Cliff 250 1000 true
+wait 3
+bench n-base2 6 @tropics-000
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0

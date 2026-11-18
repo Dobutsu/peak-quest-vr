@@ -1,0 +1,76 @@
+--- a/src/PeakVR/PeakLibUiHooks.cs	2026-10-24 01:00:00
++++ b/src/PeakVR/PeakLibUiHooks.cs	2026-10-24 01:00:00
+@@ -0,0 +1,73 @@
++using System.Reflection;
++using HarmonyLib;
++using UnityEngine;
++
++namespace PeakVR;
++
++// PEAKLib.UI builds its menu entries (PeakVR's VR settings among them) from MonoDetour hooks that it installs at
++// runtime; under IL2CPP (the Quest build) MonoDetour cannot hook anything, so the VR settings never showed. The same
++// hooks as Harmony patches, which the Quest build bakes into the game: each calls PEAKLib.UI's own hook method.
++internal static class PeakLibUiHooks
++{
++    private static MethodInfo Hook(string type, string method) =>
++        AccessTools.Method(AccessTools.TypeByName("PEAKLib.UI.Hooks." + type), method);
++
++    private static void Call(MethodInfo hook, object self)
++    {
++        if (hook == null)
++            return;
++        try
++        {
++            hook.Invoke(null, new[] { self });
++        }
++        catch (System.Exception e)
++        {
++            Debug.LogWarning($"[PeakVR] PEAKLib.UI hook {hook.DeclaringType?.Name}.{hook.Name}: {e.InnerException ?? e}");
++        }
++    }
++
++    [HarmonyPatch(typeof(MainMenu), nameof(MainMenu.Start))]
++    private static class MainMenuStart
++    {
++        private static readonly MethodInfo Target = Hook("PauseMenuHooks", "Postfix_Start");
++
++        [HarmonyPostfix]
++        private static void Postfix(MainMenu __instance) => Call(Target, __instance);
++    }
++
++    [HarmonyPatch(typeof(MainMenuSettingsPage), "Start")]
++    private static class MainMenuSettingsPageStart
++    {
++        private static readonly MethodInfo Target = Hook("MainMenuSettingsPageHooks", "Prefix_Start");
++
++        [HarmonyPrefix]
++        private static void Prefix(MainMenuSettingsPage __instance) => Call(Target, __instance);
++    }
++
++    [HarmonyPatch(typeof(PauseMenuSettingsMenuPage), "Start")]
++    private static class PauseMenuSettingsMenuPageStart
++    {
++        private static readonly MethodInfo Target = Hook("PauseMenuSettingsMenuPageHooks", "Prefix_Start");
++
++        [HarmonyPrefix]
++        private static void Prefix(PauseMenuSettingsMenuPage __instance) => Call(Target, __instance);
++    }
++
++    [HarmonyPatch(typeof(PauseMenuMainPage), "Start")]
++    private static class PauseMenuMainPageStart
++    {
++        private static readonly MethodInfo Target = Hook("PauseMenuMainPageHooks", "PostfixEnable");
++
++        [HarmonyPostfix]
++        private static void Postfix(PauseMenuMainPage __instance) => Call(Target, __instance);
++    }
++
++    [HarmonyPatch(typeof(PauseMenuControlsPage), "Awake")]
++    private static class PauseMenuControlsPageAwake
++    {
++        private static readonly MethodInfo Target = Hook("PauseMenuControlsPageHooks", "Prefix_Start");
++
++        [HarmonyPrefix]
++        private static void Prefix(PauseMenuControlsPage __instance) => Call(Target, __instance);
++    }
++}

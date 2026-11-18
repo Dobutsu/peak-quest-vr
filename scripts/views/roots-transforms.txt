@@ -1,0 +1,22 @@
+# What changes transforms every frame in the forest and under how big a root (level 100, Roots; a development build
+# for cpu). TransformChangeSystem is 0.7 ms a frame on the beach and 3.1 ms at roots-b with the same number of calls;
+# the A/B makes the movers inside big roots roots themselves and measures again.
+solo
+level 100
+time 12
+wait 15
+transforms beach 30
+cpu beach 6
+segment Tropics
+wait 6
+warp 0.4 294.2 332.0
+wait 10
+cpu roots-b 6
+transforms roots-b 30
+detach * 1000
+wait 3
+cpu roots-b-detached 6
+transforms roots-b-detached 30
+detach -
+wait 3
+cpu roots-b-again 6

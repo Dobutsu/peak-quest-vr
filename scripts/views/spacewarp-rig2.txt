@@ -1,0 +1,25 @@
+# SpaceWarp's motion vectors (Meta's overlay, set from the host during the long wait), headset still on a table:
+# where the static world's oscillating vectors (spacewarp-rig.txt, 11.11) come from. The player's view as it is;
+# PeakVR's rig frozen (VRHeadRig off); the rewritten shaders' objects out of the pass (Far 0.01); then a pinned yaw
+# sweep with the objects' pass on and off: for a rotation the objects' vectors and the camera motion fill must agree.
+solo
+wait 10
+call PeakQuest.QuestSpaceWarp.Set True
+call PeakQuest.QuestSpaceWarp.Passes True
+wait 45
+bench a-on 14
+component VRHeadRig off
+wait 1
+bench b-frozen 14
+component VRHeadRig on
+call PeakQuest.QuestSpaceWarp.Far 0.01
+wait 1
+bench c-far 14
+call PeakQuest.QuestSpaceWarp.Far 0
+around airport 8 0
+bench d-sweep-on 14 @airport-000~airport-001
+call PeakQuest.QuestSpaceWarp.Passes False
+bench e-sweep-off 14 @airport-000~airport-001
+call PeakQuest.QuestSpaceWarp.Set False
+wait 3
+quit

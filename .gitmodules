@@ -1,0 +1,3 @@
+[submodule "external/PeakVR"]
+	path = external/PeakVR
+	url = https://github.com/Andrey04o/PeakVR.git

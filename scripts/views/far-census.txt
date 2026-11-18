@@ -1,0 +1,21 @@
+# What the 250 m far plane and lodBias 0.4 hide (11.11: the mountain's parts appear out of the air from the beach,
+# the view down from the mountain is cut): an 8-way census at the beach, a look down from it, every biome and the
+# peak looking down; each shot's .far.tsv lists the hidden renderers with size, distance, layer and triangles.
+# The shot names are the PC run's (pc-biomes): quest-report takes their poses.
+solo
+level 79
+time 12
+wait 15
+around beach 8 0
+around beach-down 4 35
+segment Tropics
+around tropics 8 0
+segment Alpine
+around alpine 8 0
+segment Caldera
+around caldera 8 0
+segment TheKiln
+around kiln 8 0
+segment Peak
+around peak 4 0
+around peak-down 4 35

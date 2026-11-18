@@ -1,0 +1,45 @@
+# Tropics at a 1000 m far plane, still views: hypothesis testing
+call PeakQuest.QuestFarProxies.SetFar 0
+call PeakQuest.QuestFarProxies.Merge False
+solo
+level 79
+time 12
+wait 15
+segment Tropics
+around tropics 8 0
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+bench h-base 6 @tropics-000
+call PeakQuest.QuestPerformance.Scale 0.8
+wait 4
+bench h-scale080 6 @tropics-000
+call PeakQuest.QuestPerformance.Scale 0.75
+wait 4
+bench h-scale075 6 @tropics-000
+call PeakQuest.QuestPerformance.Scale 0.7
+wait 4
+bench h-scale070 6 @tropics-000
+call PeakQuest.QuestPerformance.Scale 0.85
+call PeakQuest.QuestPerformance.Shadows 0
+wait 4
+bench h-noshadows 6 @tropics-000
+call PeakQuest.QuestPerformance.Shadows 75
+call PeakQuest.QuestSpaceWarp.Set False
+wait 4
+bench h-nospacewarp 6 @tropics-000
+call PeakQuest.QuestSpaceWarp.Set True
+call PeakQuest.QuestPerformance.DrawerExclude *
+wait 8
+bench h-rock-nodrawer 6 @tropics-000
+call PeakQuest.QuestPerformance.DrawerInclude *
+call PeakQuest.QuestPerformance.LodBias 0.1
+wait 4
+bench h-lod-01 6 @tropics-000
+call PeakQuest.QuestPerformance.LodBias 0.4
+wait 4
+bench h-base2 6 @tropics-000
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0

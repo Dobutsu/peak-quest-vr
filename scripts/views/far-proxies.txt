@@ -1,0 +1,25 @@
+# The far stand-ins and merged cells (QuestFarProxies, sp96-asw9): the shots of far-census.txt again, to set beside
+# quest-asw7-far's (the 250 m far plane), with QuestFarProxies.Log after each place.
+solo
+level 79
+time 12
+wait 15
+call PeakQuest.QuestFarProxies.Log
+around beach 8 0
+around beach-down 4 35
+call PeakQuest.QuestFarProxies.Log
+segment Tropics
+around tropics 8 0
+call PeakQuest.QuestFarProxies.Log
+segment Alpine
+around alpine 8 0
+call PeakQuest.QuestFarProxies.Log
+segment Caldera
+around caldera 8 0
+call PeakQuest.QuestFarProxies.Log
+segment TheKiln
+around kiln 8 0
+segment Peak
+around peak 4 0
+around peak-down 4 35
+call PeakQuest.QuestFarProxies.Log

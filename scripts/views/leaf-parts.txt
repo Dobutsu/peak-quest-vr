@@ -1,0 +1,96 @@
+# D2 leaves: what each part of the leaf fragment costs (_PeakQuestFoliageDebug bits: 8 layer textures, 16 light
+# volume, 32 hue shift, 64 height bump, 128 GGX and light through, 248 all of them, 1 flat cut-out); sp17
+solo
+time 12
+level 79
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+pose beach-000 15.949 3.566 -373.628 0.0 0.0
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+wait 2
+bench beach_base 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 8
+wait 2
+bench beach_nolayers 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 16
+wait 2
+bench beach_novolume 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 32
+wait 2
+bench beach_nohue 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 64
+wait 2
+bench beach_nobump 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 128
+wait 2
+bench beach_noggx 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 248
+wait 2
+bench beach_noall 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 1
+wait 2
+bench beach_flat 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+wait 2
+bench beach_base2 8 @beach-000
+segment Tropics
+wait 5
+pose tropics-000 -11.029 286.979 101.746 0.0 0.0
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+wait 2
+bench tropics_base 8 @tropics-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 8
+wait 2
+bench tropics_nolayers 8 @tropics-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 16
+wait 2
+bench tropics_novolume 8 @tropics-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 32
+wait 2
+bench tropics_nohue 8 @tropics-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 64
+wait 2
+bench tropics_nobump 8 @tropics-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 128
+wait 2
+bench tropics_noggx 8 @tropics-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 248
+wait 2
+bench tropics_noall 8 @tropics-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 1
+wait 2
+bench tropics_flat 8 @tropics-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+wait 2
+bench tropics_base2 8 @tropics-000
+segment Alpine
+wait 5
+pose alpine-000 -11.203 566.594 522.294 0.0 0.0
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+wait 2
+bench alpine_base 8 @alpine-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 8
+wait 2
+bench alpine_nolayers 8 @alpine-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 16
+wait 2
+bench alpine_novolume 8 @alpine-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 32
+wait 2
+bench alpine_nohue 8 @alpine-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 64
+wait 2
+bench alpine_nobump 8 @alpine-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 128
+wait 2
+bench alpine_noggx 8 @alpine-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 248
+wait 2
+bench alpine_noall 8 @alpine-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 1
+wait 2
+bench alpine_flat 8 @alpine-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+wait 2
+bench alpine_base2 8 @alpine-000

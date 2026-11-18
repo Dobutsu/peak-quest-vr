@@ -1,0 +1,68 @@
+# The volcano's slope (31 1192 2103): what the frame draws beyond the scene renderers (scene dump), shots at far
+# clip 80/120/180 to diff, and a bisect by layer (LayerOff also takes out scripted draws)
+solo
+level 90
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+segment TheKiln
+wait 8
+warp 31 1192 2103
+wait 8
+pose k 31 1193.6 2103 0 0
+scene k
+bench base 6 @k
+call PeakQuest.QuestPerformance.FarClip 80
+wait 2
+pose k-far80 31 1193.6 2103 0 0
+scene k-far80
+bench far80 6 @k
+call PeakQuest.QuestPerformance.FarClip 120
+wait 2
+pose k-far120 31 1193.6 2103 0 0
+call PeakQuest.QuestPerformance.FarClip 180
+wait 2
+pose k-far180 31 1193.6 2103 0 0
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.LayerOff 0 true
+wait 2
+pose k-no0 31 1193.6 2103 0 0
+bench no-default 6 @k
+call PeakQuest.QuestPerformance.LayerOff 0 false
+call PeakQuest.QuestPerformance.LayerOff 20 true
+wait 2
+pose k-no20 31 1193.6 2103 0 0
+bench no-terrain 6 @k
+call PeakQuest.QuestPerformance.LayerOff 20 false
+call PeakQuest.QuestPerformance.LayerOff 21 true
+wait 2
+pose k-no21 31 1193.6 2103 0 0
+bench no-map 6 @k
+call PeakQuest.QuestPerformance.LayerOff 21 false
+call PeakQuest.QuestPerformance.LayerOff 1 true
+call PeakQuest.QuestPerformance.LayerOff 4 true
+call PeakQuest.QuestPerformance.LayerOff 14 true
+call PeakQuest.QuestPerformance.LayerOff 25 true
+wait 2
+pose k-nomisc 31 1193.6 2103 0 0
+bench no-fx-water-hazard-lighting 6 @k
+call PeakQuest.QuestPerformance.LayerOff 1 false
+call PeakQuest.QuestPerformance.LayerOff 4 false
+call PeakQuest.QuestPerformance.LayerOff 14 false
+call PeakQuest.QuestPerformance.LayerOff 25 false
+call PeakQuest.QuestPerformance.LayerOff 29 true
+call PeakQuest.QuestPerformance.LayerOff 30 true
+call PeakQuest.QuestPerformance.LayerOff 31 true
+call PeakQuest.QuestPerformance.LayerOff 8 true
+call PeakQuest.QuestPerformance.LayerOff 9 true
+wait 2
+pose k-nomisc2 31 1193.6 2103 0 0
+bench no-vines-sdf-post-collide 6 @k
+call PeakQuest.QuestPerformance.LayerOff 29 false
+call PeakQuest.QuestPerformance.LayerOff 30 false
+call PeakQuest.QuestPerformance.LayerOff 31 false
+call PeakQuest.QuestPerformance.LayerOff 8 false
+call PeakQuest.QuestPerformance.LayerOff 9 false
+wait 2
+bench base2 6 @k
+quit

@@ -1,0 +1,29 @@
+# sp46: Tropics' far ivy clumps with 148 triangles beyond 200 m (IvyFar) against the game's 644
+solo
+level 79
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+segment Tropics
+wait 8
+pose t0 -11.029 286.979 101.746 0.0 0.0
+pose t90 -11.029 286.979 101.746 90.0 0.0
+bench tropics-ivyfar 8 @t0
+call PeakQuest.QuestPerformance.IvyFar 0
+wait 3
+pose t0-near -11.029 286.979 101.746 0.0 0.0
+pose t90-near -11.029 286.979 101.746 90.0 0.0
+bench tropics-ivynear 8 @t0
+call PeakQuest.QuestPerformance.IvyFar 200
+wait 3
+bench tropics-ivyfar2 8 @t0
+call PeakQuest.QuestPerformance.IvyFar 150
+wait 3
+pose t0-150 -11.029 286.979 101.746 0.0 0.0
+bench tropics-ivy150 8 @t0
+call PeakQuest.QuestPerformance.IvyFar 200
+segment Alpine
+wait 8
+around alpine 2 0
+bench alpine 8 @alpine-000
+quit

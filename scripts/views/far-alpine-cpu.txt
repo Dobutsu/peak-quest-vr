@@ -1,0 +1,26 @@
+# The plain far plane at different clip distances with small things hidden,
+# without the far stand-ins (SetFar 0, Merge False from the start).
+# Four variants per place: FarClip 250/600/1000/250 with SmallFar 0/250/250/0,
+# The foliage rule owns its renderers (FoliageFar 250 with the far variants); 4 shots at 1000 m per place;
+# to measure the cost of the plain geometry at increasing distances.
+call PeakQuest.QuestFarProxies.SetFar 0
+call PeakQuest.QuestFarProxies.Merge False
+solo
+level 79
+time 12
+wait 15
+segment Alpine
+around alpine 8 0
+call PeakQuest.QuestPerformance.FarClip 250
+wait 6
+cpu c250a 8
+call PeakQuest.QuestPerformance.FarClip 1000
+wait 6
+cpu c1000a 8
+call PeakQuest.QuestPerformance.FarClip 250
+wait 6
+cpu c250b 8
+call PeakQuest.QuestPerformance.FarClip 1000
+wait 6
+cpu c1000b 8
+call PeakQuest.QuestPerformance.FarClip 1000

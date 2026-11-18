@@ -1,0 +1,57 @@
+# E4 without MSAA switches (sp40: after any QuestPerformance.Msaa call Tropics stays ~20 ms heavier, 30 -> 50 ms):
+# the leaves' UV wind per vertex against none (_PeakQuestFoliageDebug 4), alternated, on the beach and in Tropics;
+# then Tropics' far geometry: vines hidden beyond 120 m (VineFar), the leaves beyond 150 m (FoliageFar), both; the
+# baseline between them; shots of each
+solo
+level 79
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+pose beach-000 15.949 3.566 -373.628 0.0 0.0
+bench beach-a 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 4
+wait 2
+bench beach-nowind 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+wait 2
+bench beach-b 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 4
+wait 2
+bench beach-nowind2 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+segment Tropics
+wait 5
+pose t0-base -11.029 286.979 101.746 0.0 0.0
+pose t90-base -11.029 286.979 101.746 90.0 0.0
+bench t-a 8 @t0-base
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 4
+wait 2
+bench t-nowind 8 @t0-base
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+wait 2
+bench t-b 8 @t0-base
+call PeakQuest.QuestPerformance.VineFar 120
+wait 3
+pose t0-vine120 -11.029 286.979 101.746 0.0 0.0
+pose t90-vine120 -11.029 286.979 101.746 90.0 0.0
+bench t-vine120 8 @t0-base
+call PeakQuest.QuestPerformance.VineFar 0
+wait 3
+bench t-c 8 @t0-base
+call PeakQuest.QuestPerformance.FoliageFar 150
+wait 3
+pose t0-leaves150 -11.029 286.979 101.746 0.0 0.0
+pose t90-leaves150 -11.029 286.979 101.746 90.0 0.0
+bench t-leaves150 8 @t0-base
+call PeakQuest.QuestPerformance.VineFar 120
+wait 3
+bench t-both 8 @t0-base
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.VineFar 0
+wait 3
+bench t-d 8 @t0-base
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 4
+wait 2
+bench t-nowind2 8 @t0-base
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+quit

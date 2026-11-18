@@ -1,0 +1,17 @@
+# sp56: the white veil over the Airport's former mirror wall: the mirror's layer off, then every W/Peak_Standard off
+solo
+wait 8
+pose near -19 2.5 85.8 270 0
+call PeakQuest.QuestPerformance.LayerOff MIrror true
+wait 1
+pose near-nomirror -19 2.5 85.8 270 0
+pose near-side-nomirror -19 2.5 80 230 0
+call PeakQuest.QuestPerformance.LayerOff MIrror false
+call PeakQuest.QuestPerformance.LayerOff MirrorHidden true
+wait 1
+pose near-nohidden -19 2.5 85.8 270 0
+call PeakQuest.QuestPerformance.LayerOff MirrorHidden false
+call PeakQuest.QuestPerformance.ShaderOff Peak_Standard false
+wait 1
+pose near-nostd -19 2.5 85.8 270 0
+quit

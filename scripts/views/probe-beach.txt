@@ -1,0 +1,16 @@
+# What keeps things from drawing: the beach of Level_79 at noon, the PC's lodBias, the renderers of the shaders
+# that vanish on the Quest (leaves, smoke, the cactus' W/Peak_Standard), with and without occlusion culling
+solo
+level 79
+time 12
+wait 15
+call PeakQuest.QuestPerformance.LodBias 0.85   # fails on the PC (no such type): there the game's own 0.85 holds
+call PeakQuest.QuestPerformance.FarClip 1500
+wait 2
+pose probe-000 15.949 3.566 -373.628 0.0 0.0
+probe FoliageGD 30
+probe Smoke 15
+probe Peak_Standard 30
+occlusion off
+pose probe-noocc-000 15.949 3.566 -373.628 0.0 0.0
+occlusion main

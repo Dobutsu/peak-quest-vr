@@ -1,0 +1,21 @@
+# sp57: the former mirror wall's brightness (QuestPerformance.WallTint) against the hall's walls
+solo
+wait 8
+pose near -19 2.5 85.8 270 0
+pose wall -12 1.6 85.8 270 0
+pose wall-far -2 1.6 70 290 0
+call PeakQuest.QuestPerformance.WallTint 0.6
+wait 1
+pose near-60 -19 2.5 85.8 270 0
+pose wall-60 -12 1.6 85.8 270 0
+call PeakQuest.QuestPerformance.WallTint 0.4
+wait 1
+pose near-40 -19 2.5 85.8 270 0
+pose wall-40 -12 1.6 85.8 270 0
+pose wall-far-40 -2 1.6 70 290 0
+call PeakQuest.QuestPerformance.WallTint 0.25
+wait 1
+pose near-25 -19 2.5 85.8 270 0
+pose wall-25 -12 1.6 85.8 270 0
+pose wall-far-25 -2 1.6 70 290 0
+quit

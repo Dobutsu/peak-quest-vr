@@ -1,0 +1,10 @@
+# The frame's recipe on each platform (pipeline, renderer features, the blended Volume stack): the Airport and
+# Level_79's beach at noon
+solo
+time 12
+wait 3
+render airport
+level 79
+time 12
+wait 15
+render beach

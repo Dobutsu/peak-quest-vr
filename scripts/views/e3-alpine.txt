@@ -1,0 +1,41 @@
+# E3: Level_91, the Alpine segment from its start (the user jumped there; the user's sp61 play, 03.11: 24-37 fps all the way, y 490-610, z 520-1050).
+# GPU against CPU at six points of that route (the play log's positions, eyes 1.6 m up, looking along the route),
+# the main thread by marker at each, all threads at the slowest (r5, 24 fps in the play)
+solo
+level 91
+time 12
+wait 15
+segment Alpine
+wait 10
+warp -5 565 528
+wait 8
+pose r1 -5 566.6 528 8 0
+bench r1 8 @r1
+cpu r1 4
+warp -11 540 610
+wait 6
+pose r2 -11 541.6 610 354 0
+bench r2 8 @r2
+cpu r2 4
+warp -8 501 685
+wait 6
+pose r3 -8 502.6 685 1 0
+bench r3 8 @r3
+cpu r3 4
+warp -48 527 861
+wait 6
+pose r4 -48 528.6 861 0 0
+bench r4 8 @r4
+cpu r4 4
+warp -44 545 898
+wait 6
+pose r5 -44 546.6 898 345 0
+bench r5 8 @r5
+cpu r5 4
+cpu r5-all 4 all
+warp -11 568 1019
+wait 6
+pose r6 -11 569.6 1019 23 0
+bench r6 8 @r6
+cpu r6 4
+quit

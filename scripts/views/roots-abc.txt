@@ -1,0 +1,37 @@
+# The Roots' route three times in one launch: a the port as it is, b the physics at one step a frame (36 Hz), c
+# with the small objects and the foliage to 100 m as well.
+# Every route from the segment's spawn (a route ends at its first point, and 'segment' does not move a character
+# that is in the segment already).
+solo
+level {level}
+time 12
+wait 25
+call PeakQuest.QuestSpaceWarp.Set True
+segment Tropics
+wait 6
+bench warmup 6
+warp -12 287.5 100
+wait 4
+route a 4 6
+call PeakQuest.QuestPerformance.FixedStep 0.02778
+segment Tropics
+wait 6
+warp -12 287.5 100
+wait 4
+route b 4 6
+call PeakQuest.QuestPerformance.SmallFar 100
+call PeakQuest.QuestPerformance.FoliageFar 100
+segment Tropics
+wait 8
+warp -12 287.5 100
+wait 4
+route c 4 6
+call PeakQuest.QuestPerformance.FixedStep 0.016667
+call PeakQuest.QuestPerformance.SmallFar 250
+call PeakQuest.QuestPerformance.FoliageFar 250
+segment Tropics
+wait 8
+warp -12 287.5 100
+wait 4
+route a2 4 6
+quit

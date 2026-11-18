@@ -1,0 +1,22 @@
+# The Roots' slowest point: the movers inside the level's root (spiders, beetles) made roots themselves, against
+# the same bench (the transform change dispatch walks the mover's whole root: 259 k transforms under Map).
+solo
+level {level}
+time 12
+wait 15
+call PeakQuest.QuestSpaceWarp.Set True
+segment Tropics
+wait 6
+warp -11.6 236.3 255.8
+wait 5
+bench base 8
+transforms before 30
+detach * 1000
+wait 2
+bench detached 8
+cpu detached 4
+transforms after 30
+detach -
+wait 2
+bench back 8
+quit

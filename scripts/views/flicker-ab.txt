@@ -1,0 +1,22 @@
+# The Airport's flicker with the GPU Resident Drawer on, offline: still views show none (sp82, flicker-booth.txt), so
+# the view alternates every frame between two poses 20 cm and 3 degrees apart (bench @a/b). Every frame culls anew,
+# while every other frame must come out the same: what differs among the a-frames (or the b-frames) is the flicker.
+# The eyes are recorded by adb screenrecord during each bench (rec-benches)
+solo
+wait 10
+pose a -6.5 1.7 73.5 20 10
+pose b -6.3 1.7 73.5 23 10
+bench still 10 @a
+bench ab 10 @a/b
+call PeakQuest.QuestPerformance.CameraOff DisplayCamera False
+wait 3
+bench ab-nobooth 10 @a/b
+call PeakQuest.QuestPerformance.CameraOff DisplayCamera True
+wait 3
+set UnityEngine.QualitySettings.maxQueuedFrames 1
+wait 3
+bench ab-queue1 10 @a/b
+set UnityEngine.QualitySettings.maxQueuedFrames 2
+wait 3
+bench ab2 10 @a/b
+quit

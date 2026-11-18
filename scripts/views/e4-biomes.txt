@@ -1,0 +1,27 @@
+# E4/C2 (sp43): the five biomes with the frame's MSAA as it starts (4x, kept over PeakVR's sharpening), VineFar 120;
+# shots (MSAA off on the shot camera from sp43) and the eyes in Tropics. e4-biomes-m1.txt is the same with 1x
+solo
+level 79
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+pose beach-000 15.949 3.566 -373.628 0.0 0.0
+bench beach 8 @beach-000
+segment Tropics
+wait 5
+pose t0 -11.029 286.979 101.746 0.0 0.0
+bench tropics 8 @t0
+bench eyes-tropics 20 @t0
+segment Alpine
+wait 5
+pose alpine-000 -11.203 566.594 522.294 0.0 0.0
+bench alpine 8 @alpine-000
+segment Caldera
+wait 5
+pose caldera-000 -4.098 868.258 1215.620 0.0 0.0
+bench caldera 8 @caldera-000
+segment TheKiln
+wait 5
+around kiln 2 0
+bench kiln 8 @kiln-000
+quit

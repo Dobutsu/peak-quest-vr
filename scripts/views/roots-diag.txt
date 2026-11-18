@@ -1,0 +1,35 @@
+# What the main thread does at the Roots' slowest point (Level_1 by default: tropics-2 of the level test): what
+# moves and what the physics syncs, then the suspects' scripts switched off one by one against the same bench.
+solo
+level {level}
+time 12
+wait 15
+call PeakQuest.QuestSpaceWarp.Set True
+segment Tropics
+wait 6
+warp -11.6 236.3 255.8
+wait 5
+bench base 8
+transforms roots 30
+bodies roots 3
+cpu base 4
+component MushroomZombieSpawner off
+component ZombieManager off
+component MushroomZombie off
+wait 3
+bench no-zombies 8
+component StatusEmitter off
+component WindAffectedStatusEmitter off
+wait 2
+bench no-emitters 8
+component Spider off
+component SpiderManager off
+wait 2
+bench no-spiders 8
+component Mob off
+wait 2
+bench no-mobs 8
+transforms roots-after 30
+cpu after 4
+bench base-again 8
+quit

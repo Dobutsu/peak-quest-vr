@@ -1,0 +1,134 @@
+# C2: URP's on-tile post processing in place of the renderer's own (QuestPerformance.OnTile), with the game's
+# other full-screen work and without it (the frame C2 aims at, the fog still to move into the shaders), MSAA 4x
+solo
+call PeakQuest.QuestPerformance.Frame manual   # from sp30: the knobs below by hand, from the frame as built
+time 12
+level 79
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+pose beach-000 15.949 3.566 -373.628 0.0 0.0
+wait 2
+bench beach_built 8 @beach-000
+bench eyes-built 25 @beach-000
+call PeakQuest.QuestPerformance.OnTile True
+wait 2
+bench beach_ontile 8 @beach-000
+bench eyes-ontile 25 @beach-000
+call PeakQuest.QuestPerformance.Features FullScreenPass False
+call PeakQuest.QuestPerformance.Features EdgeDetection False
+call PeakQuest.QuestPerformance.Features Decal False
+call PeakQuest.QuestPerformance.CameraTextures False False
+wait 2
+bench beach_ontile_bare 8 @beach-000
+call PeakQuest.QuestPerformance.Msaa 4
+wait 2
+bench beach_ontile_bare_m4 8 @beach-000
+bench eyes-ontilem4 25 @beach-000
+call PeakQuest.QuestPerformance.Msaa 1
+call PeakQuest.QuestPerformance.OnTile False
+wait 2
+bench beach_post_bare 8 @beach-000
+call PeakQuest.QuestPerformance.PostProcessing False
+wait 2
+bench beach_bare 8 @beach-000
+call PeakQuest.QuestPerformance.PostProcessing True
+call PeakQuest.QuestPerformance.Features FullScreenPass True
+call PeakQuest.QuestPerformance.Features EdgeDetection True
+call PeakQuest.QuestPerformance.Features Decal True
+call PeakQuest.QuestPerformance.CameraTextures True True
+wait 2
+bench beach_built2 8 @beach-000
+segment Tropics
+wait 5
+pose tropics-000 -11.029 286.979 101.746 0.0 0.0
+wait 2
+bench tropics_built 8 @tropics-000
+call PeakQuest.QuestPerformance.OnTile True
+wait 2
+bench tropics_ontile 8 @tropics-000
+call PeakQuest.QuestPerformance.Features FullScreenPass False
+call PeakQuest.QuestPerformance.Features EdgeDetection False
+call PeakQuest.QuestPerformance.Features Decal False
+call PeakQuest.QuestPerformance.CameraTextures False False
+wait 2
+bench tropics_ontile_bare 8 @tropics-000
+call PeakQuest.QuestPerformance.Msaa 4
+wait 2
+bench tropics_ontile_bare_m4 8 @tropics-000
+call PeakQuest.QuestPerformance.Msaa 1
+call PeakQuest.QuestPerformance.OnTile False
+wait 2
+bench tropics_post_bare 8 @tropics-000
+call PeakQuest.QuestPerformance.PostProcessing False
+wait 2
+bench tropics_bare 8 @tropics-000
+call PeakQuest.QuestPerformance.PostProcessing True
+call PeakQuest.QuestPerformance.Features FullScreenPass True
+call PeakQuest.QuestPerformance.Features EdgeDetection True
+call PeakQuest.QuestPerformance.Features Decal True
+call PeakQuest.QuestPerformance.CameraTextures True True
+wait 2
+bench tropics_built2 8 @tropics-000
+segment Alpine
+wait 5
+pose alpine-000 -11.203 566.594 522.294 0.0 0.0
+wait 2
+bench alpine_built 8 @alpine-000
+call PeakQuest.QuestPerformance.OnTile True
+wait 2
+bench alpine_ontile 8 @alpine-000
+call PeakQuest.QuestPerformance.Features FullScreenPass False
+call PeakQuest.QuestPerformance.Features EdgeDetection False
+call PeakQuest.QuestPerformance.Features Decal False
+call PeakQuest.QuestPerformance.CameraTextures False False
+wait 2
+bench alpine_ontile_bare 8 @alpine-000
+call PeakQuest.QuestPerformance.Msaa 4
+wait 2
+bench alpine_ontile_bare_m4 8 @alpine-000
+call PeakQuest.QuestPerformance.Msaa 1
+call PeakQuest.QuestPerformance.OnTile False
+wait 2
+bench alpine_post_bare 8 @alpine-000
+call PeakQuest.QuestPerformance.PostProcessing False
+wait 2
+bench alpine_bare 8 @alpine-000
+call PeakQuest.QuestPerformance.PostProcessing True
+call PeakQuest.QuestPerformance.Features FullScreenPass True
+call PeakQuest.QuestPerformance.Features EdgeDetection True
+call PeakQuest.QuestPerformance.Features Decal True
+call PeakQuest.QuestPerformance.CameraTextures True True
+wait 2
+bench alpine_built2 8 @alpine-000
+segment Caldera
+wait 5
+pose caldera-000 -4.098 868.258 1215.620 0.0 0.0
+wait 2
+bench caldera_built 8 @caldera-000
+call PeakQuest.QuestPerformance.OnTile True
+wait 2
+bench caldera_ontile 8 @caldera-000
+call PeakQuest.QuestPerformance.Features FullScreenPass False
+call PeakQuest.QuestPerformance.Features EdgeDetection False
+call PeakQuest.QuestPerformance.Features Decal False
+call PeakQuest.QuestPerformance.CameraTextures False False
+wait 2
+bench caldera_ontile_bare 8 @caldera-000
+call PeakQuest.QuestPerformance.Msaa 4
+wait 2
+bench caldera_ontile_bare_m4 8 @caldera-000
+call PeakQuest.QuestPerformance.Msaa 1
+call PeakQuest.QuestPerformance.OnTile False
+wait 2
+bench caldera_post_bare 8 @caldera-000
+call PeakQuest.QuestPerformance.PostProcessing False
+wait 2
+bench caldera_bare 8 @caldera-000
+call PeakQuest.QuestPerformance.PostProcessing True
+call PeakQuest.QuestPerformance.Features FullScreenPass True
+call PeakQuest.QuestPerformance.Features EdgeDetection True
+call PeakQuest.QuestPerformance.Features Decal True
+call PeakQuest.QuestPerformance.CameraTextures True True
+wait 2
+bench caldera_built2 8 @caldera-000

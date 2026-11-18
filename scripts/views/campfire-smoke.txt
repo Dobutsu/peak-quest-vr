@@ -1,0 +1,34 @@
+# The Kiln's campfire (GPU 14.7 ms on a 13.9 ms budget, sp52-sp60): its smoke (VFX_Smoke_Lit, 470 billboards of 8 m
+# around the player) thinned 2x and 4x (fewer particles, each more opaque) and off; the look from the fire and 15 m away
+solo
+level 90
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+segment TheKiln
+wait 8
+warp -1 862 1950
+wait 6
+warpto camp Campfire 0 5
+pose camp-look -1.5 863.6 1952 0 10
+pose camp-away -1.5 864 1972 180 5
+bench warm 6 @camp
+bench base 6 @camp
+call PeakQuest.QuestPerformance.ParticlesThin VFX_Smoke 2
+wait 4
+bench thin2 6 @camp
+pose camp-look-2 -1.5 863.6 1952 0 10
+pose camp-away-2 -1.5 864 1972 180 5
+call PeakQuest.QuestPerformance.ParticlesThin VFX_Smoke 4
+wait 4
+bench thin4 6 @camp
+pose camp-look-4 -1.5 863.6 1952 0 10
+pose camp-away-4 -1.5 864 1972 180 5
+call PeakQuest.QuestPerformance.ParticlesThin VFX_Smoke 0
+wait 2
+bench off 6 @camp
+pose camp-look-off -1.5 863.6 1952 0 10
+call PeakQuest.QuestPerformance.ParticlesThin VFX_Smoke 1
+wait 4
+bench base2 6 @camp
+quit

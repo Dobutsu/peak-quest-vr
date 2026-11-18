@@ -1,0 +1,19 @@
+# The Airport's flicker needs a turning head (05.11-06.11: still and alternating pinned views at -4 1.7 92 show none,
+# the user's own play there does). Each bench sweeps the pinned view smoothly between two poses and back every 4 s;
+# eyes recorded per bench (rec-benches), one-frame spikes counted by scripts/flicker_spikes.py
+solo
+wait 10
+pose w0 -4 1.7 92 -20 8
+pose w1 -4 1.7 92 40 8
+pose p0 -4 1.7 92 10 -5
+pose p1 -4 1.7 92 10 25
+pose m0 -4 1.7 94 10 8
+pose m1 -4 1.7 89 25 8
+pose b0 -4 1.7 92 150 8
+pose b1 -4 1.7 92 230 8
+bench yaw 13 @w0~w1
+bench pitch 13 @p0~p1
+bench walk 13 @m0~m1
+bench back 13 @b0~b1
+bench still 8 @w1
+quit

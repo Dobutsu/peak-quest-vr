@@ -1,0 +1,26 @@
+# SpaceWarp's synthesized frames, seen offline (09.11: the user saw the whole world shake and blink with SpaceWarp on).
+# Run with scripts/rec-benches.sh recording the eyes at each bench, then scripts/spacewarp_judder.py on the clips.
+# Found (run quest-asw-judder1, sp95): the recordings hold the game's frames only, not the runtime's between them. A sweeping pinned
+# view (the rig turned 45 degrees and back every 4 s) in the Airport: off, on, on with the app space pose no longer
+# handed over (QuestSpaceWarp.On False: the runtime keeps the last pose), on with no object in the motion pass (every
+# pixel the camera's motion at the far plane), on and still.
+solo
+wait 10
+around airport 8 0
+bench ap-off-sweep 12 @airport-000~airport-045
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+call PeakQuest.QuestSpaceWarp.Log
+bench ap-on-sweep 12 @airport-000~airport-045
+set PeakQuest.QuestSpaceWarp.On False
+wait 2
+bench ap-on-frozen-sweep 12 @airport-000~airport-045
+set PeakQuest.QuestSpaceWarp.On True
+call PeakQuest.QuestSpaceWarp.Passes False
+wait 2
+bench ap-on-nopass-sweep 12 @airport-000~airport-045
+call PeakQuest.QuestSpaceWarp.Passes True
+bench ap-on-still 8 @airport-000
+call PeakQuest.QuestSpaceWarp.Set False
+wait 3
+quit

@@ -1,0 +1,43 @@
+# sp50/51: what the wildflowers look like inside their field (u1 7 1189 2136), the game's drawing / 40 m / 25 m / none
+solo
+level 90
+time 12
+wait 15
+segment TheKiln
+wait 8
+warp 7 1189 2136
+wait 8
+call PeakQuest.QuestPerformance.FlowersFar -1
+wait 2
+pose u1_game 7 1190.6 2136 0 0
+pose u1d_game 7 1190.6 2136 0 35
+pose u1b_game 7 1190.6 2136 180 20
+call PeakQuest.QuestPerformance.FlowersFar 40
+wait 2
+pose u1_f40 7 1190.6 2136 0 0
+pose u1d_f40 7 1190.6 2136 0 35
+pose u1b_f40 7 1190.6 2136 180 20
+call PeakQuest.QuestPerformance.FlowersFar 25
+wait 2
+pose u1_f25 7 1190.6 2136 0 0
+pose u1d_f25 7 1190.6 2136 0 35
+pose u1b_f25 7 1190.6 2136 180 20
+call PeakQuest.QuestPerformance.FlowersFar 0
+wait 2
+pose u1_none 7 1190.6 2136 0 0
+pose u1d_none 7 1190.6 2136 0 35
+pose u1b_none 7 1190.6 2136 180 20
+call PeakQuest.QuestPerformance.FlowersFar 40
+wait 2
+bench u1-f40 6 @u1d_f40
+call PeakQuest.QuestPerformance.FlowersFar 25
+wait 2
+bench u1-f25 6 @u1d_f40
+call PeakQuest.QuestPerformance.FlowersFar -1
+wait 2
+bench u1-game 6 @u1d_f40
+call PeakQuest.QuestPerformance.FlowersFar 40
+wait 2
+bench u1-f40b 6 @u1d_f40
+bench eyes-flowers 14 @u1d_f40
+quit

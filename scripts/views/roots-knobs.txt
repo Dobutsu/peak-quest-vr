@@ -1,0 +1,36 @@
+# The heavy Roots' slowest point (Level_12's tropics-2 by default) with the port's knobs turned one at a time: what
+# the main thread's 32-35 ms answer to. Each knob is put back before the next.
+solo
+level {level}
+time 12
+wait 25
+call PeakQuest.QuestSpaceWarp.Set True
+segment Tropics
+wait 6
+warp -11.1 391.4 255.6
+wait 5
+around here 1
+bench base 8
+scene base
+bodies base 3
+call PeakQuest.QuestPerformance.FixedStep 0.02778
+wait 2
+bench step36 8
+call PeakQuest.QuestPerformance.FixedStep 0.016667
+call PeakQuest.QuestPerformance.FarClip 150
+wait 3
+bench far150 8
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.SmallFar 100
+call PeakQuest.QuestPerformance.FoliageFar 100
+wait 6
+bench small100 8
+call PeakQuest.QuestPerformance.SmallFar 250
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.LodBias 0.25
+wait 3
+bench lod025 8
+call PeakQuest.QuestPerformance.LodBias 0.4
+wait 3
+bench base-again 8
+quit

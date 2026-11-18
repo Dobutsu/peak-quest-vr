@@ -1,0 +1,39 @@
+# E3: Alpine r5 (Level_91, -44 545 898): the ice rocks' triangles (146 rocks at LOD0, 726k of the view's ~1M) under
+# MSAA 4x's small bins. QualitySettings.maximumLODLevel 1 and 2 (every LOD group's finest level dropped) against the
+# base, with shots and the census
+solo
+level 91
+time 12
+wait 15
+segment Alpine
+wait 10
+warp -44 545 898
+wait 8
+pose r5 -44 546.6 898 345 0
+pose r4 -48 528.6 861 0 0
+bench warm 6 @r5
+bench base 8 @r5
+set UnityEngine.QualitySettings.maximumLODLevel 1
+wait 3
+pose r5-lod1 -44 546.6 898 345 0
+pose r4-lod1 -48 528.6 861 0 0
+scene r5-lod1
+bench lod1 8 @r5
+set UnityEngine.QualitySettings.maximumLODLevel 2
+wait 3
+pose r5-lod2 -44 546.6 898 345 0
+pose r4-lod2 -48 528.6 861 0 0
+scene r5-lod2
+bench lod2 8 @r5
+set UnityEngine.QualitySettings.maximumLODLevel 0
+wait 3
+bench base2 8 @r5
+set UnityEngine.QualitySettings.maximumLODLevel 1
+wait 3
+bench lod1b 8 @r5
+bench lod1-r4 8 @r4
+set UnityEngine.QualitySettings.maximumLODLevel 0
+wait 3
+bench base-r4 8 @r4
+bench base3 8 @r5
+quit

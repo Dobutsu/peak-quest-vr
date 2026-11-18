@@ -1,0 +1,31 @@
+# Does a point's frame time settle after the warp to it? Level_12's Roots, tropics-2: benches one after another
+# from 3 s after the warp (as the route does) for a minute and a half, the main thread's markers early and late.
+solo
+level {level}
+time 12
+wait 25
+call PeakQuest.QuestSpaceWarp.Set True
+segment Tropics
+wait 6
+warp -11.1 391.4 255.6
+wait 3
+bench t03 6
+cpu early 4
+bench t15 6
+bench t22 6
+bench t30 6
+bench t37 6
+wait 15
+bench t60 6
+wait 15
+bench t80 6
+cpu late 4
+warp -10.8 274.6 144.0
+wait 3
+bench back-t03 6
+warp -11.1 391.4 255.6
+wait 3
+bench again-t03 6
+wait 20
+bench again-t30 6
+quit

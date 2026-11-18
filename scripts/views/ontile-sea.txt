@@ -1,0 +1,26 @@
+# The report's beach view (beach-000, the sea) was no lighter on tile in sp32, while the view inland is 4.5 ms lighter
+# (ontile-ab.txt). Under the on-tile frame the sea (GD/Water-GD) runs its fragment twice (the opaque-copy stand-in):
+# on tile against the frame as built, with the sea and without it, alternated; foveation 0.5 throughout.
+solo
+level 79
+time 12
+wait 15
+around beach 1 0
+call PeakVR.VRFrameTiming.Toggle
+bench sea-ontile 8 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff GD/Water-GD False
+wait 2
+bench nosea-ontile 8 @beach-000
+call PeakQuest.QuestPerformance.Frame built
+wait 2
+bench nosea-built 8 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff GD/Water-GD True
+wait 2
+bench sea-built 8 @beach-000
+call PeakQuest.QuestPerformance.Frame auto
+wait 2
+bench sea-ontile-b 8 @beach-000
+call PeakQuest.QuestPerformance.Frame built
+wait 2
+bench sea-built-b 8 @beach-000
+quit

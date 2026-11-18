@@ -1,0 +1,30 @@
+# The amulet statues (Peak.PropSpawner_AmuletStatues: a statue holding an amulet, "Scout's Tenacity" and the like):
+# the blue glow where the user's play of 02.11 had its worst frame rate and nausea. Their "Particle System (1)" keeps
+# up to 200 additive 6 m glow quads (M_GhostFire Glow, shader FuckassAdditive) around the statue. sp25: 61 fps with
+# the glows, 68 without, the statue behind a rock. Benches pinned to views of the statue, from 1 m and 4 m, the glows
+# as the game has them (GlowThinning 1) against thinned (4, the default), alternated.
+solo
+level 79
+time 12
+wait 15
+warpto amulet-near Peak.PropSpawner_AmuletStatues 0 1
+bench amulet-near-thin 8 @amulet-near
+call PeakQuest.QuestPerformance.GlowThinning 1
+bench amulet-near-game 8 @amulet-near
+call PeakQuest.QuestPerformance.GlowThinning 4
+bench amulet-near-thin2 8 @amulet-near
+call PeakQuest.QuestPerformance.GlowThinning 1
+bench amulet-near-game2 8 @amulet-near
+call PeakQuest.QuestPerformance.GlowThinning 4
+warpto amulet Peak.PropSpawner_AmuletStatues 0 4
+bench amulet-thin 8 @amulet
+call PeakQuest.QuestPerformance.GlowThinning 1
+warpto amulet-look-game Peak.PropSpawner_AmuletStatues 0 6
+bench amulet-game 8 @amulet
+call PeakQuest.QuestPerformance.GlowThinning 4
+warpto amulet-look-thin Peak.PropSpawner_AmuletStatues 0 6
+bench amulet-thin2 8 @amulet
+call PeakQuest.QuestPerformance.GlowThinning 1
+bench amulet-game2 8 @amulet
+call PeakQuest.QuestPerformance.GlowThinning 4
+quit

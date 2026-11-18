@@ -1,0 +1,42 @@
+# sp52 as built (flowers within 25 m): the slope, the flower field, and the spots of the user's 02.11 play
+# (work/logs/quest/game-20261102-232650.log) at 28-39 fps in Caldera and the Kiln, facing north
+solo
+level 90
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+segment Caldera
+wait 8
+warp -4 870 1223
+wait 6
+pose c1 -4 871.6 1223 0 0
+bench c1 6 @c1
+warp 25 782 1449
+wait 6
+pose c2 25 783.6 1449 0 0
+bench c2 6 @c2
+warp 38 826 1573
+wait 6
+pose c3 38 827.6 1573 0 0
+bench c3 6 @c3
+warp -1 862 1958
+wait 6
+pose c4 -1 863.6 1958 0 0
+scene c4
+bench c4 6 @c4
+segment TheKiln
+wait 8
+warp 31 1192 2103
+wait 6
+pose k 31 1193.6 2103 0 0
+bench slope 6 @k
+warp 7 1189 2136
+wait 6
+pose u1 7 1190.6 2136 0 0
+bench field 6 @u1
+warp 18 1229 2241
+wait 6
+pose k2 18 1230.6 2241 0 0
+scene k2
+bench k2 6 @k2
+quit

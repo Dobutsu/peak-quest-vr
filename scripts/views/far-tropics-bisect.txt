@@ -1,0 +1,102 @@
+# Tropics far-plane bisect (level 79): FarClip 250 -> 1000 costs 23-28 ms GPU
+# here but only 3-6 ms elsewhere.  With FoliageFar 250 and SmallFar 250 the
+# extra geometry is big things beyond 250 m.  This script switches off each
+# suspect shader one at a time to find the culprit: transparent surfaces,
+# rock, standard geo, ground transition, foliage in front of the far wall.
+call PeakQuest.QuestFarProxies.SetFar 0
+call PeakQuest.QuestFarProxies.Merge False
+solo
+level 79
+time 12
+wait 15
+segment Tropics
+around tropics 8 0
+# --- base250: the 250 m baseline ---
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 6
+bench base250 10 @tropics-000~tropics-180
+# --- far1000: the 1000 m baseline (stays for the per-shader benches) ---
+call PeakQuest.QuestPerformance.FarClip 1000
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+bench far1000 10 @tropics-000~tropics-180
+# --- per-shader bisect: switch off one shader's renderers, bench, switch on ---
+call PeakQuest.QuestPerformance.ShaderOff FogWall false
+wait 6
+bench far1000-no-fogwall 10 @tropics-000~tropics-180
+call PeakQuest.QuestPerformance.ShaderOff FogWall true
+call PeakQuest.QuestPerformance.ShaderOff GD/FogSurface false
+wait 6
+bench far1000-no-fogsurface 10 @tropics-000~tropics-180
+call PeakQuest.QuestPerformance.ShaderOff GD/FogSurface true
+call PeakQuest.QuestPerformance.ShaderOff GD/SphereFog false
+wait 6
+bench far1000-no-spherefog 10 @tropics-000~tropics-180
+call PeakQuest.QuestPerformance.ShaderOff GD/SphereFog true
+call PeakQuest.QuestPerformance.ShaderOff Storm false
+wait 6
+bench far1000-no-storm 10 @tropics-000~tropics-180
+call PeakQuest.QuestPerformance.ShaderOff Storm true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Waterfall false
+wait 6
+bench far1000-no-waterfall 10 @tropics-000~tropics-180
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Waterfall true
+call PeakQuest.QuestPerformance.ShaderOff GD/Water-GD false
+wait 6
+bench far1000-no-water 10 @tropics-000~tropics-180
+call PeakQuest.QuestPerformance.ShaderOff GD/Water-GD true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock false
+wait 6
+bench far1000-no-rock 10 @tropics-000~tropics-180
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard false
+wait 6
+bench far1000-no-standard 10 @tropics-000~tropics-180
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_GroundTransition false
+wait 6
+bench far1000-no-groundtrans 10 @tropics-000~tropics-180
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_GroundTransition true
+call PeakQuest.QuestPerformance.ShaderOff GD/FoliageGD false
+wait 6
+bench far1000-no-foliage 10 @tropics-000~tropics-180
+call PeakQuest.QuestPerformance.ShaderOff GD/FoliageGD true
+# --- far1000b: repeat baseline ---
+wait 6
+bench far1000b 10 @tropics-000~tropics-180
+# --- far1000-small30: SmallRadius 30 (more small things hidden) ---
+call PeakQuest.QuestPerformance.SmallRadius 30
+call PeakQuest.QuestPerformance.FoliageFar 250
+call PeakQuest.QuestPerformance.SmallFar 250
+wait 6
+bench far1000-small30 10 @tropics-000~tropics-180
+call PeakQuest.QuestPerformance.SmallRadius 10
+# --- far1000-scale07: render scale 0.7 ---
+call PeakQuest.QuestPerformance.Scale 0.7
+wait 6
+bench far1000-scale07 10 @tropics-000~tropics-180
+call PeakQuest.QuestPerformance.Scale 0.85
+# --- base250b: back to 250 m ---
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+wait 6
+bench base250b 10 @tropics-000~tropics-180
+# --- cleanup ---
+call PeakQuest.QuestPerformance.FarClip 250
+call PeakQuest.QuestPerformance.FoliageFar 0
+call PeakQuest.QuestPerformance.SmallFar 0
+call PeakQuest.QuestPerformance.SmallRadius 10
+call PeakQuest.QuestPerformance.ShaderOff FogWall true
+call PeakQuest.QuestPerformance.ShaderOff GD/FogSurface true
+call PeakQuest.QuestPerformance.ShaderOff GD/SphereFog true
+call PeakQuest.QuestPerformance.ShaderOff Storm true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Waterfall true
+call PeakQuest.QuestPerformance.ShaderOff GD/Water-GD true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_GroundTransition true
+call PeakQuest.QuestPerformance.ShaderOff GD/FoliageGD true

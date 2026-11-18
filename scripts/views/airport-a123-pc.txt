@@ -1,0 +1,10 @@
+# The PC reference for airport-a123.txt (tasks A1-A3): the same poses in the vanilla PC game (mip limit 0, shadows
+# 150 m, HDR on)
+solo
+time 12
+wait 8
+pose a-000 -9.468 2.526 50.449 0 0
+pose a-270 -9.468 2.526 50.449 270 0
+pose wall-far -2 1.6 70 290 0
+pose floor -9.468 2.526 50.449 0 50
+quit

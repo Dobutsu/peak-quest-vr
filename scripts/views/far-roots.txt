@@ -1,0 +1,79 @@
+# Level 100's forest (Roots, in Tropics' place) from inside: four standing points along the route (luggage
+# positions of that level), looking up the route (yaw 0) and back (180); far plane 250 / 400 / 1000 m with the
+# default rules (foliage and small things to 250 m). The shots and their censuses are taken at 1000 m.
+solo
+level 100
+time 12
+wait 15
+segment Tropics
+wait 5
+call PeakQuest.QuestPerformance.FarClip 1000
+wait 4
+pose roots-a-000 -14.0 239.6 220.6 0 0
+pose roots-a-090 -14.0 239.6 220.6 90 0
+pose roots-a-180 -14.0 239.6 220.6 180 0
+pose roots-a-270 -14.0 239.6 220.6 270 0
+pose roots-b-000 0.4 295.3 332.0 0 0
+pose roots-b-090 0.4 295.3 332.0 90 0
+pose roots-b-180 0.4 295.3 332.0 180 0
+pose roots-b-270 0.4 295.3 332.0 270 0
+pose roots-c-000 27.5 400.8 429.6 0 0
+pose roots-c-090 27.5 400.8 429.6 90 0
+pose roots-c-180 27.5 400.8 429.6 180 0
+pose roots-c-270 27.5 400.8 429.6 270 0
+pose roots-d-000 -17.1 567.0 524.7 0 0
+pose roots-d-090 -17.1 567.0 524.7 90 0
+pose roots-d-180 -17.1 567.0 524.7 180 0
+pose roots-d-270 -17.1 567.0 524.7 270 0
+pose roots-d-down -17.1 567.0 524.7 180 25
+call PeakQuest.QuestPerformance.FarClip 250
+wait 5
+bench f250-a-000 4 @roots-a-000
+bench f250-a-180 4 @roots-a-180
+bench f250-b-000 4 @roots-b-000
+bench f250-b-180 4 @roots-b-180
+bench f250-c-000 4 @roots-c-000
+bench f250-c-180 4 @roots-c-180
+bench f250-d-000 4 @roots-d-000
+bench f250-d-down 4 @roots-d-down
+call PeakQuest.QuestPerformance.FarClip 400
+wait 5
+bench f400-a-000 4 @roots-a-000
+bench f400-a-180 4 @roots-a-180
+bench f400-b-000 4 @roots-b-000
+bench f400-b-180 4 @roots-b-180
+bench f400-c-000 4 @roots-c-000
+bench f400-c-180 4 @roots-c-180
+bench f400-d-000 4 @roots-d-000
+bench f400-d-down 4 @roots-d-down
+call PeakQuest.QuestPerformance.FarClip 1000
+wait 5
+bench f1000-a-000 4 @roots-a-000
+bench f1000-a-180 4 @roots-a-180
+bench f1000-b-000 4 @roots-b-000
+bench f1000-b-180 4 @roots-b-180
+bench f1000-c-000 4 @roots-c-000
+bench f1000-c-180 4 @roots-c-180
+bench f1000-d-000 4 @roots-d-000
+bench f1000-d-down 4 @roots-d-down
+call PeakQuest.QuestPerformance.FarClip 250
+wait 5
+bench f250b-a-000 4 @roots-a-000
+bench f250b-a-180 4 @roots-a-180
+bench f250b-b-000 4 @roots-b-000
+bench f250b-b-180 4 @roots-b-180
+bench f250b-c-000 4 @roots-c-000
+bench f250b-c-180 4 @roots-c-180
+bench f250b-d-000 4 @roots-d-000
+bench f250b-d-down 4 @roots-d-down
+call PeakQuest.QuestPerformance.FarClip 1000
+wait 5
+bench f1000b-a-000 4 @roots-a-000
+bench f1000b-a-180 4 @roots-a-180
+bench f1000b-b-000 4 @roots-b-000
+bench f1000b-b-180 4 @roots-b-180
+bench f1000b-c-000 4 @roots-c-000
+bench f1000b-c-180 4 @roots-c-180
+bench f1000b-d-000 4 @roots-d-000
+bench f1000b-d-down 4 @roots-d-down
+call PeakQuest.QuestPerformance.FarClip 1000

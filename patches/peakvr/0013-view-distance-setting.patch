@@ -1,0 +1,37 @@
+diff -ruN a/src/PeakVR/Config.cs b/src/PeakVR/Config.cs
+--- a/src/PeakVR/Config.cs	2026-11-12 23:44:36
++++ b/src/PeakVR/Config.cs	2026-11-12 23:44:36
+@@ -56,6 +56,7 @@
+     public ConfigEntry<float> FoveationLevel { get; }
+     public ConfigEntry<bool> ShowFps { get; }
+     public ConfigEntry<bool> SpaceWarp { get; }
++    public ConfigEntry<string> ViewDistance { get; }
+     public ConfigEntry<bool> FixPerEyeCulling { get; }
+     public ConfigEntry<bool> GpuOcclusionCulling { get; }
+     public ConfigEntry<float> FoliageDistance { get; }
+@@ -305,6 +306,13 @@
+                 "SpaceWarp): steady motion where the game cannot hold 72 FPS, at the price of a little jitter " +
+                 "on your hands and what they hold. Off: the game's own frame rate, up to 72 FPS. The Quest " +
+                 "port applies it (PeakQuest.QuestSpaceWarp); it does nothing elsewhere."));
++
++        ViewDistance = file.Bind("VR Graphics", "View Distance", "250 m",
++            new ConfigDescription(
++                "How far away the game still draws things, in metres. 250 m is the Quest default; " +
++                "higher values draw further at the price of performance. The Quest port applies it " +
++                "(PeakQuest.QuestPerformance.FarClip); it does nothing elsewhere.",
++                new AcceptableValueList<string>("250 m", "400 m", "600 m", "1000 m")));
+ 
+         OpenXRRuntimeFile = file.Bind("Internal", "OpenXRRuntimeFile", "",
+             new ConfigDescription("FOR INTERNAL USE ONLY, DO NOT EDIT", null, "Hidden"));
+diff -ruN a/src/PeakVR/VRSettingsPage.cs b/src/PeakVR/VRSettingsPage.cs
+--- a/src/PeakVR/VRSettingsPage.cs	2026-11-12 23:44:36
++++ b/src/PeakVR/VRSettingsPage.cs	2026-11-12 23:44:36
+@@ -94,7 +94,7 @@
+             Row.Heading("Graphics"),
+             Row.Setting("FPS Counter"),
+             Row.Setting("SpaceWarp"),
++            Row.Setting("View Distance"),
+             Row.Setting("LOD Bias"),
+             Row.Setting("Make Image Sharper"),
+-            Row.Setting("Far Plane Culling Distance"),
+             Row.Setting("Foliage Draw Distance"),

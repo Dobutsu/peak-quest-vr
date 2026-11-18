@@ -1,0 +1,26 @@
+# The forest's physics by taking kinds of colliders away (level 100, Roots; a development build: cpu needs the
+# profiler's markers). bodies-*.txt names the triggers and the solid colliders by kind; cpu-*.txt has PxScene.simulate
+# and Physics.SyncTransforms with every trigger off, then with every item's collider off, then with all back.
+solo
+level 100
+time 12
+wait 15
+bodies beach 3
+cpu beach 6
+segment Tropics
+wait 6
+warp 0.4 294.2 332.0
+wait 10
+bodies roots-b 3
+cpu roots-b 6
+colliders triggers off
+wait 3
+cpu roots-b-notriggers 6
+colliders triggers on
+wait 3
+colliders items off
+wait 3
+cpu roots-b-noitems 6
+colliders items on
+wait 3
+cpu roots-b-again 6

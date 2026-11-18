@@ -1,0 +1,17 @@
+--- a/src/PeakVR/OpenXR.cs
++++ b/src/PeakVR/OpenXR.cs
+@@ -773,6 +773,14 @@
+                 if (fovType == null)
+                 {
+                     Logger.LogWarning("OpenXR Foveated Rendering feature type not found");
++                    return;
++                }
++
++                // The Quest build can enable the feature at build time (PEAKQUEST_XR=foveation): a second instance of
++                // it hooks xrGetInstanceProcAddr again and the two call each other until the stack overflows
++                if (OpenXRSettings.Instance.features.Any(f => f != null && f.GetType() == fovType && f.enabled))
++                {
++                    Logger.LogInfo($"OpenXR Foveated Rendering feature already enabled: {fovType.Name}");
+                     return;
+                 }
+ 

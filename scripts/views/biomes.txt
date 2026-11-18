@@ -1,0 +1,35 @@
+# The reference set: the Airport, every biome of Level_79 at noon, the beach at dusk and at night.
+# Run it on the PC, turn it into poses (peak_views.py poses), run the poses on the Quest.
+# Benches pin the player's view to a shot's pose (@name). Pitch: positive looks down.
+# MapHandler.JumpToSegment back to the Beach throws: the beach goes first, all its times.
+solo
+time 12
+around airport 8 0
+level 79
+time 12
+wait 15   # the scouts wake up lying on the beach: blur and vignette for a while
+around beach 8 0
+around beach-down 4 35
+bench beach 10 @beach-000
+time 19
+around beach-dusk 4 0
+time 0
+around beach-night 4 0
+bench beach-night 10 @beach-night-000
+time 12
+segment Tropics
+around tropics 8 0
+bench tropics 10 @tropics-000
+segment Alpine
+around alpine 8 0
+bench alpine 10 @alpine-000
+segment Caldera
+around caldera 8 0
+bench caldera 10 @caldera-000
+segment TheKiln
+around kiln 8 0
+bench kiln 10 @kiln-000
+segment Peak
+around peak 4 0
+around peak-down 4 35
+bench peak 10 @peak-000

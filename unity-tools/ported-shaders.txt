@@ -1,0 +1,129 @@
+# The game's shaders ported to the Quest by scripts/port_shader.py from the player's own copy of the game, at
+# build time (make-project.sh, the builder's project step): the generated shaders are the game's programs
+# cross-compiled, so they are not kept in the repository. The hand-written ones are in unity-tools/Shaders.
+AntiSphere
+BalloonRope
+BigDumbSphere
+BlindPost
+BulletTrail
+Cloud
+ColorParticle
+DarkFade
+Decal
+DepartureBoard
+Eruption
+Explosion
+FallPost
+FireHaze
+Flat
+FogOrb
+FogPlanePeak
+FogWall
+GD/Bubbles
+GD/CharacterBadges
+GD/DustLine
+GD/FogSurface
+GD/HeliRotors
+GD/Lit Clouds Sky
+GD/Mirror
+GD/ParticleGeneric
+GD/ScreenFog
+GD/ScreenVFX
+GD/SphereFog
+GD/UIScreenMesh
+GhostHands
+Hidden/SC Post Effects/3D Hue Shift
+Hidden/SC Post Effects/Ambient Occlusion 2D
+Hidden/SC Post Effects/Black Bars
+Hidden/SC Post Effects/Blur
+Hidden/SC Post Effects/Caustics
+Hidden/SC Post Effects/Cloud Shadows
+Hidden/SC Post Effects/Color Split
+Hidden/SC Post Effects/Colorize
+Hidden/SC Post Effects/Danger
+Hidden/SC Post Effects/DepthNormals
+Hidden/SC Post Effects/Dithering
+Hidden/SC Post Effects/Double Vision
+Hidden/SC Post Effects/Edge Detection
+Hidden/SC Post Effects/Fog
+Hidden/SC Post Effects/Gradient
+Hidden/SC Post Effects/Kaleidoscope
+Hidden/SC Post Effects/Kuwahara
+Hidden/SC Post Effects/LUT
+Hidden/SC Post Effects/Lensflares
+Hidden/SC Post Effects/Light Streaks
+Hidden/SC Post Effects/Mosaic
+Hidden/SC Post Effects/Overlay
+Hidden/SC Post Effects/Pixelize
+Hidden/SC Post Effects/Posterize
+Hidden/SC Post Effects/Radial Blur
+Hidden/SC Post Effects/Refraction
+Hidden/SC Post Effects/Ripples
+Hidden/SC Post Effects/Scanlines
+Hidden/SC Post Effects/Sharpen
+Hidden/SC Post Effects/Sketch
+Hidden/SC Post Effects/SpeedLines
+Hidden/SC Post Effects/Sun Shafts
+Hidden/SC Post Effects/Tilt Shift
+Hidden/SC Post Effects/Transition
+Hidden/SC Post Effects/Tube Distortion
+Hidden/Sirenix/Editor/GUIIcon
+Hidden/Sirenix/SdfIconShader
+Hidden/Universal Render Pipeline/HBAO
+InfiniteStamSphere
+Jelly
+Kiosk
+Laser
+Lava
+Lava Haze
+LavaPost
+LavaStream
+LightRays
+NickPost/Anti
+NickPost/Curse
+NickPost/Energy
+NickPost/Heat
+NickPost/Hot
+NickPost/Injury
+NickPost/Poison
+Peak/Grass
+PeakPortal
+PlayerGhost
+RainPost
+SandSlide
+Scouts/ItemPreview
+Scouts/PingRing
+Scouts/UI
+Scouts/UI_Rope
+Screen_Scanline
+Screenspace
+Shader Graphs/BinocularsOverlay
+Shader Graphs/EyeBlink
+Shader Graphs/FogFeature
+Shader Graphs/Scary
+Shader Graphs/Screen Space Fog
+Shockwave
+SlideTrail
+SmokeParticle
+StarCloak
+Storm
+StormFog
+Tornado
+TurtleShell
+UI/Procedural UI Image
+UI_DashedLine
+UI_Eye
+Unlit/SimpleShadow
+VoidFogWall
+VolumeParticles
+W/Peak_Dither
+W/Peak_Guidebook
+W/Peak_Honey
+W/Peak_Ice
+W/Peak_Petrified_Rock
+W/Peak_Splash
+W/Peak_Waterfall
+W/Peak_glass_liquid
+WaterSVFX
+WavingFabric
+Zorro/UI/FadeIn

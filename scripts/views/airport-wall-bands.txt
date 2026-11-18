@@ -1,0 +1,19 @@
+# sp58: the former mirror wall at WallLight 0.4 and three sets of band colours against the hall's bands
+solo
+wait 8
+pose near-a -19 2.5 85.8 270 0
+pose wall-a -12 1.6 85.8 270 0
+pose wall-far-a -2 1.6 70 290 0
+call PeakQuest.QuestPerformance.WallBand blue 0.1 0.18 0.6
+call PeakQuest.QuestPerformance.WallBand grey 0.6 0.59 0.55
+wait 1
+pose near-b -19 2.5 85.8 270 0
+pose wall-b -12 1.6 85.8 270 0
+pose wall-far-b -2 1.6 70 290 0
+call PeakQuest.QuestPerformance.WallBand blue 0.03 0.07 0.4
+call PeakQuest.QuestPerformance.WallBand grey 0.45 0.44 0.41
+wait 1
+pose near-c -19 2.5 85.8 270 0
+pose wall-c -12 1.6 85.8 270 0
+pose wall-far-c -2 1.6 70 290 0
+quit

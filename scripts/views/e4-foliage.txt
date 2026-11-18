@@ -1,0 +1,82 @@
+# E4: what the leaves cost in the on-tile frame (sp30+ defaults: on tile, MSAA 4x, foveation 0.5), at the D1
+# poses: as is, a flat cut-out fragment (_PeakQuestFoliageDebug 1), no wind in the leaf UVs (4), FoliageGD off,
+# W/Vine off, MSAA off; the baseline again at the end of each place
+solo
+level 79
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+pose beach-000 15.949 3.566 -373.628 0.0 0.0
+bench beach_base 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 1
+wait 2
+bench beach_dbg1 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 4
+wait 2
+bench beach_dbg4 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD false
+wait 2
+bench beach_nofoliage 8 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD true
+call PeakQuest.QuestPerformance.ShaderOff W/Vine false
+wait 2
+bench beach_novine 8 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff W/Vine true
+call PeakQuest.QuestPerformance.Msaa 1
+wait 2
+bench beach_msaa1 8 @beach-000
+call PeakQuest.QuestPerformance.Msaa 4
+wait 2
+bench beach_base2 8 @beach-000
+segment Tropics
+wait 5
+pose tropics-000 -11.029 286.979 101.746 0.0 0.0
+bench tropics_base 8 @tropics-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 1
+wait 2
+bench tropics_dbg1 8 @tropics-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 4
+wait 2
+bench tropics_dbg4 8 @tropics-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD false
+wait 2
+bench tropics_nofoliage 8 @tropics-000
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD true
+call PeakQuest.QuestPerformance.ShaderOff W/Vine false
+wait 2
+bench tropics_novine 8 @tropics-000
+call PeakQuest.QuestPerformance.ShaderOff W/Vine true
+call PeakQuest.QuestPerformance.Msaa 1
+wait 2
+bench tropics_msaa1 8 @tropics-000
+call PeakQuest.QuestPerformance.Msaa 4
+wait 2
+bench tropics_base2 8 @tropics-000
+segment Alpine
+wait 5
+pose alpine-000 -11.203 566.594 522.294 0.0 0.0
+bench alpine_base 8 @alpine-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 1
+wait 2
+bench alpine_dbg1 8 @alpine-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 4
+wait 2
+bench alpine_dbg4 8 @alpine-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD false
+wait 2
+bench alpine_nofoliage 8 @alpine-000
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD true
+call PeakQuest.QuestPerformance.ShaderOff W/Vine false
+wait 2
+bench alpine_novine 8 @alpine-000
+call PeakQuest.QuestPerformance.ShaderOff W/Vine true
+call PeakQuest.QuestPerformance.Msaa 1
+wait 2
+bench alpine_msaa1 8 @alpine-000
+call PeakQuest.QuestPerformance.Msaa 4
+wait 2
+bench alpine_base2 8 @alpine-000
+quit

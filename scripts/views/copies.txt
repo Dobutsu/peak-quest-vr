@@ -1,0 +1,261 @@
+# C2/D: what the frame loses without the camera's depth and opaque copies, the decals and edge detection (what
+# on-tile post processing needs), every reference pose (biomes.txt via peak_views.py poses pc-biomes), both ways
+# A/B (nocopy): set PeakQuest.QuestPerformance.EdgeWhenSeen False; call PeakQuest.QuestPerformance.Features EdgeDetection False; call PeakQuest.QuestPerformance.Features Decal False; call PeakQuest.QuestPerformance.CameraTextures False False / call PeakQuest.QuestPerformance.CameraTextures True True; call PeakQuest.QuestPerformance.Features Decal True; call PeakQuest.QuestPerformance.Features EdgeDetection True; set PeakQuest.QuestPerformance.EdgeWhenSeen True
+# The reference set: the Airport, every biome of Level_79 at noon, the beach at dusk and at night.
+# Run it on the PC, turn it into poses (peak_views.py poses), run the poses on the Quest.
+# Benches pin the player's view to a shot's pose (@name). Pitch: positive looks down.
+# MapHandler.JumpToSegment back to the Beach throws: the beach goes first, all its times.
+solo
+call PeakQuest.QuestPerformance.Frame manual   # from sp30: the knobs below by hand, from the frame as built
+time 12
+pose airport-000 -9.468 2.526 50.449 0.0 0.0
+pose airport-045 -9.468 2.526 50.449 45.0 0.0
+pose airport-090 -9.468 2.526 50.449 90.0 0.0
+pose airport-135 -9.468 2.526 50.449 135.0 0.0
+pose airport-180 -9.468 2.526 50.449 180.0 0.0
+pose airport-225 -9.468 2.526 50.449 225.0 0.0
+pose airport-270 -9.468 2.526 50.449 270.0 0.0
+pose airport-315 -9.468 2.526 50.449 315.0 0.0
+set PeakQuest.QuestPerformance.EdgeWhenSeen False
+call PeakQuest.QuestPerformance.Features EdgeDetection False
+call PeakQuest.QuestPerformance.Features Decal False
+call PeakQuest.QuestPerformance.CameraTextures False False
+wait 2
+pose airport-000_nocopy -9.468 2.526 50.449 0.0 0.0
+pose airport-045_nocopy -9.468 2.526 50.449 45.0 0.0
+pose airport-090_nocopy -9.468 2.526 50.449 90.0 0.0
+pose airport-135_nocopy -9.468 2.526 50.449 135.0 0.0
+pose airport-180_nocopy -9.468 2.526 50.449 180.0 0.0
+pose airport-225_nocopy -9.468 2.526 50.449 225.0 0.0
+pose airport-270_nocopy -9.468 2.526 50.449 270.0 0.0
+pose airport-315_nocopy -9.468 2.526 50.449 315.0 0.0
+call PeakQuest.QuestPerformance.CameraTextures True True
+call PeakQuest.QuestPerformance.Features Decal True
+call PeakQuest.QuestPerformance.Features EdgeDetection True
+set PeakQuest.QuestPerformance.EdgeWhenSeen True
+wait 2
+level 79
+time 12
+wait 15   # the scouts wake up lying on the beach: blur and vignette for a while
+pose beach-000 15.949 3.566 -373.628 0.0 0.0
+pose beach-045 15.949 3.566 -373.628 45.0 0.0
+pose beach-090 15.949 3.566 -373.628 90.0 0.0
+pose beach-135 15.949 3.566 -373.628 135.0 0.0
+pose beach-180 15.949 3.566 -373.628 180.0 0.0
+pose beach-225 15.949 3.566 -373.628 225.0 0.0
+pose beach-270 15.949 3.566 -373.628 270.0 0.0
+pose beach-315 15.949 3.566 -373.628 315.0 0.0
+pose beach-down-000 15.960 3.564 -373.629 0.0 35.0
+pose beach-down-090 15.960 3.564 -373.629 90.0 35.0
+pose beach-down-180 15.960 3.564 -373.629 180.0 35.0
+pose beach-down-270 15.960 3.564 -373.629 270.0 35.0
+bench beach 10 @beach-000
+set PeakQuest.QuestPerformance.EdgeWhenSeen False
+call PeakQuest.QuestPerformance.Features EdgeDetection False
+call PeakQuest.QuestPerformance.Features Decal False
+call PeakQuest.QuestPerformance.CameraTextures False False
+wait 2
+pose beach-000_nocopy 15.949 3.566 -373.628 0.0 0.0
+pose beach-045_nocopy 15.949 3.566 -373.628 45.0 0.0
+pose beach-090_nocopy 15.949 3.566 -373.628 90.0 0.0
+pose beach-135_nocopy 15.949 3.566 -373.628 135.0 0.0
+pose beach-180_nocopy 15.949 3.566 -373.628 180.0 0.0
+pose beach-225_nocopy 15.949 3.566 -373.628 225.0 0.0
+pose beach-270_nocopy 15.949 3.566 -373.628 270.0 0.0
+pose beach-315_nocopy 15.949 3.566 -373.628 315.0 0.0
+pose beach-down-000_nocopy 15.960 3.564 -373.629 0.0 35.0
+pose beach-down-090_nocopy 15.960 3.564 -373.629 90.0 35.0
+pose beach-down-180_nocopy 15.960 3.564 -373.629 180.0 35.0
+pose beach-down-270_nocopy 15.960 3.564 -373.629 270.0 35.0
+bench beach_nocopy 10 @beach-000
+call PeakQuest.QuestPerformance.CameraTextures True True
+call PeakQuest.QuestPerformance.Features Decal True
+call PeakQuest.QuestPerformance.Features EdgeDetection True
+set PeakQuest.QuestPerformance.EdgeWhenSeen True
+wait 2
+time 19
+pose beach-dusk-000 15.992 3.558 -373.642 0.0 0.0
+pose beach-dusk-090 15.992 3.558 -373.642 90.0 0.0
+pose beach-dusk-180 15.992 3.558 -373.642 180.0 0.0
+pose beach-dusk-270 15.992 3.558 -373.642 270.0 0.0
+set PeakQuest.QuestPerformance.EdgeWhenSeen False
+call PeakQuest.QuestPerformance.Features EdgeDetection False
+call PeakQuest.QuestPerformance.Features Decal False
+call PeakQuest.QuestPerformance.CameraTextures False False
+wait 2
+pose beach-dusk-000_nocopy 15.992 3.558 -373.642 0.0 0.0
+pose beach-dusk-090_nocopy 15.992 3.558 -373.642 90.0 0.0
+pose beach-dusk-180_nocopy 15.992 3.558 -373.642 180.0 0.0
+pose beach-dusk-270_nocopy 15.992 3.558 -373.642 270.0 0.0
+call PeakQuest.QuestPerformance.CameraTextures True True
+call PeakQuest.QuestPerformance.Features Decal True
+call PeakQuest.QuestPerformance.Features EdgeDetection True
+set PeakQuest.QuestPerformance.EdgeWhenSeen True
+wait 2
+time 0
+pose beach-night-000 15.995 3.557 -373.644 0.0 0.0
+pose beach-night-090 15.995 3.557 -373.644 90.0 0.0
+pose beach-night-180 15.995 3.557 -373.644 180.0 0.0
+pose beach-night-270 15.995 3.557 -373.644 270.0 0.0
+bench beach-night 10 @beach-night-000
+set PeakQuest.QuestPerformance.EdgeWhenSeen False
+call PeakQuest.QuestPerformance.Features EdgeDetection False
+call PeakQuest.QuestPerformance.Features Decal False
+call PeakQuest.QuestPerformance.CameraTextures False False
+wait 2
+pose beach-night-000_nocopy 15.995 3.557 -373.644 0.0 0.0
+pose beach-night-090_nocopy 15.995 3.557 -373.644 90.0 0.0
+pose beach-night-180_nocopy 15.995 3.557 -373.644 180.0 0.0
+pose beach-night-270_nocopy 15.995 3.557 -373.644 270.0 0.0
+bench beach-night_nocopy 10 @beach-night-000
+call PeakQuest.QuestPerformance.CameraTextures True True
+call PeakQuest.QuestPerformance.Features Decal True
+call PeakQuest.QuestPerformance.Features EdgeDetection True
+set PeakQuest.QuestPerformance.EdgeWhenSeen True
+wait 2
+time 12
+segment Tropics
+pose tropics-000 -11.029 286.979 101.746 0.0 0.0
+pose tropics-045 -11.029 286.979 101.746 45.0 0.0
+pose tropics-090 -11.029 286.979 101.746 90.0 0.0
+pose tropics-135 -11.029 286.979 101.746 135.0 0.0
+pose tropics-180 -11.029 286.979 101.746 180.0 0.0
+pose tropics-225 -11.029 286.979 101.746 225.0 0.0
+pose tropics-270 -11.029 286.979 101.746 270.0 0.0
+pose tropics-315 -11.029 286.979 101.746 315.0 0.0
+bench tropics 10 @tropics-000
+set PeakQuest.QuestPerformance.EdgeWhenSeen False
+call PeakQuest.QuestPerformance.Features EdgeDetection False
+call PeakQuest.QuestPerformance.Features Decal False
+call PeakQuest.QuestPerformance.CameraTextures False False
+wait 2
+pose tropics-000_nocopy -11.029 286.979 101.746 0.0 0.0
+pose tropics-045_nocopy -11.029 286.979 101.746 45.0 0.0
+pose tropics-090_nocopy -11.029 286.979 101.746 90.0 0.0
+pose tropics-135_nocopy -11.029 286.979 101.746 135.0 0.0
+pose tropics-180_nocopy -11.029 286.979 101.746 180.0 0.0
+pose tropics-225_nocopy -11.029 286.979 101.746 225.0 0.0
+pose tropics-270_nocopy -11.029 286.979 101.746 270.0 0.0
+pose tropics-315_nocopy -11.029 286.979 101.746 315.0 0.0
+bench tropics_nocopy 10 @tropics-000
+call PeakQuest.QuestPerformance.CameraTextures True True
+call PeakQuest.QuestPerformance.Features Decal True
+call PeakQuest.QuestPerformance.Features EdgeDetection True
+set PeakQuest.QuestPerformance.EdgeWhenSeen True
+wait 2
+segment Alpine
+pose alpine-000 -11.203 566.594 522.294 0.0 0.0
+pose alpine-045 -11.203 566.594 522.294 45.0 0.0
+pose alpine-090 -11.203 566.594 522.294 90.0 0.0
+pose alpine-135 -11.203 566.594 522.294 135.0 0.0
+pose alpine-180 -11.203 566.594 522.294 180.0 0.0
+pose alpine-225 -11.203 566.594 522.294 225.0 0.0
+pose alpine-270 -11.203 566.594 522.294 270.0 0.0
+pose alpine-315 -11.203 566.594 522.294 315.0 0.0
+bench alpine 10 @alpine-000
+set PeakQuest.QuestPerformance.EdgeWhenSeen False
+call PeakQuest.QuestPerformance.Features EdgeDetection False
+call PeakQuest.QuestPerformance.Features Decal False
+call PeakQuest.QuestPerformance.CameraTextures False False
+wait 2
+pose alpine-000_nocopy -11.203 566.594 522.294 0.0 0.0
+pose alpine-045_nocopy -11.203 566.594 522.294 45.0 0.0
+pose alpine-090_nocopy -11.203 566.594 522.294 90.0 0.0
+pose alpine-135_nocopy -11.203 566.594 522.294 135.0 0.0
+pose alpine-180_nocopy -11.203 566.594 522.294 180.0 0.0
+pose alpine-225_nocopy -11.203 566.594 522.294 225.0 0.0
+pose alpine-270_nocopy -11.203 566.594 522.294 270.0 0.0
+pose alpine-315_nocopy -11.203 566.594 522.294 315.0 0.0
+bench alpine_nocopy 10 @alpine-000
+call PeakQuest.QuestPerformance.CameraTextures True True
+call PeakQuest.QuestPerformance.Features Decal True
+call PeakQuest.QuestPerformance.Features EdgeDetection True
+set PeakQuest.QuestPerformance.EdgeWhenSeen True
+wait 2
+segment Caldera
+pose caldera-000 -4.098 868.258 1215.620 0.0 0.0
+pose caldera-045 -4.098 868.258 1215.620 45.0 0.0
+pose caldera-090 -4.098 868.258 1215.620 90.0 0.0
+pose caldera-135 -4.098 868.258 1215.620 135.0 0.0
+pose caldera-180 -4.098 868.258 1215.620 180.0 0.0
+pose caldera-225 -4.098 868.258 1215.620 225.0 0.0
+pose caldera-270 -4.098 868.258 1215.620 270.0 0.0
+pose caldera-315 -4.098 868.258 1215.620 315.0 0.0
+bench caldera 10 @caldera-000
+set PeakQuest.QuestPerformance.EdgeWhenSeen False
+call PeakQuest.QuestPerformance.Features EdgeDetection False
+call PeakQuest.QuestPerformance.Features Decal False
+call PeakQuest.QuestPerformance.CameraTextures False False
+wait 2
+pose caldera-000_nocopy -4.098 868.258 1215.620 0.0 0.0
+pose caldera-045_nocopy -4.098 868.258 1215.620 45.0 0.0
+pose caldera-090_nocopy -4.098 868.258 1215.620 90.0 0.0
+pose caldera-135_nocopy -4.098 868.258 1215.620 135.0 0.0
+pose caldera-180_nocopy -4.098 868.258 1215.620 180.0 0.0
+pose caldera-225_nocopy -4.098 868.258 1215.620 225.0 0.0
+pose caldera-270_nocopy -4.098 868.258 1215.620 270.0 0.0
+pose caldera-315_nocopy -4.098 868.258 1215.620 315.0 0.0
+bench caldera_nocopy 10 @caldera-000
+call PeakQuest.QuestPerformance.CameraTextures True True
+call PeakQuest.QuestPerformance.Features Decal True
+call PeakQuest.QuestPerformance.Features EdgeDetection True
+set PeakQuest.QuestPerformance.EdgeWhenSeen True
+wait 2
+segment TheKiln
+pose kiln-000 4.849 807.575 1977.376 0.0 0.0
+pose kiln-045 4.849 807.575 1977.376 45.0 0.0
+pose kiln-090 4.849 807.575 1977.376 90.0 0.0
+pose kiln-135 4.849 807.575 1977.376 135.0 0.0
+pose kiln-180 4.849 807.575 1977.376 180.0 0.0
+pose kiln-225 4.849 807.575 1977.376 225.0 0.0
+pose kiln-270 4.849 807.575 1977.376 270.0 0.0
+pose kiln-315 4.849 807.575 1977.376 315.0 0.0
+bench kiln 10 @kiln-000
+set PeakQuest.QuestPerformance.EdgeWhenSeen False
+call PeakQuest.QuestPerformance.Features EdgeDetection False
+call PeakQuest.QuestPerformance.Features Decal False
+call PeakQuest.QuestPerformance.CameraTextures False False
+wait 2
+pose kiln-000_nocopy 4.849 807.575 1977.376 0.0 0.0
+pose kiln-045_nocopy 4.849 807.575 1977.376 45.0 0.0
+pose kiln-090_nocopy 4.849 807.575 1977.376 90.0 0.0
+pose kiln-135_nocopy 4.849 807.575 1977.376 135.0 0.0
+pose kiln-180_nocopy 4.849 807.575 1977.376 180.0 0.0
+pose kiln-225_nocopy 4.849 807.575 1977.376 225.0 0.0
+pose kiln-270_nocopy 4.849 807.575 1977.376 270.0 0.0
+pose kiln-315_nocopy 4.849 807.575 1977.376 315.0 0.0
+bench kiln_nocopy 10 @kiln-000
+call PeakQuest.QuestPerformance.CameraTextures True True
+call PeakQuest.QuestPerformance.Features Decal True
+call PeakQuest.QuestPerformance.Features EdgeDetection True
+set PeakQuest.QuestPerformance.EdgeWhenSeen True
+wait 2
+segment Peak
+pose peak-000 0.288 400.318 1698.966 0.0 0.0
+pose peak-090 0.288 400.318 1698.966 90.0 0.0
+pose peak-180 0.288 400.318 1698.966 180.0 0.0
+pose peak-270 0.288 400.318 1698.966 270.0 0.0
+pose peak-down-000 0.296 232.516 1699.010 0.0 35.0
+pose peak-down-090 0.296 232.516 1699.010 90.0 35.0
+pose peak-down-180 0.296 232.516 1699.010 180.0 35.0
+pose peak-down-270 0.296 232.516 1699.010 270.0 35.0
+bench peak 10 @peak-000
+set PeakQuest.QuestPerformance.EdgeWhenSeen False
+call PeakQuest.QuestPerformance.Features EdgeDetection False
+call PeakQuest.QuestPerformance.Features Decal False
+call PeakQuest.QuestPerformance.CameraTextures False False
+wait 2
+pose peak-000_nocopy 0.288 400.318 1698.966 0.0 0.0
+pose peak-090_nocopy 0.288 400.318 1698.966 90.0 0.0
+pose peak-180_nocopy 0.288 400.318 1698.966 180.0 0.0
+pose peak-270_nocopy 0.288 400.318 1698.966 270.0 0.0
+pose peak-down-000_nocopy 0.296 232.516 1699.010 0.0 35.0
+pose peak-down-090_nocopy 0.296 232.516 1699.010 90.0 35.0
+pose peak-down-180_nocopy 0.296 232.516 1699.010 180.0 35.0
+pose peak-down-270_nocopy 0.296 232.516 1699.010 270.0 35.0
+bench peak_nocopy 10 @peak-000
+call PeakQuest.QuestPerformance.CameraTextures True True
+call PeakQuest.QuestPerformance.Features Decal True
+call PeakQuest.QuestPerformance.Features EdgeDetection True
+set PeakQuest.QuestPerformance.EdgeWhenSeen True
+wait 2

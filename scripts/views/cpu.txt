@@ -1,0 +1,22 @@
+# The main thread by profiler marker (cpu command) where the GPU is light now: the Airport, the beach, the slope
+# before the Kiln (flowers within 25 m), the Kiln's campfire. The view is the headset's own (not pinned)
+solo
+wait 10
+cpu airport 4
+level 90
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+wait 5
+cpu beach 4
+segment TheKiln
+wait 8
+warp 31 1192 2103
+wait 8
+cpu slope 4
+warp -1 862 1950
+wait 6
+warpto camp Campfire 0 5
+cpu camp 4
+bench camp 6 @camp
+quit

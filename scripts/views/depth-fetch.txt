@@ -1,0 +1,52 @@
+# C2/D probe: the scene depth read on tile as an input attachment (QuestDepthFetch: a magenta tint growing to full at
+# 200 m) in the on-tile frame (no copies, decals or edge detection), its foveation and place in the frame varied:
+# sp20 showed it drawn right in shots and missing in the headset ("Depth formats are only supported for the depth
+# attachment": the pass did not merge into the open native render pass)
+solo
+call PeakQuest.QuestPerformance.Frame manual   # from sp30: the knobs below by hand, from the frame as built
+time 12
+level 79
+time 12
+wait 15
+call PeakQuest.QuestPerformance.Features FullScreenPass False
+call PeakQuest.QuestPerformance.Features EdgeDetection False
+call PeakQuest.QuestPerformance.Features Decal False
+call PeakQuest.QuestPerformance.CameraTextures False False
+call PeakQuest.QuestPerformance.OnTile True
+call PeakVR.VRFrameTiming.Toggle
+pose beach-000 15.949 3.566 -373.628 0.0 0.0
+wait 2
+bench beach_ontile 8 @beach-000
+set PeakQuest.QuestDepthFetch.Flat 1
+call PeakQuest.QuestDepthFetch.Test True
+wait 2
+bench beach_flat 8 @beach-000
+bench eyes-flat 25 @beach-000
+set PeakQuest.QuestDepthFetch.Flat 0
+wait 2
+pose beach-000_fetch 15.949 3.566 -373.628 0.0 0.0
+bench beach_fovurp 8 @beach-000
+bench eyes-fovurp 25 @beach-000
+set PeakQuest.QuestDepthFetch.Foveate 0
+wait 2
+bench beach_fov0 8 @beach-000
+bench eyes-fov0 25 @beach-000
+set PeakQuest.QuestDepthFetch.Foveate 1
+wait 2
+bench beach_fov1 8 @beach-000
+set PeakQuest.QuestDepthFetch.Foveate -1
+set PeakQuest.QuestDepthFetch.Event 450
+wait 2
+bench beach_before 8 @beach-000
+set PeakQuest.QuestDepthFetch.Event 500
+call PeakQuest.QuestDepthFetch.Test False
+call PeakQuest.QuestPerformance.Msaa 4
+wait 2
+bench beach_ontile_m4 8 @beach-000
+call PeakQuest.QuestDepthFetch.Test True
+wait 2
+bench beach_fovurp_m4 8 @beach-000
+bench eyes-m4 25 @beach-000
+set PeakQuest.QuestDepthFetch.Foveate 0
+wait 2
+bench beach_fov0_m4 8 @beach-000

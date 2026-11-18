@@ -1,0 +1,6 @@
+# Roadmap B2/B3: online play through the Steamworks.NET stand-in. Needs a Steam login on the headset
+# (scripts/quest-steam-login.sh). Photon with the Steam ticket, a Steam lobby, the Airport as the host of a Photon
+# room; the log shows the lobby id ([Steam] lobby created) and the room.
+host
+wait 20
+quit

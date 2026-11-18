@@ -1,0 +1,23 @@
+# The Tropics slot's route three times in one launch: the port's default (small things and foliage to 100 m,
+# QuestBiome.TropicsFar since 17.11), then the old 250 m (TropicsFar 0), then 100 m again (the order evens out the
+# shaders' first uses). scripts/level-sweep.sh --script scripts/views/tropics-sweep.txt puts the level in.
+# docs/level-tests.md
+solo
+level {level}
+time 12
+wait 15
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+bench warmup 6
+segment Tropics
+wait 6
+route tropics 4 6
+call PeakQuest.QuestBiome.SetTropicsFar 0
+segment Tropics
+wait 8
+route old250 4 6
+call PeakQuest.QuestBiome.SetTropicsFar 100
+segment Tropics
+wait 8
+route again100 4 6
+quit

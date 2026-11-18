@@ -1,0 +1,37 @@
+# The volcano's slope (31 1192 2103): SimpleDrawMesh's wildflowers (DrawMeshInstanced, ~5000 flowers, not in the
+# census) and the Caldera's fog wall sphere, each off and both, interleaved with the baseline
+solo
+level 90
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+segment TheKiln
+wait 8
+warp 31 1192 2103
+wait 8
+pose k 31 1193.6 2103 0 0
+bench warm 6 @k
+bench base 6 @k
+call PeakQuest.QuestPerformance.Scripts SimpleDrawMesh False
+wait 2
+pose k-noflowers 31 1193.6 2103 0 0
+scene k-noflowers
+bench noflowers 6 @k
+call PeakQuest.QuestPerformance.Scripts SimpleDrawMesh True
+wait 2
+bench base2 6 @k
+call PeakQuest.QuestPerformance.ShaderOff FogWall false
+wait 2
+pose k-nofogwall 31 1193.6 2103 0 0
+bench nofogwall 6 @k
+call PeakQuest.QuestPerformance.Scripts SimpleDrawMesh False
+wait 2
+bench neither 6 @k
+call PeakQuest.QuestPerformance.Scripts SimpleDrawMesh True
+call PeakQuest.QuestPerformance.ShaderOff FogWall true
+wait 2
+bench base3 6 @k
+call PeakQuest.QuestPerformance.Scripts SimpleDrawMesh False
+wait 2
+bench noflowers2 6 @k
+quit

@@ -1,0 +1,13 @@
+# SpaceWarp's motion vectors as the runtime gets them: Meta's debug overlay (debug.oculus.spaceWarpDebug 1,
+# debug.oculus.MVOverlay 4: zero motion grey), set from the host during the long bench, then captured by
+# quest-eyes.sh and screenrecord. A sweeping pinned view in the Airport.
+solo
+wait 10
+around airport 4 0
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+bench ov-sweep 90 @airport-000~airport-090
+bench ov-still 20 @airport-000
+call PeakQuest.QuestSpaceWarp.Set False
+wait 3
+quit

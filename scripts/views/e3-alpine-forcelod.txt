@@ -1,0 +1,42 @@
+# E3: Alpine r4-r6 (Level_91): the ice rocks' LOD groups forced to LOD1 (4.4k triangles against LOD0's 8.9k) and
+# LOD2 (2.2k), against the base, interleaved, with shots (the resident drawer picks LODs itself and ignores
+# maximumLODLevel: sp76)
+solo
+level 91
+time 12
+wait 15
+segment Alpine
+wait 10
+warp -44 545 898
+wait 8
+pose r5 -44 546.6 898 345 0
+pose r4 -48 528.6 861 0 0
+pose r6 -11 569.6 1019 23 0
+bench warm 6 @r5
+bench base 8 @r5
+call PeakQuest.QuestPerformance.ForceLod Peak_Ice 1
+wait 3
+pose r5-lod1 -44 546.6 898 345 0
+pose r4-lod1 -48 528.6 861 0 0
+pose r6-lod1 -11 569.6 1019 23 0
+scene r5-lod1
+bench lod1 8 @r5
+call PeakQuest.QuestPerformance.ForceLod Peak_Ice 2
+wait 3
+pose r5-lod2 -44 546.6 898 345 0
+pose r4-lod2 -48 528.6 861 0 0
+bench lod2 8 @r5
+call PeakQuest.QuestPerformance.ForceLod Peak_Ice -1
+wait 3
+bench base2 8 @r5
+call PeakQuest.QuestPerformance.ForceLod Peak_Ice 1
+wait 3
+bench lod1b 8 @r5
+bench lod1-r4 8 @r4
+bench lod1-r6 8 @r6
+call PeakQuest.QuestPerformance.ForceLod Peak_Ice -1
+wait 3
+bench base-r4 8 @r4
+bench base-r6 8 @r6
+bench base3 8 @r5
+quit

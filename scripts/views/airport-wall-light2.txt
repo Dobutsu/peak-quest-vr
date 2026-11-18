@@ -1,0 +1,28 @@
+# The former mirror wall's white against the hall's (the user, 04.11, sp78: they do not match now that the Airport
+# runs with textures at mip 0 and baked shadows; WallLight 0.4 was fitted in sp57 at mip 3 without shadows)
+solo
+wait 10
+pose near -19 2.5 85.8 270 0
+pose wall -12 1.6 85.8 270 0
+pose wall-far -2 1.6 70 290 0
+call PeakQuest.QuestPerformance.WallTint 0.55
+wait 1
+pose near-55 -19 2.5 85.8 270 0
+pose wall-far-55 -2 1.6 70 290 0
+call PeakQuest.QuestPerformance.WallTint 0.7
+wait 1
+pose near-70 -19 2.5 85.8 270 0
+pose wall-far-70 -2 1.6 70 290 0
+call PeakQuest.QuestPerformance.WallTint 0.85
+wait 1
+pose near-85 -19 2.5 85.8 270 0
+pose wall-far-85 -2 1.6 70 290 0
+call PeakQuest.QuestPerformance.WallTint 1
+wait 1
+pose near-100 -19 2.5 85.8 270 0
+pose wall-far-100 -2 1.6 70 290 0
+call PeakQuest.QuestPerformance.WallTint 0.3
+wait 1
+pose near-30 -19 2.5 85.8 270 0
+pose wall-far-30 -2 1.6 70 290 0
+quit

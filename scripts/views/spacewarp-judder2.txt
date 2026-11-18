@@ -1,0 +1,21 @@
+# SpaceWarp's synthesized frames, second look: the eyes recorded small (rec-benches.sh --size) so that the recorder
+# keeps up with the panels' 72 Hz. A faster sweep (90 degrees in 2 s); the view riding the character with no pin (the
+# rig moves with the character every frame, as in a real play) with the app space pose handed over and frozen.
+solo
+wait 10
+around airport 4 0
+bench off-sweep 10 @airport-000~airport-090
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+bench on-sweep 10 @airport-000~airport-090
+bench on-ride 10
+call PeakQuest.QuestSpaceWarp.Log
+set PeakQuest.QuestSpaceWarp.On False
+wait 2
+bench frozen-ride 10
+bench frozen-sweep 10 @airport-000~airport-090
+set PeakQuest.QuestSpaceWarp.On True
+call PeakQuest.QuestSpaceWarp.Set False
+wait 3
+bench off-ride 10
+quit

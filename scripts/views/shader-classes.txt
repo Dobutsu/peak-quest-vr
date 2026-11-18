@@ -1,0 +1,282 @@
+# D1: what each shader class costs (its renderers off one at a time, GPU and main thread), every biome; the
+# build's defaults (render scale 1, foveation 1, MSAA 1)
+solo
+time 12
+level 79
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+pose beach-000 15.949 3.566 -373.628 0.0 0.0
+bench beach_base 6 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock false
+wait 2
+bench beach_norock 6 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock true
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD false
+wait 2
+bench beach_nofoliage 6 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard false
+wait 2
+bench beach_nostandard 6 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard true
+call PeakQuest.QuestPerformance.ShaderOff Water-GD false
+wait 2
+bench beach_nowater 6 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff Water-GD true
+call PeakQuest.QuestPerformance.ShaderOff W/Character false
+wait 2
+bench beach_nocharacter 6 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff W/Character true
+call PeakQuest.QuestPerformance.ShaderOff SmokeParticle false
+wait 2
+bench beach_nosmoke 6 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff SmokeParticle true
+call PeakQuest.QuestPerformance.ShaderOff GDGrass false
+wait 2
+bench beach_nograss 6 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff GDGrass true
+call PeakQuest.QuestPerformance.ShaderOff W/Vine false
+wait 2
+bench beach_novine 6 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff W/Vine true
+call PeakQuest.QuestPerformance.ShaderOff Peak_GroundTransition false
+wait 2
+bench beach_noground 6 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff Peak_GroundTransition true
+call PeakQuest.QuestPerformance.ShaderOff Lava false
+wait 2
+bench beach_nolava 6 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff Lava true
+wait 2
+bench beach_base2 6 @beach-000
+segment Tropics
+wait 5
+pose tropics-000 -11.029 286.979 101.746 0.0 0.0
+bench tropics_base 6 @tropics-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock false
+wait 2
+bench tropics_norock 6 @tropics-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock true
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD false
+wait 2
+bench tropics_nofoliage 6 @tropics-000
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard false
+wait 2
+bench tropics_nostandard 6 @tropics-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard true
+call PeakQuest.QuestPerformance.ShaderOff Water-GD false
+wait 2
+bench tropics_nowater 6 @tropics-000
+call PeakQuest.QuestPerformance.ShaderOff Water-GD true
+call PeakQuest.QuestPerformance.ShaderOff W/Character false
+wait 2
+bench tropics_nocharacter 6 @tropics-000
+call PeakQuest.QuestPerformance.ShaderOff W/Character true
+call PeakQuest.QuestPerformance.ShaderOff SmokeParticle false
+wait 2
+bench tropics_nosmoke 6 @tropics-000
+call PeakQuest.QuestPerformance.ShaderOff SmokeParticle true
+call PeakQuest.QuestPerformance.ShaderOff GDGrass false
+wait 2
+bench tropics_nograss 6 @tropics-000
+call PeakQuest.QuestPerformance.ShaderOff GDGrass true
+call PeakQuest.QuestPerformance.ShaderOff W/Vine false
+wait 2
+bench tropics_novine 6 @tropics-000
+call PeakQuest.QuestPerformance.ShaderOff W/Vine true
+call PeakQuest.QuestPerformance.ShaderOff Peak_GroundTransition false
+wait 2
+bench tropics_noground 6 @tropics-000
+call PeakQuest.QuestPerformance.ShaderOff Peak_GroundTransition true
+call PeakQuest.QuestPerformance.ShaderOff Lava false
+wait 2
+bench tropics_nolava 6 @tropics-000
+call PeakQuest.QuestPerformance.ShaderOff Lava true
+wait 2
+bench tropics_base2 6 @tropics-000
+segment Alpine
+wait 5
+pose alpine-000 -11.203 566.594 522.294 0.0 0.0
+bench alpine_base 6 @alpine-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock false
+wait 2
+bench alpine_norock 6 @alpine-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock true
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD false
+wait 2
+bench alpine_nofoliage 6 @alpine-000
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard false
+wait 2
+bench alpine_nostandard 6 @alpine-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard true
+call PeakQuest.QuestPerformance.ShaderOff Water-GD false
+wait 2
+bench alpine_nowater 6 @alpine-000
+call PeakQuest.QuestPerformance.ShaderOff Water-GD true
+call PeakQuest.QuestPerformance.ShaderOff W/Character false
+wait 2
+bench alpine_nocharacter 6 @alpine-000
+call PeakQuest.QuestPerformance.ShaderOff W/Character true
+call PeakQuest.QuestPerformance.ShaderOff SmokeParticle false
+wait 2
+bench alpine_nosmoke 6 @alpine-000
+call PeakQuest.QuestPerformance.ShaderOff SmokeParticle true
+call PeakQuest.QuestPerformance.ShaderOff GDGrass false
+wait 2
+bench alpine_nograss 6 @alpine-000
+call PeakQuest.QuestPerformance.ShaderOff GDGrass true
+call PeakQuest.QuestPerformance.ShaderOff W/Vine false
+wait 2
+bench alpine_novine 6 @alpine-000
+call PeakQuest.QuestPerformance.ShaderOff W/Vine true
+call PeakQuest.QuestPerformance.ShaderOff Peak_GroundTransition false
+wait 2
+bench alpine_noground 6 @alpine-000
+call PeakQuest.QuestPerformance.ShaderOff Peak_GroundTransition true
+call PeakQuest.QuestPerformance.ShaderOff Lava false
+wait 2
+bench alpine_nolava 6 @alpine-000
+call PeakQuest.QuestPerformance.ShaderOff Lava true
+wait 2
+bench alpine_base2 6 @alpine-000
+segment Caldera
+wait 5
+pose caldera-000 -4.098 868.258 1215.620 0.0 0.0
+bench caldera_base 6 @caldera-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock false
+wait 2
+bench caldera_norock 6 @caldera-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock true
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD false
+wait 2
+bench caldera_nofoliage 6 @caldera-000
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard false
+wait 2
+bench caldera_nostandard 6 @caldera-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard true
+call PeakQuest.QuestPerformance.ShaderOff Water-GD false
+wait 2
+bench caldera_nowater 6 @caldera-000
+call PeakQuest.QuestPerformance.ShaderOff Water-GD true
+call PeakQuest.QuestPerformance.ShaderOff W/Character false
+wait 2
+bench caldera_nocharacter 6 @caldera-000
+call PeakQuest.QuestPerformance.ShaderOff W/Character true
+call PeakQuest.QuestPerformance.ShaderOff SmokeParticle false
+wait 2
+bench caldera_nosmoke 6 @caldera-000
+call PeakQuest.QuestPerformance.ShaderOff SmokeParticle true
+call PeakQuest.QuestPerformance.ShaderOff GDGrass false
+wait 2
+bench caldera_nograss 6 @caldera-000
+call PeakQuest.QuestPerformance.ShaderOff GDGrass true
+call PeakQuest.QuestPerformance.ShaderOff W/Vine false
+wait 2
+bench caldera_novine 6 @caldera-000
+call PeakQuest.QuestPerformance.ShaderOff W/Vine true
+call PeakQuest.QuestPerformance.ShaderOff Peak_GroundTransition false
+wait 2
+bench caldera_noground 6 @caldera-000
+call PeakQuest.QuestPerformance.ShaderOff Peak_GroundTransition true
+call PeakQuest.QuestPerformance.ShaderOff Lava false
+wait 2
+bench caldera_nolava 6 @caldera-000
+call PeakQuest.QuestPerformance.ShaderOff Lava true
+wait 2
+bench caldera_base2 6 @caldera-000
+segment TheKiln
+wait 5
+pose kiln-000 4.849 807.575 1977.376 0.0 0.0
+bench kiln_base 6 @kiln-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock false
+wait 2
+bench kiln_norock 6 @kiln-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock true
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD false
+wait 2
+bench kiln_nofoliage 6 @kiln-000
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard false
+wait 2
+bench kiln_nostandard 6 @kiln-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard true
+call PeakQuest.QuestPerformance.ShaderOff Water-GD false
+wait 2
+bench kiln_nowater 6 @kiln-000
+call PeakQuest.QuestPerformance.ShaderOff Water-GD true
+call PeakQuest.QuestPerformance.ShaderOff W/Character false
+wait 2
+bench kiln_nocharacter 6 @kiln-000
+call PeakQuest.QuestPerformance.ShaderOff W/Character true
+call PeakQuest.QuestPerformance.ShaderOff SmokeParticle false
+wait 2
+bench kiln_nosmoke 6 @kiln-000
+call PeakQuest.QuestPerformance.ShaderOff SmokeParticle true
+call PeakQuest.QuestPerformance.ShaderOff GDGrass false
+wait 2
+bench kiln_nograss 6 @kiln-000
+call PeakQuest.QuestPerformance.ShaderOff GDGrass true
+call PeakQuest.QuestPerformance.ShaderOff W/Vine false
+wait 2
+bench kiln_novine 6 @kiln-000
+call PeakQuest.QuestPerformance.ShaderOff W/Vine true
+call PeakQuest.QuestPerformance.ShaderOff Peak_GroundTransition false
+wait 2
+bench kiln_noground 6 @kiln-000
+call PeakQuest.QuestPerformance.ShaderOff Peak_GroundTransition true
+call PeakQuest.QuestPerformance.ShaderOff Lava false
+wait 2
+bench kiln_nolava 6 @kiln-000
+call PeakQuest.QuestPerformance.ShaderOff Lava true
+wait 2
+bench kiln_base2 6 @kiln-000
+segment Peak
+wait 5
+pose peak-000 0.288 400.318 1698.966 0.0 0.0
+bench peak_base 6 @peak-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock false
+wait 2
+bench peak_norock 6 @peak-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Rock true
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD false
+wait 2
+bench peak_nofoliage 6 @peak-000
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD true
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard false
+wait 2
+bench peak_nostandard 6 @peak-000
+call PeakQuest.QuestPerformance.ShaderOff W/Peak_Standard true
+call PeakQuest.QuestPerformance.ShaderOff Water-GD false
+wait 2
+bench peak_nowater 6 @peak-000
+call PeakQuest.QuestPerformance.ShaderOff Water-GD true
+call PeakQuest.QuestPerformance.ShaderOff W/Character false
+wait 2
+bench peak_nocharacter 6 @peak-000
+call PeakQuest.QuestPerformance.ShaderOff W/Character true
+call PeakQuest.QuestPerformance.ShaderOff SmokeParticle false
+wait 2
+bench peak_nosmoke 6 @peak-000
+call PeakQuest.QuestPerformance.ShaderOff SmokeParticle true
+call PeakQuest.QuestPerformance.ShaderOff GDGrass false
+wait 2
+bench peak_nograss 6 @peak-000
+call PeakQuest.QuestPerformance.ShaderOff GDGrass true
+call PeakQuest.QuestPerformance.ShaderOff W/Vine false
+wait 2
+bench peak_novine 6 @peak-000
+call PeakQuest.QuestPerformance.ShaderOff W/Vine true
+call PeakQuest.QuestPerformance.ShaderOff Peak_GroundTransition false
+wait 2
+bench peak_noground 6 @peak-000
+call PeakQuest.QuestPerformance.ShaderOff Peak_GroundTransition true
+call PeakQuest.QuestPerformance.ShaderOff Lava false
+wait 2
+bench peak_nolava 6 @peak-000
+call PeakQuest.QuestPerformance.ShaderOff Lava true
+wait 2
+bench peak_base2 6 @peak-000

@@ -1,0 +1,38 @@
+# Tropics' ivy bushes (mesh Plane.003, 1,992 triangles each, placed without their LOD group: 167 of them 120-250 m
+# away at the reference view): the game's own LOD2 (498 triangles) or LOD3 (217) from a distance on. A/B at
+# tropics-000 with a shot each: off / LOD2 beyond 80 m / LOD3 beyond 80 m / LOD2 beyond 40 m / off.
+solo
+level 79
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+segment Tropics
+wait 20
+call PeakQuest.QuestPerformance.BushFar 0
+wait 5
+pose bush-off -11.029 286.979 101.746 0.0 0.0
+bench off 8 @bush-off
+call PeakQuest.QuestPerformance.BushFar 80
+wait 5
+pose bush-lod2-80 -11.029 286.979 101.746 0.0 0.0
+bench lod2-80 8 @bush-off
+call PeakQuest.QuestPerformance.BushFarLod 3
+wait 5
+pose bush-lod3-80 -11.029 286.979 101.746 0.0 0.0
+bench lod3-80 8 @bush-off
+call PeakQuest.QuestPerformance.BushFarLod 2
+call PeakQuest.QuestPerformance.BushFar 40
+wait 5
+pose bush-lod2-40 -11.029 286.979 101.746 0.0 0.0
+bench lod2-40 8 @bush-off
+call PeakQuest.QuestPerformance.BushFar 0
+wait 5
+bench off2 8 @bush-off
+call PeakQuest.QuestPerformance.BushFar 80
+wait 5
+bench lod2-80b 8 @bush-off
+call PeakQuest.QuestSpaceWarp.Set True
+wait 3
+bench lod2-80-sw 8 @bush-off
+call PeakQuest.QuestSpaceWarp.Set False
+quit

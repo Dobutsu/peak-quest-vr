@@ -1,0 +1,26 @@
+# sp46: IvyFar 200 against the game's ivy everywhere, interleaved three times (Tropics t0)
+solo
+level 79
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+segment Tropics
+wait 8
+pose t0 -11.029 286.979 101.746 0.0 0.0
+bench far-a 8 @t0
+call PeakQuest.QuestPerformance.IvyFar 0
+wait 3
+bench near-a 8 @t0
+call PeakQuest.QuestPerformance.IvyFar 200
+wait 3
+bench far-b 8 @t0
+call PeakQuest.QuestPerformance.IvyFar 0
+wait 3
+bench near-b 8 @t0
+call PeakQuest.QuestPerformance.IvyFar 200
+wait 3
+bench far-c 8 @t0
+call PeakQuest.QuestPerformance.IvyFar 0
+wait 3
+bench near-c 8 @t0
+quit

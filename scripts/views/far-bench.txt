@@ -1,0 +1,50 @@
+# The far stand-ins' cost (QuestFarProxies, sp96-asw10): at each place the shots (as far-census.txt, to set beside
+# quest-asw7-far's), then frame times on a sweeping view with the old 250 m (SetFar 0), with stand-ins and merged
+# cells (SetFar 1200), and with the single stand-ins only (Merge False). SetFar 0 keeps the big LOD groups' last LOD.
+# Merge off from the start (sp96-asw10's run with it: killed by the low memory killer at the Alpine jump, 6.6 GB)
+call PeakQuest.QuestFarProxies.Merge False
+solo
+level 79
+time 12
+wait 15
+around beach 8 0
+around beach-down 4 35
+call PeakQuest.QuestFarProxies.Log
+call PeakQuest.QuestFarProxies.SetFar 0
+wait 3
+bench beach-far250 10 @beach-000~beach-180
+call PeakQuest.QuestFarProxies.SetFar 1200
+wait 10
+call PeakQuest.QuestFarProxies.Log
+bench beach-far1200 10 @beach-000~beach-180
+segment Tropics
+around tropics 8 0
+call PeakQuest.QuestFarProxies.Log
+call PeakQuest.QuestFarProxies.SetFar 0
+wait 3
+bench tropics-far250 10 @tropics-000~tropics-180
+call PeakQuest.QuestFarProxies.SetFar 1200
+wait 10
+call PeakQuest.QuestFarProxies.Log
+bench tropics-far1200 10 @tropics-000~tropics-180
+segment Alpine
+around alpine 8 0
+call PeakQuest.QuestFarProxies.Log
+call PeakQuest.QuestFarProxies.SetFar 0
+wait 3
+bench alpine-far250 10 @alpine-000~alpine-180
+call PeakQuest.QuestFarProxies.SetFar 1200
+wait 10
+bench alpine-far1200 10 @alpine-000~alpine-180
+segment Caldera
+around caldera 8 0
+segment Peak
+around peak 4 0
+around peak-down 4 35
+call PeakQuest.QuestFarProxies.Log
+call PeakQuest.QuestFarProxies.SetFar 0
+wait 3
+bench peak-far250 10 @peak-down-000~peak-down-180
+call PeakQuest.QuestFarProxies.SetFar 1200
+wait 10
+bench peak-far1200 10 @peak-down-000~peak-down-180

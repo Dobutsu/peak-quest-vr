@@ -1,0 +1,14 @@
+# The Airport's mirror wall (x -22.4, z 78-93; a plain tiled wall since sp38): the bands of the walls around it
+# (scan: heights and materials), shots of it and of the striped walls nearby
+solo
+wait 8
+pose wall -12 1.6 85.8 270 0
+pose wall-left -12 1.6 65 270 0
+pose wall-right -12 1.6 105 270 0
+scan z85 -12 85.8 -1 0 0 7.5 0.1
+scan z75 -12 75 -1 0 0 7.5 0.1
+scan z70 -12 70 -1 0 0 7.5 0.1
+scan z60 -12 60 -1 0 0 7.5 0.1
+scan z100 -12 100 -1 0 0 7.5 0.1
+scan z110 -12 110 -1 0 0 7.5 0.1
+quit

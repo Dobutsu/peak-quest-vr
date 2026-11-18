@@ -1,0 +1,66 @@
+# D1 foliage: what of the leaves' cost is shading (_PeakQuestFoliageDebug 1: flat cut-out), wind (2: no vertex
+# wind) and the cut-out itself (FoliageGD off); sp16 defaults
+solo
+time 12
+level 79
+time 12
+wait 15
+call PeakVR.VRFrameTiming.Toggle
+pose beach-000 15.949 3.566 -373.628 0.0 0.0
+bench beach_base 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 1
+wait 2
+bench beach_dbg1 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 2
+wait 2
+bench beach_dbg2 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 3
+wait 2
+bench beach_dbg3 8 @beach-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD false
+wait 2
+bench beach_nofoliage 8 @beach-000
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD true
+wait 2
+bench beach_base2 8 @beach-000
+segment Tropics
+wait 5
+pose tropics-000 -11.029 286.979 101.746 0.0 0.0
+bench tropics_base 8 @tropics-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 1
+wait 2
+bench tropics_dbg1 8 @tropics-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 2
+wait 2
+bench tropics_dbg2 8 @tropics-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 3
+wait 2
+bench tropics_dbg3 8 @tropics-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD false
+wait 2
+bench tropics_nofoliage 8 @tropics-000
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD true
+wait 2
+bench tropics_base2 8 @tropics-000
+segment Alpine
+wait 5
+pose alpine-000 -11.203 566.594 522.294 0.0 0.0
+bench alpine_base 8 @alpine-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 1
+wait 2
+bench alpine_dbg1 8 @alpine-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 2
+wait 2
+bench alpine_dbg2 8 @alpine-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 3
+wait 2
+bench alpine_dbg3 8 @alpine-000
+call PeakQuest.QuestPerformance.GlobalFloat _PeakQuestFoliageDebug 0
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD false
+wait 2
+bench alpine_nofoliage 8 @alpine-000
+call PeakQuest.QuestPerformance.ShaderOff FoliageGD true
+wait 2
+bench alpine_base2 8 @alpine-000
