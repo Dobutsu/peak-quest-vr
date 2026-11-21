@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# PeakVR as the Quest build uses it: external/PeakVR (upstream 97d6f0a: v1.6.x with hand climbing, items grabbed and
-# thrown by hand, finger poses, an item turned with two hands, the immersive backpack, left-hand aim and use; untouched) plus patches/peakvr/*.patch, built in
-# work/peakvr-src against the game copy in work/game.
+# PeakVR as the Quest build uses it: external/PeakVR (upstream v2.0.0, fbcac58: hand climbing, items grabbed and
+# thrown by hand, finger poses, the immersive backpack, cooking, the friend's helping hand, the first-launch setup
+# screen, hands and poses sent to the other players; untouched) plus patches/peakvr/*.patch, built in
+# work/peakvr-src against the game copy in work/game. The release zip in work/downloads/PeakVR-1.6.0 (RuntimeDeps,
+# asset bundle) is still used: 2.0.0's zip has the same files apart from the two DLLs.
 #   scripts/prepare-peakvr.sh   -> work/peakvr-src/artifacts/bin/PeakVR/release/com.andrey04o.PeakVR.dll
 # Patches (in order):
 #   0001-android-standalone  Quest build: no Win32/registry/OpenVR/desktop mirror, single pass instanced, OpenXR features
@@ -12,8 +14,7 @@
 #                            far plane as the Quest build measured them
 #   0004-peaklib-ui-hooks-baked  PEAKLib.UI's MonoDetour menu hooks (VR settings in the main and pause menus) as
 #                            Harmony patches the bake can bake, each calling PEAKLib.UI's own hook method
-#   0005-menus-16x9-on-quest  menu canvases in VR widened to 16:9 on the Quest (its square eye buffer squeezed
-#                            the game's menus: the settings' names hidden behind their fields)
+#   (0005-menus-16x9-on-quest dropped with 2.0.0: upstream's VRCanvasSize gives every VR canvas a 16:9 size itself)
 #   0006-head-bob-setting   Comfort > Head Bob (0 by default, as in the REPO port): on the ground the view's height
 #                            above it is smoothed, so the head bone's bob with every step does not shake the view
 #   0008-foveation-feature-once  no second instance of OpenXR's foveation feature when the build enabled it
@@ -32,20 +33,20 @@
 #   0013-view-distance-setting  VR Graphics > View Distance (250 m by default, choices 250 m, 400 m, 600 m, 1000 m):
 #                            the port's QuestPerformance reads it and sets the far plane. PeakVR's own slider
 #                            Far Plane Culling Distance leaves the menu: the port sets the far plane every frame
-#   0014-hand-climbing-il2cpp  upstream's hand climbing (VRHandClimb) set the vine's private attachVel through
+#   0014-hand-climbing-il2cpp  upstream's hand climbing (VRHandClimb) read and set the vine's private attachVel through
 #                            AccessTools.FieldRefAccess, which emits a DynamicMethod: IL2CPP throws in the static
 #                            constructor and every climbing patch with it (the body lay dragged on the ground):
-#                            plain FieldInfo reflection instead
+#                            plain FieldInfo reflection instead (AttachVel / ResetAttachVel)
 #   0015-loading-screen-in-place  the loading screen stays where it was put (3 m ahead, held in the rig's space)
 #                            instead of following the head, and while it is opaque the camera draws only it and its
 #                            cover: the Airport terminal no longer shows through, and the frame the compositor holds
 #                            through the scene activation's stall (9.6 s on Level_102) is the loading screen alone
-#   0016-item-use-il2cpp    upstream's item use (VRItemUse: the rescue hook, the left hand's use animation) and the
-#                            ground mass fix (LiveItemPatch, on Item.SetState) read private fields through
+#   0016-item-use-il2cpp    upstream's item use (VRItemUse: the rescue hook, the left hand's use animation), the
+#                            ground mass fix (LiveItemPatch, on Item.SetState) and the carried banana peel, cloud
+#                            fungus and shelf shroom (LiveItemPatch, 2.0.0) read private fields through
 #                            AccessTools.FieldRefAccess: as in 0014, plain FieldInfo reflection instead
-#   0017-equipped-item-trigger  the right trigger uses an item equipped from a slot without the grip held, as the
-#                            flat game does (upstream lets it through only while the grip is squeezed and held:
-#                            the rescue hook seemed dead in the right hand, sp112r). Reported as PeakVR#5
+#   (0017-equipped-item-trigger dropped with 2.0.0: upstream's VRHandItems.IsInHand lets the trigger use an item
+#                            equipped from a slot without the grip held, as the patch did; PeakVR#5)
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"

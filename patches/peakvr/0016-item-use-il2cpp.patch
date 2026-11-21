@@ -1,23 +1,72 @@
---- a/src/PeakVR/LiveItemPatch.cs	2026-11-17 14:05:42
-+++ b/src/PeakVR/LiveItemPatch.cs	2026-11-17 14:05:42
-@@ -84,12 +84,11 @@
+diff --git a/src/PeakVR/LiveItemPatch.cs b/src/PeakVR/LiveItemPatch.cs
+index 47ee797..0b375cf 100644
+--- a/src/PeakVR/LiveItemPatch.cs
++++ b/src/PeakVR/LiveItemPatch.cs
+@@ -84,50 +84,49 @@ internal static class CarriedBreakablePatch
+ [HarmonyPatch(typeof(BananaPeel), "Update")]
+ internal static class CarriedPeelPatch
+ {
+-    private static readonly AccessTools.FieldRef<BananaPeel, Item> ItemRef =
+-        AccessTools.FieldRefAccess<BananaPeel, Item>("item");
++    // Quest port: plain reflection, not AccessTools.FieldRefAccess (as in GroundMassPatch)
++    private static readonly System.Reflection.FieldInfo ItemField = AccessTools.Field(typeof(BananaPeel), "item");
+ 
+     [HarmonyPrefix]
+     private static bool Prefix(BananaPeel __instance)
+     {
+-        return !VRHandItems.IsHandHeld(ItemRef(__instance));
++        return !VRHandItems.IsHandHeld(ItemField?.GetValue(__instance) as Item);
+     }
+ }
+ 
+ [HarmonyPatch(typeof(CloudFungus), "Update")]
+ internal static class CarriedFungusPatch
+ {
+-    private static readonly AccessTools.FieldRef<CloudFungus, Item> ItemRef =
+-        AccessTools.FieldRefAccess<CloudFungus, Item>("item");
++    // Quest port: plain reflection, not AccessTools.FieldRefAccess (as in GroundMassPatch)
++    private static readonly System.Reflection.FieldInfo ItemField = AccessTools.Field(typeof(CloudFungus), "item");
+ 
+     [HarmonyPrefix]
+     private static bool Prefix(CloudFungus __instance)
+     {
+-        return !VRHandItems.IsHandHeld(ItemRef(__instance));
++        return !VRHandItems.IsHandHeld(ItemField?.GetValue(__instance) as Item);
+     }
+ }
+ 
+ [HarmonyPatch(typeof(ShelfShroom), "OnCollisionEnter")]
+ internal static class CarriedShroomPatch
+ {
+-    private static readonly AccessTools.FieldRef<ShelfShroom, Item> ItemRef =
+-        AccessTools.FieldRefAccess<ShelfShroom, Item>("item");
++    // Quest port: plain reflection, not AccessTools.FieldRefAccess (as in GroundMassPatch)
++    private static readonly System.Reflection.FieldInfo ItemField = AccessTools.Field(typeof(ShelfShroom), "item");
+ 
+     [HarmonyPrefix]
+     private static bool Prefix(ShelfShroom __instance)
+     {
+-        return !VRHandItems.IsHandHeld(ItemRef(__instance));
++        return !VRHandItems.IsHandHeld(ItemField?.GetValue(__instance) as Item);
+     }
+ }
+ 
  [HarmonyPatch(typeof(Item), "SetState")]
  internal static class GroundMassPatch
  {
 -    private static readonly AccessTools.FieldRef<CenterOfMass, Rigidbody> BodyRef =
 -        AccessTools.FieldRefAccess<CenterOfMass, Rigidbody>("rb");
+-
+-    private static readonly AccessTools.FieldRef<CenterOfMass, Item> ItemRef =
+-        AccessTools.FieldRefAccess<CenterOfMass, Item>("item");
 +    // Quest port: plain reflection, not AccessTools.FieldRefAccess, which emits a DynamicMethod that IL2CPP cannot
 +    // run; its failure in the static constructor would break the patched method itself (as in patch 0014)
 +    private static readonly System.Reflection.FieldInfo BodyField = AccessTools.Field(typeof(CenterOfMass), "rb");
 +    private static readonly System.Reflection.FieldInfo ItemField = AccessTools.Field(typeof(CenterOfMass), "item");
  
--    private static readonly AccessTools.FieldRef<CenterOfMass, Item> ItemRef =
--        AccessTools.FieldRefAccess<CenterOfMass, Item>("item");
--
      [HarmonyPostfix]
      private static void Postfix(Item __instance, ItemState setState)
-     {
-@@ -97,11 +96,11 @@
+@@ -136,11 +135,11 @@ internal static class GroundMassPatch
              return;
  
          CenterOfMass mass = __instance.GetComponent<CenterOfMass>();
@@ -32,9 +81,11 @@
          __instance.rig.centerOfMass = mass.centerOfMassTransform != null
              ? mass.centerOfMassTransform.localPosition
              : mass.localCenterOfMass;
---- a/src/PeakVR/VRItemUse.cs	2026-11-17 14:05:42
-+++ b/src/PeakVR/VRItemUse.cs	2026-11-17 14:05:42
-@@ -27,10 +27,12 @@
+diff --git a/src/PeakVR/VRItemUse.cs b/src/PeakVR/VRItemUse.cs
+index 4ac4bef..e53aa8e 100644
+--- a/src/PeakVR/VRItemUse.cs
++++ b/src/PeakVR/VRItemUse.cs
+@@ -26,10 +26,12 @@ internal static class VRItemUse
      private static GameObject spikePreview;
      private static readonly Dictionary<ushort, bool> RopeCache = new Dictionary<ushort, bool>();
      private static readonly Dictionary<ushort, bool> HookCache = new Dictionary<ushort, bool>();
@@ -51,7 +102,7 @@
      private static readonly MethodInfo LetGoMethod = AccessTools.Method(typeof(RescueHook), "RPCA_LetGo");
      private static Item ropeItem;
      private static bool isRopePressed;
-@@ -588,8 +590,10 @@
+@@ -597,8 +599,10 @@ internal static class VRItemUse
  [HarmonyPatch(typeof(ItemAudioManager), "Update")]
  internal static class LeftUseAnimationPatch
  {

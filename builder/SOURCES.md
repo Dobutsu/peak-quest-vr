@@ -6,7 +6,7 @@ contains no part of the game.
 | Part | What it is | License | Source |
 |---|---|---|---|
 | scripts/, unity-tools/, patches/urp/ | The port's pipeline scripts, Unity tooling and URP's patches | GPL-3.0 | this repository |
-| prebuilt/peakvr/com.andrey04o.PeakVR.dll | PeakVR (upstream 97d6f0a) with the port's patches (patches/peakvr) | GPL-3.0 (licenses/GPL-3.0.txt) | https://github.com/Andrey04o/PeakVR (external/PeakVR) + patches/peakvr in this repository |
+| prebuilt/peakvr/com.andrey04o.PeakVR.dll | PeakVR (upstream v2.0.0, fbcac58) with the port's patches (patches/peakvr) | GPL-3.0 (licenses/GPL-3.0.txt) | https://github.com/Andrey04o/PeakVR (external/PeakVR) + patches/peakvr in this repository |
 | prebuilt/standalone/PeakVR.Standalone.dll | The Android platform overrides baked into the game's code | GPL-3.0 | tools/PeakVR.Standalone in this repository |
 | prebuilt/bootstrap/PeakVR.Bootstrap.dll | Starts PeakVR without BepInEx's chainloader; the Steam login menu | GPL-3.0 | tools/PeakVR.Bootstrap in this repository |
 | prebuilt/steam/com.rlabrecque.steamworks.net.dll | SteamShim: the Steamworks.NET API the game uses, backed by SteamKit2 | GPL-3.0 | tools/SteamShim in this repository |

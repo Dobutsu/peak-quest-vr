@@ -1,3 +1,5 @@
+diff --git a/src/PeakVR/Native.cs b/src/PeakVR/Native.cs
+index 6ec7d7c..15b038a 100644
 --- a/src/PeakVR/Native.cs
 +++ b/src/PeakVR/Native.cs
 @@ -62,10 +62,19 @@ internal static class Native
@@ -52,6 +54,8 @@
          var hToken = IntPtr.Zero;
          var data = IntPtr.Zero;
  
+diff --git a/src/PeakVR/OpenVRBackend.cs b/src/PeakVR/OpenVRBackend.cs
+index b056248..a29be6a 100644
 --- a/src/PeakVR/OpenVRBackend.cs
 +++ b/src/PeakVR/OpenVRBackend.cs
 @@ -28,16 +28,19 @@ internal static class OpenVRBackend
@@ -97,6 +101,8 @@
          try
          {
              return GetInitializationResult().ToString();
+diff --git a/src/PeakVR/OpenVRInput.cs b/src/PeakVR/OpenVRInput.cs
+index 14466ef..5e80f3f 100644
 --- a/src/PeakVR/OpenVRInput.cs
 +++ b/src/PeakVR/OpenVRInput.cs
 @@ -89,6 +89,9 @@ internal static class OpenVRInput
@@ -136,6 +142,8 @@
              return;
  
          CVRSystem system = OpenVR.System;
+diff --git a/src/PeakVR/OpenXR.cs b/src/PeakVR/OpenXR.cs
+index b2ae1cc..06be698 100644
 --- a/src/PeakVR/OpenXR.cs
 +++ b/src/PeakVR/OpenXR.cs
 @@ -52,6 +52,10 @@ internal static class OpenXR
@@ -159,7 +167,7 @@
          if (Native.RegOpenKeyEx(Native.HKEY_LOCAL_MACHINE, "SOFTWARE\\Khronos\\OpenXR\\1", 0, 0x20019, out var hKey) !=
              0)
              return null;
-@@ -164,11 +171,14 @@ internal static class OpenXR
+@@ -164,6 +171,9 @@ internal static class OpenXR
      /// </summary>
      private static IEnumerable<Runtime> LocateCommonRuntimes()
      {
@@ -169,11 +177,6 @@
          Runtime rt;
  
          // 1. SteamVR — ask Steam directly for the SteamVR install dir (app id 250820) via Steamworks,
-         // the same way CWVR does, instead of parsing the registry + libraryfolders.vdf ourselves.
-         if (SteamAPI.Init() && SteamApps.GetAppInstallDir(new AppId_t(250820), out var path, 240) > 0)
-         {
-             if (Runtime.ReadFromJson(Path.Combine(path, "steamxr_win64.json"), out rt))
-                 yield return rt;
 @@ -412,10 +422,12 @@ internal static class OpenXR
              if (!xrManagerSettings.isInitializationComplete)
                  return true;
@@ -305,6 +308,8 @@
  
              EnableFoveationFeature();
          }
+diff --git a/src/PeakVR/Plugin.cs b/src/PeakVR/Plugin.cs
+index 39b37d0..d409521 100644
 --- a/src/PeakVR/Plugin.cs
 +++ b/src/PeakVR/Plugin.cs
 @@ -24,6 +24,8 @@ public partial class Plugin : BaseUnityPlugin
@@ -316,16 +321,16 @@
      private void Awake()
      {
          CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
-@@ -60,7 +62,7 @@ public partial class Plugin : BaseUnityPlugin
- 
+@@ -62,7 +64,7 @@ public partial class Plugin : BaseUnityPlugin
          gameObject.AddComponent<VRRemoteBinoculars>();
+         gameObject.AddComponent<InitialSetupPrompt>();
  
 -        if (!PreloadRuntimeDependencies())
 +        if (!IsAndroid && !PreloadRuntimeDependencies())
          {
              Logger.LogError("Disabling mod because required runtime dependencies could not be loaded!");
              return;
-@@ -113,7 +115,7 @@ public partial class Plugin : BaseUnityPlugin
+@@ -120,7 +122,7 @@ public partial class Plugin : BaseUnityPlugin
          TryBindAnyKey();
  
          mirrorFrame++;
@@ -334,6 +339,8 @@
          {
              XRMirror.Assert();
              XRMirror.AssertBlitMode();
+diff --git a/src/PeakVR/VRAboutPanel.cs b/src/PeakVR/VRAboutPanel.cs
+index 3abc41c..df23e5a 100644
 --- a/src/PeakVR/VRAboutPanel.cs
 +++ b/src/PeakVR/VRAboutPanel.cs
 @@ -54,7 +54,7 @@ internal static class VRAboutPanel
@@ -345,6 +352,8 @@
              && UnityEngine.SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Direct3D12;
          float dy = showDx11Tip ? -56f : 0f;
  
+diff --git a/src/PeakVR/XRMirror.cs b/src/PeakVR/XRMirror.cs
+index 69132b4..f15f57d 100644
 --- a/src/PeakVR/XRMirror.cs
 +++ b/src/PeakVR/XRMirror.cs
 @@ -20,6 +20,9 @@ internal static class XRMirror
@@ -377,4 +386,3 @@
          if (materialField == null)
              return;
  
-

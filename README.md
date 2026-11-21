@@ -7,7 +7,7 @@ The game is built **from your own copy of PEAK** on Steam. This repository and i
 
 Support me if you want: [ko-fi.com/dobutsu](https://ko-fi.com/dobutsu)
 
-**Status: first public builder (0.1.0), for PEAK 3.1 and Quest 3 / 3S.** See [How to get it](#how-to-get-it); the plan
+**Status: builder 0.1.1 (PeakVR 2.0.0), for PEAK 3.1 and Quest 3 / 3S.** See [How to get it](#how-to-get-it); the plan
 for the port is in [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Built on PeakVR by Andrey04o
@@ -29,7 +29,8 @@ project that PeakVR's author does not maintain or endorse. The port's changes to
 ## What works (November 2026)
 
 - VR from the main menu through the Airport to the top of the mountain: controllers, walking, climbing, PeakVR's
-  hands and interface. The user's own plays run 30 minutes and more without crashes.
+  hands and interface (PeakVR 2.0.0: climbing by hand, items held and used in either hand, the backpack by hand,
+  cooking, a hand to a friend; other VR players see your hands and poses). The user's own plays run 30 minutes and more without crashes.
 - Playing with friends on vanilla PC copies: the headset logs into Steam (a STEAM page in the main menu), joins
   through Photon with a real Steam ticket, hosts or joins by invite, and voice works both ways.
 - All 208 levels' bundles convert; the game's 146 shaders are rewritten with single-pass stereo support, and the

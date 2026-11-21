@@ -1,42 +1,33 @@
---- a/src/PeakVR/VRHandClimb.cs	2026-11-17 01:00:50
-+++ b/src/PeakVR/VRHandClimb.cs	2026-11-17 01:00:50
-@@ -151,8 +151,10 @@
+diff --git a/src/PeakVR/VRHandClimb.cs b/src/PeakVR/VRHandClimb.cs
+index 2883205..5deb16c 100644
+--- a/src/PeakVR/VRHandClimb.cs
++++ b/src/PeakVR/VRHandClimb.cs
+@@ -179,8 +179,17 @@ internal static class VRHandClimb
      private static readonly Collider[] Overlaps = new Collider[16];
      private static readonly List<MeshRenderer> HandleRenderers = new();
  
 -    private static readonly AccessTools.FieldRef<CharacterVineClimbing, float> AttachVel =
 -        AccessTools.FieldRefAccess<CharacterVineClimbing, float>("attachVel");
-+    // Plain reflection, not AccessTools.FieldRefAccess: that one emits a DynamicMethod, which IL2CPP (the Quest
-+    // build) cannot run, and its failure in this static constructor broke every hand climbing patch
-+    private static readonly System.Reflection.FieldInfo AttachVel = AccessTools.Field(typeof(CharacterVineClimbing), "attachVel");
++    // Quest port: plain reflection, not AccessTools.FieldRefAccess: that one emits a DynamicMethod, which IL2CPP (the
++    // Quest build) cannot run, and its failure in this static constructor broke every hand climbing patch
++    private static readonly System.Reflection.FieldInfo AttachVelField =
++        AccessTools.Field(typeof(CharacterVineClimbing), "attachVel");
 +    private static readonly object ZeroVelocity = 0f;
++
++    private static float AttachVel(CharacterVineClimbing vineClimbing) =>
++        AttachVelField != null && vineClimbing != null ? (float)AttachVelField.GetValue(vineClimbing) : 0f;
++
++    private static void ResetAttachVel(CharacterVineClimbing vineClimbing) =>
++        AttachVelField?.SetValue(vineClimbing, ZeroVelocity);
  
      private const float MoveSoundDistance = 0.45f;
  
-@@ -297,7 +299,7 @@
-             hand.IsVine = true;
-             hand.Vine = vine;
-             percent = Mathf.Clamp(percent, VinePercentMin, VinePercentMax);
--            AttachVel(c.refs.vineClimbing) = 0f;
-+            AttachVel?.SetValue(c.refs.vineClimbing, ZeroVelocity);
+@@ -1286,7 +1295,7 @@ internal static class VRHandClimb
+             if (SlideHangHands(vine, step, VinePercentMin, VinePercentMax))
+                 slideSpeed = Mathf.Abs(vineClimbing.slideFactor * velocityVine);
+             else
+-                AttachVel(vineClimbing) = 0f;
++                ResetAttachVel(vineClimbing);
          }
-         hand.Percent = percent;
-         hand.Normal = Vector3.zero;
-@@ -446,7 +448,7 @@
-         {
-             c.refs.view.RPC("GrabVineRpc", RpcTarget.All, objectView, hand.Vine.GetIndexFromPercentage(hand.Percent));
-             data.vinePercent = Mathf.Clamp(hand.Percent, VinePercentMin, VinePercentMax);
--            AttachVel(c.refs.vineClimbing) = 0f;
-+            AttachVel?.SetValue(c.refs.vineClimbing, ZeroVelocity);
-         }
-         else
-             objectView.RPC("RPCA_Hang", RpcTarget.All, c.refs.view);
-@@ -1194,7 +1196,7 @@
-             return;
  
-         CharacterVineClimbing vineClimbing = c.refs.vineClimbing;
--        AttachVel(vineClimbing) = 0f;
-+        AttachVel?.SetValue(vineClimbing, ZeroVelocity);
- 
-         float dt = Time.fixedDeltaTime;
          Vector3 torso = c.TorsoPos();

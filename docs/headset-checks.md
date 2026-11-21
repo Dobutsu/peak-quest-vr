@@ -5,6 +5,25 @@ was seen) or move a failure into an issue.
 
 Older sections (before 09.11, stages 1-3 and sp24-sp86): docs/headset-checks-archive.md.
 
+## sp118r (21.11): PeakVR 2.0.0 (upstream fbcac58, was 97d6f0a)
+
+Release build of branch peakvr-2.0 (`work/build/peak-quest-v2-sp118r.apk`). Upstream's 13 new commits; our patches
+rebased: 0005 (16:9 menus) and 0017 (trigger without the grip) dropped as upstream does the same now, 0014 and 0016
+extended (new `attachVel` reads, the banana peel / cloud fungus / shelf shroom fields through plain reflection).
+- [ ] the first-launch setup screen (new, `InitialSetupPrompt` in the main menu): shows, can be answered with the
+      controllers, does not come back on the next start
+- [ ] the main menu, the settings and the pause menu at 16:9 (upstream's `VRCanvasSize` in place of our 0005): the
+      settings' names not hidden behind their fields; the HUD and the loading screen the right size
+- [ ] the rescue hook from a slot fires with the right trigger without holding the grip (upstream's `IsInHand` in
+      place of our 0017)
+- [ ] climbing by hand and on vines (0014 rewritten): the vine slide when holding a vine with both hands
+- [ ] new: cooking by hand (the line to the fire), the helping hand to a friend, the backpack thrown, the glider and
+      parasol in the left hand, rope climbing by hand; the banana peel / cloud fungus / shelf shroom carried in a hand
+      do not go off (0016's new fields)
+- [ ] with a PC friend on PeakVR 2.0.0: each sees the other's hands, fingers and climbing pose; an item in the
+      Quest player's left hand cannot be taken by the friend
+- [ ] the frame rate as in sp117r (the Airport, the beach): the new per-frame code (hands, IK stream, poses)
+
 ## The players' builder (18.11, PEAK-Quest-test.apk from a full builder run, installed by the builder)
 
 Installed 18.11 17:05-17:19 by `QuestBuilder.Cli install` over the dev build (same signature, saves kept), the seven
