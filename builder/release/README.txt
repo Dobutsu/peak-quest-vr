@@ -25,7 +25,7 @@ How to build
 2. Check that the builder found the game, or choose the game's folder yourself.
 3. Click "Build APK" and accept the licenses. The builder downloads Unity and everything else. It also offers to
    exclude its working folder from Windows Defender scanning, which makes builds faster; you can say no.
-4. When asked, sign in to Unity Hub with a free Unity account, then come back to the builder.
+4. When asked, sign in with a free Unity account in your browser, then come back to the builder.
 5. The first build takes 2–3 hours on a fast computer and 5 or more on a slower one, plus the downloads: the levels
    are converted for the headset and Unity imports the game's data once. Leave it running; if you stop it, the next
    build continues from there.
@@ -39,7 +39,7 @@ Updates
 
 Uninstall
 - Click "Uninstall…" in the builder. It removes the game from the headset (your saves are copied to the desktop
-  first), its working folder and the Defender exclusion. Unity Hub and Unity are removed in Windows Settings → Apps.
+  first), its working folder and the Defender exclusion. Unity is removed in Windows Settings → Apps.
   Then delete the builder's folder.
 
 Please note
@@ -75,7 +75,7 @@ https://developers.meta.com/horizon/downloads/package/oculus-adb-drivers/
 2. Проверьте, что программа нашла игру, или укажите папку игры вручную.
 3. Нажмите «Собрать APK» и примите лицензии. Программа сама скачает Unity и всё остальное. Ещё она предложит
    исключить свою рабочую папку из проверки Защитником Windows, чтобы сборка шла быстрее; можно отказаться.
-4. Когда программа попросит, войдите в Unity Hub с бесплатным аккаунтом Unity и вернитесь в программу.
+4. Когда программа попросит, войдите в бесплатный аккаунт Unity в браузере и вернитесь в программу.
 5. Первая сборка занимает 2–3 часа на быстром компьютере и от 5 часов на медленном, плюс время на загрузки: один
    раз уровни конвертируются для шлема и Unity импортирует данные игры. Не прерывайте её; если всё же остановить,
    следующая сборка продолжит с того же места.
@@ -88,7 +88,7 @@ https://developers.meta.com/horizon/downloads/package/oculus-adb-drivers/
 
 Удаление
 - Нажмите «Удалить…» в программе. Она удалит игру со шлема (сохранения сначала копируются на рабочий стол), свою
-  рабочую папку и исключение Защитника. Unity Hub и Unity удаляются в Параметрах Windows → Приложения. Затем удалите
+  рабочую папку и исключение Защитника. Unity удаляется в Параметрах Windows → Приложения. Затем удалите
   папку программы.
 
 Обратите внимание

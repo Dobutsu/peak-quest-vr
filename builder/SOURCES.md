@@ -20,4 +20,4 @@ contains no part of the game.
 Downloaded by the builder at build time from their publishers (pinned by SHA-256 in kit.json): AssetRipper, uv and
 Python with the packages in python/requirements.lock, the PeakVR 1.6.0 release (its RuntimeDeps and asset bundle),
 BepInExPack_PEAK, the NuGet packages BepInEx.BaseLib, BepInEx.Core, PEAKLib.Core, PEAKLib.UI and MonoDetour, and
-Unity packages from packages.unity.com. Unity itself comes through Unity Hub under Unity's terms.
+Unity packages from packages.unity.com. Unity itself is installed by Unity's command line (Unity CLI, pinned in kit.json) under Unity's terms.

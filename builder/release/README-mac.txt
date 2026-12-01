@@ -32,8 +32,8 @@ How to build
    SteamCMD asks, enter the password and the Steam Guard code (or approve the login in the Steam Mobile app). They go
    to Steam only; SteamCMD remembers the login, so game updates later ask for nothing. About 16 GB is downloaded.
    SteamCMD is an Intel program: if macOS asks to install Rosetta, agree.
-2. Click "Build APK" and accept the licenses. The builder downloads Unity Hub, Unity and everything else.
-3. When asked, sign in to Unity Hub with a free Unity account, then come back to the builder.
+2. Click "Build APK" and accept the licenses. The builder downloads Unity and everything else.
+3. When asked, sign in with a free Unity account in your browser, then come back to the builder.
 4. The first build takes 1.5–2 hours on an M1 Pro or newer, plus the downloads: the levels are converted for the
    headset and Unity imports the game's data once. Leave it running; if you stop it, the next build continues from
    there.
@@ -80,8 +80,8 @@ Please note
    введите пароль и код Steam Guard (или подтвердите вход в мобильном приложении Steam). Они уходят только в Steam;
    SteamCMD запоминает вход, и для обновлений игры потом ничего вводить не нужно. Скачается около 16 ГБ.
    SteamCMD — программа для Intel: если macOS предложит установить Rosetta, согласитесь.
-2. Нажмите «Собрать APK» и примите лицензии. Программа сама скачает Unity Hub, Unity и всё остальное.
-3. Когда попросят, войдите в Unity Hub с бесплатным аккаунтом Unity и вернитесь в программу.
+2. Нажмите «Собрать APK» и примите лицензии. Программа сама скачает Unity и всё остальное.
+3. Когда попросят, войдите в бесплатный аккаунт Unity в браузере и вернитесь в программу.
 4. Первая сборка идёт 1,5–2 часа на M1 Pro и новее, плюс загрузки: один раз уровни конвертируются для шлема и Unity
    импортирует данные игры. Не выключайте; если остановить, следующая сборка продолжит с того же места.
 5. Подключите шлем кабелем и нажмите «Установить на шлем». Сначала ставится игра, потом уровни (семь файлов примерно

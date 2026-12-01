@@ -29,7 +29,10 @@ public sealed record KitDownloads(
     PinnedTool? Java = null,
     PinnedRelease? Ovrport = null,
     // macOS: Valve's SteamCMD downloads the Windows game (Game/SteamCmd.cs)
-    PinnedTool? SteamCmd = null);
+    PinnedTool? SteamCmd = null,
+    // Unity's command line (a single binary): installs the editor and its Android modules, signs in, activates the
+    // Personal license (Setup/UnityCli.cs). Unity Hub 4 dropped the Hub's own --headless mode.
+    PinnedTool? UnityCli = null);
 
 public sealed record UnityVersion(string Version, string Changeset);
 
