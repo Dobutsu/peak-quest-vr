@@ -7,7 +7,7 @@ using PeakQuest.Builder.Updates;
 namespace PeakQuest.Builder;
 
 /// <summary>Something the consent dialog lists (the UI names and explains it by <see cref="Id"/>)</summary>
-/// <param name="Id">unity-hub, unity-editor, assetripper, python, long-paths, java, ovrport</param>
+/// <param name="Id">unity-cli, unity-editor, assetripper, python, long-paths, java, ovrport</param>
 public sealed record ConsentItem(string Id, string? Version, long DownloadBytes, string? LicenseUrl);
 
 public enum LicenseChoice { CheckAgain, Cancel }

@@ -353,6 +353,12 @@ internal static partial class Strings
             "the free Personal license.",
         ["err.disk-full"] =
             "The disk is full. Free up space (the first build needs about 40 GB) and build again: it continues where it stopped.",
+        ["err.levels-memory"] =
+            "The computer ran out of memory converting the levels (each level file needs about 4 GB at once; it is " +
+            "memory, not disk space). Close other programs, especially browsers and games, and build again: it " +
+            "continues with the file it stopped at. If it fails again, let Windows manage the page file size: " +
+            "System > About > Advanced system settings > Performance > Settings > Advanced > Virtual memory, on a " +
+            "disk with 10 GB or more free.",
         ["err.disk-space"] =
             "Not enough space in the working folder: the first build needs about 40 GB, later ones about 6 GB. Free up " +
             "space or choose a working folder on another disk.",

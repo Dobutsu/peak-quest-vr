@@ -14,22 +14,37 @@ them is platform independent at the same Unity version. What is not, is rewritte
     override copies the slices into the 3D texture on the GPU (tools/PeakVR.Standalone/PlatformOverrides.cs).
 Shaders stay as the game built them (their Vulkan programs run on the Quest); replacing them is stage 2 work.
 
+Memory: the bundle is converted one serialized file (scene) at a time. Only that file's blocks are unpacked, and its
+copy is serialized and compressed straight into the output, so the peak is about the largest file (a scene's
+sharedAssets, ~1 GB) and its objects, not the whole bundle: UnityPy holds every file of it (~5.5 GB unpacked, ~20 M
+objects) and builds the output in memory several times over (40+ GB on the Mac, MemoryError on an 8 GB PC). The output
+is byte for byte what UnityPy's BundleFile.save(packer="lz4") makes. Out of memory, the script exits with
+OUT_OF_MEMORY (3), which the builder explains.
+
 Usage: <venv>/bin/python -I scripts/transcode_levels.py <in.assetbundle> <out.assetbundle> [--jobs N] [--no-textures]
 """
 
 import argparse
+import bisect
+import io
+import ntpath
 import struct
 import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
 from pathlib import Path
 
 import astc_encoder
 import UnityPy
 from PIL import Image
-from UnityPy.enums import BuildTarget, TextureFormat as TF
+from UnityPy.enums import ArchiveFlags, BuildTarget, CompressionFlags, FileType, TextureFormat as TF
 from UnityPy.export import Texture2DConverter
+from UnityPy.files import SerializedFile
+from UnityPy.helpers import CompressionHelper, ImportHelper
+from UnityPy.helpers.UnityVersion import UnityVersion
+from UnityPy.streams import EndianBinaryReader, EndianBinaryWriter
 
 ASSEMBLIES = {"Assembly-CSharp": "PEAK.Game", "Assembly-CSharp-firstpass": "PEAK.Game.FirstPass"}
 
@@ -51,6 +66,10 @@ VERSION = (6000, 3, 15, 0)
 # astcenc quality: 10 fast, 60 medium, 100 exhaustive (UnityPy's own choice, hours per bundle)
 ASTC_QUALITY = int(os.environ.get("PEAKQUEST_ASTC_QUALITY", "10"))
 _astc = {}
+# Exit code when memory ran out (LevelsStep.OutOfMemoryExitCode in the builder)
+OUT_OF_MEMORY = 3
+# Files of a bundle UnityPy does not parse as serialized files (ImportHelper.parse_file)
+NOT_SERIALIZED = (".resS", ".resource", ".config", ".xml", ".dat")
 
 
 def compress_astc(img: Image.Image) -> bytes:
@@ -90,32 +109,283 @@ def encode(job: tuple) -> tuple:
     return data, fmt, count
 
 
-def light_volume_slices(files: dict) -> dict:
-    """{(file name, rgb slice path id): alpha slice path id, (file name, alpha slice path id): None} of every LightVolume"""
-    scripts = {(name, obj.path_id) for name, sf in files.items() for obj in sf.objects.values()
-               if obj.type.name == "MonoScript" and obj.read().m_ClassName == "LightVolume"}
+class SourceBundle:
+    """A UnityFS bundle read one file at a time: a file's blocks are unpacked when it is read"""
+
+    def __init__(self, path: Path):
+        self.stream = open(path, "rb")
+        reader = EndianBinaryReader(self.stream)
+        self.signature = reader.read_string_to_null()
+        self.version = reader.read_u_int()
+        self.version_player = reader.read_string_to_null()
+        self.version_engine = reader.read_string_to_null()
+        reader.read_long()  # file size
+        info_size, info_unpacked, flags = reader.read_u_int(), reader.read_u_int(), reader.read_u_int()
+        # Older versions have other flag meanings (ArchiveFlagsOld); encryption is not handled
+        if self.signature != "UnityFS" or UnityVersion.from_str(self.version_engine) < (2022, 1, 1):
+            raise ValueError(f"not a Unity 6 UnityFS bundle: {self.signature} {self.version_engine}")
+        flags = ArchiveFlags(flags)
+        if flags & ArchiveFlags.UsesAssetBundleEncryption:
+            raise ValueError("encrypted bundle")
+        self.block_alignment = self.version >= 7
+        if self.block_alignment:
+            reader.align_stream(16)
+        start = reader.Position
+        if flags & ArchiveFlags.BlocksInfoAtTheEnd:
+            reader.Position = reader.Length - info_size
+            info_bytes = reader.read_bytes(info_size)
+            reader.Position = start
+        else:
+            info_bytes = reader.read_bytes(info_size)
+        info = EndianBinaryReader(unpack(info_bytes, info_unpacked, flags))
+        info.read_bytes(16)  # uncompressed data hash
+        blocks = [(info.read_u_int(), info.read_u_int(), info.read_u_short()) for _ in range(info.read_int())]
+        # (offset, size, flags, path) of each file in the unpacked data
+        self.nodes = [(info.read_long(), info.read_long(), info.read_u_int(), info.read_string_to_null())
+                      for _ in range(info.read_int())]
+        if flags & ArchiveFlags.BlockInfoNeedPaddingAtStart:
+            reader.align_stream(16)
+        # (unpacked offset, packed position in the file, unpacked size, packed size, flags) of each block
+        self.blocks, unpacked, packed = [], 0, reader.Position
+        for unpacked_size, packed_size, block_flags in blocks:
+            self.blocks.append((unpacked, packed, unpacked_size, packed_size, block_flags))
+            unpacked += unpacked_size
+            packed += packed_size
+        self.starts = [block[0] for block in self.blocks]
+
+    def read(self, offset: int, size: int) -> bytearray:
+        """size bytes of the unpacked data from offset"""
+        out, done = bytearray(size), 0
+        i = bisect.bisect_right(self.starts, offset) - 1
+        while done < size:
+            start, position, unpacked_size, packed_size, flags = self.blocks[i]
+            self.stream.seek(position)
+            data = unpack(self.stream.read(packed_size), unpacked_size, flags)
+            skip = offset + done - start
+            take = min(unpacked_size - skip, size - done)
+            out[done:done + take] = memoryview(data)[skip:skip + take]
+            done += take
+            i += 1
+        return out
+
+    def files(self):
+        """(path, flags, data, serialized file or None) of each file, in the bundle's order"""
+        for offset, size, flags, path in self.nodes:
+            data = self.read(offset, size)
+            reader = EndianBinaryReader(data, offset=offset)
+            sf = None
+            if not path.endswith(NOT_SERIALIZED) and ImportHelper.check_file_type(reader)[0] == FileType.AssetsFile:
+                reader.Position = 0
+                sf = SerializedFile(reader, ENV, name=path)
+            yield path, flags, data, sf
+            del data, reader, sf  # before the next file is read: one file in memory at a time
+
+
+def unpack(data: bytes, size: int, flags: int) -> bytes:
+    return CompressionHelper.DECOMPRESSION_MAP[CompressionFlags(flags & ArchiveFlags.CompressionTypeMask)](data, size)
+
+
+# Parent of the serialized files: they look up resource files (streamed texture data) through it
+ENV = UnityPy.Environment()
+
+
+class Counter(io.RawIOBase):
+    """A stream that only counts what is written to it"""
+
+    def __init__(self):
+        self.size = 0
+
+    def writable(self):
+        return True
+
+    def write(self, data):
+        self.size += len(data)
+        return len(data)
+
+    def tell(self):
+        return self.size
+
+    def seek(self, offset, whence=0):
+        assert (offset, whence) in ((self.size, 0), (0, 2)), "Counter only appends"
+        return self.size
+
+
+def serialized_file_chunks(sf: SerializedFile):
+    """SerializedFile.save() of UnityPy 1.25 (format 22+) as a series of byte strings: the metadata first, then each
+    object's data from where it is, instead of the whole file joined in memory three times"""
+    header = sf.header
+    assert header.version >= 22, f"serialized file format {header.version}"
+    meta = EndianBinaryWriter(endian=header.endian)
+    data = EndianBinaryWriter(Counter(), endian=header.endian)
+    meta.write_string_to_null(sf.unity_version)
+    meta.write_int(sf._m_target_platform)
+    meta.write_boolean(sf._enable_type_tree)
+    meta.write_int(len(sf.types))
+    for typ in sf.types:
+        typ.write(sf, meta, False)
+    objects = sorted(sf.objects.values(), key=lambda x: x.path_id)
+    meta.write_int(len(objects))
+    for obj in objects:
+        obj.write(header, meta, data)  # the object table, with each object's offset in the data
+        data.align_stream(8)
+    meta.write_int(len(sf.script_types))
+    for script_type in sf.script_types:
+        script_type.write(header, meta)
+    meta.write_int(len(sf.externals))
+    for external in sf.externals:
+        external.write(header, meta)
+    meta.write_int(len(sf.ref_types))
+    for ref_type in sf.ref_types:
+        ref_type.write(sf, meta, True)
+    meta.write_string_to_null(sf.userInformation)
+
+    metadata_size, data_size = meta.Length, data.stream.size
+    data_offset = 16 + 4 + 28 + metadata_size
+    data_offset += (16 - data_offset % 16) % 16
+    head = EndianBinaryWriter()
+    for value in (0, 0, header.version, 0):
+        head.write_u_int(value)
+    head.write_boolean(header.endian == ">")
+    head.write_bytes(header.reserved)
+    head.write_u_int(metadata_size)
+    head.write_long(data_offset + data_size)
+    head.write_long(data_offset)
+    head.write_long(sf.unknown)
+    head.write_bytes(meta.bytes)
+    head.align_stream(16)
+    yield head.bytes
+    position = 0
+    for obj in objects:
+        chunk = obj.data if obj.data is not None else obj.reader.view[obj.byte_start:obj.byte_start + obj.byte_size]
+        yield chunk
+        position += len(chunk)
+        if position % 8:
+            yield bytes(8 - position % 8)
+            position += 8 - position % 8
+    assert position == data_size
+
+
+class BundleWriter:
+    """BundleFile.save(packer="lz4") of UnityPy 1.25 (UnityFS, LZ4 blocks of 128 KB running across file boundaries,
+    block info at the end) written to the file as the files come"""
+    DATA_FLAGS, BLOCK_FLAGS = 0xC2, 2  # what save(packer="lz4") passes to save_fs
+
+    def __init__(self, source: SourceBundle, target: Path):
+        self.compress = CompressionHelper.COMPRESSION_MAP[self.BLOCK_FLAGS & 0x3F]
+        self.chunk_size = CompressionHelper.COMPRESSION_CHUNK_SIZE_MAP[self.BLOCK_FLAGS & 0x3F]
+        self.target, self.partial = target, target.with_name(target.name + ".part")
+        self.blocks, self.files, self.pending = [], [], bytearray()
+        head = EndianBinaryWriter()
+        head.write_string_to_null(source.signature)
+        head.write_u_int(source.version)
+        head.write_string_to_null(source.version_player)
+        head.write_string_to_null(source.version_engine)
+        self.header_at = head.Position
+        head.write_long(0)  # file size, packed and unpacked block info size: filled in at the end
+        head.write_u_int(0)
+        head.write_u_int(0)
+        head.write_u_int(self.DATA_FLAGS)
+        if source.block_alignment:
+            head.align_stream(16)
+        self.out = open(self.partial, "wb")
+        self.out.write(head.bytes)
+
+    def add(self, name: str, flags: int, chunks):
+        size = 0
+        for chunk in chunks:
+            view = memoryview(chunk).cast("B")
+            size += len(view)
+            p = 0
+            if self.pending:
+                p = min(self.chunk_size - len(self.pending), len(view))
+                self.pending += view[:p]
+                if len(self.pending) == self.chunk_size:
+                    self._block(bytes(self.pending))
+                    self.pending = bytearray()
+            while len(view) - p >= self.chunk_size:
+                self._block(view[p:p + self.chunk_size])
+                p += self.chunk_size
+            self.pending += view[p:]
+        self.files.append((name, flags, size))
+
+    def _block(self, data):
+        packed = self.compress(data)
+        if len(packed) > len(data):  # stored as is, as CompressionHelper.chunk_based_compress does
+            self.out.write(data)
+            self.blocks.append((len(data), len(data), self.BLOCK_FLAGS ^ (self.BLOCK_FLAGS & 0x3F)))
+        else:
+            self.out.write(packed)
+            self.blocks.append((len(data), len(packed), self.BLOCK_FLAGS))
+
+    def close(self):
+        if self.pending:
+            self._block(bytes(self.pending))
+            self.pending = bytearray()
+        info = EndianBinaryWriter(b"\x00" * 0x10)  # uncompressed data hash
+        info.write_int(len(self.blocks))
+        for unpacked, packed, flags in self.blocks:
+            info.write_u_int(unpacked)
+            info.write_u_int(packed)
+            info.write_u_short(flags)
+        info.write_int(len(self.files))
+        offset = 0
+        for name, flags, size in self.files:
+            info.write_long(offset)
+            info.write_long(size)
+            offset += size
+            info.write_u_int(flags)
+            info.write_string_to_null(name)
+        unpacked = info.bytes
+        packed = CompressionHelper.COMPRESSION_MAP[self.DATA_FLAGS & 0x3F](unpacked)
+        self.out.write(packed)
+        end = self.out.tell()
+        self.out.seek(self.header_at)
+        self.out.write(struct.pack(">qIII", end, len(packed), len(unpacked), self.DATA_FLAGS))
+        self.out.close()
+        os.replace(self.partial, self.target)
+
+
+def light_volume_scripts(name: str, sf: SerializedFile) -> set:
+    """(file name, path id) of the LightVolume MonoScripts in a serialized file"""
+    return {(name, obj.path_id) for obj in sf.objects.values()
+            if obj.type.name == "MonoScript" and obj.read().m_ClassName == "LightVolume"}
+
+
+def light_volume_slices(name: str, sf: SerializedFile, scripts: set) -> dict:
+    """{rgb slice path id: alpha slice path id, alpha slice path id: None} of every LightVolume in a serialized file"""
     slices = {}
-    for name, sf in files.items():
-        for obj in sf.objects.values():
-            if obj.type.name != "MonoBehaviour":
-                continue
-            # m_GameObject (PPtr, 12 bytes), m_Enabled (4 with alignment), then m_Script: no need to parse 38k
-            # MonoBehaviours a scene to find one
-            file_id, path_id = struct.unpack_from("<iq", obj.get_raw_data(), 16)
-            script_file = name if file_id == 0 else sf.externals[file_id - 1].path.rsplit("/", 1)[-1]
-            if (script_file, path_id) not in scripts:
-                continue
-            data = obj.read_typetree()["lightMapData"]
-            for rgb, alpha in zip(data["rgbMapSlices"], data["alphaChannelSlices"]):
-                assert rgb["m_FileID"] == 0 and alpha["m_FileID"] == 0, "slices outside their scene"
-                slices[(name, rgb["m_PathID"])] = alpha["m_PathID"]
-                slices[(name, alpha["m_PathID"])] = None
+    for obj in sf.objects.values():
+        if obj.type.name != "MonoBehaviour":
+            continue
+        # m_GameObject (PPtr, 12 bytes), m_Enabled (4 with alignment), then m_Script: no need to parse 38k
+        # MonoBehaviours a scene to find one
+        file_id, path_id = struct.unpack_from("<iq", obj.reader.view, obj.byte_start + 16)
+        script_file = name if file_id == 0 else sf.externals[file_id - 1].path.rsplit("/", 1)[-1]
+        if (script_file, path_id) not in scripts:
+            continue
+        data = obj.read_typetree()["lightMapData"]
+        for rgb, alpha in zip(data["rgbMapSlices"], data["alphaChannelSlices"]):
+            assert rgb["m_FileID"] == 0 and alpha["m_FileID"] == 0, "slices outside their scene"
+            slices[rgb["m_PathID"]] = alpha["m_PathID"]
+            slices[alpha["m_PathID"]] = None
     return slices
 
 
-def batches(items: list, size: int):
-    for i in range(0, len(items), size):
-        yield items[i:i + size]
+def converted(obj) -> bool:
+    """Whether a Texture2D is in a format the Quest cannot sample"""
+    tex = obj.read()
+    return TF(tex.m_TextureFormat) in BLOCK_COMPRESSED and bool(tex.m_Width)
+
+
+def image_data(source: SourceBundle, tex) -> bytes:
+    """A texture's data; streamed data comes from the bundle's resource file, read once"""
+    stream = tex.m_StreamData
+    if not tex.image_data and stream is not None and stream.path:
+        name = ntpath.basename(stream.path)
+        if ENV.get_cab(name) is None:
+            node = next(n for n in source.nodes if n[3] == name)
+            ENV.register_cab(name, EndianBinaryReader(source.read(node[0], node[1])))
+    return bytes(tex.get_image_data())
 
 
 def main() -> int:
@@ -127,79 +397,102 @@ def main() -> int:
     args = parser.parse_args()
 
     start = time.time()
-    env = UnityPy.load(str(args.source))
-    files = [sf for bundle in env.files.values() for sf in bundle.files.values() if hasattr(sf, "objects")]
-    named = {name: sf for bundle in env.files.values() for name, sf in bundle.files.items() if hasattr(sf, "objects")}
-    slices = {} if args.no_textures else light_volume_slices(named)
-    scripts = textures = references = left = ref_types = 0
-    pending = []
-    for name, sf in named.items():
-        sf._m_target_platform = BuildTarget.Android.value
-        sf.target_platform = BuildTarget.Android
-        # The layouts of SerializeReference types, looked up by class, namespace and assembly
-        for ref_type in sf.ref_types or []:
-            if ref_type.m_AssemblyName in ASSEMBLIES:
-                ref_type.m_AssemblyName = ASSEMBLIES[ref_type.m_AssemblyName]
-                ref_types += 1
-        for obj in sf.objects.values():
-            if obj.type.name == "MonoScript":
-                tree = obj.read_typetree()
-                if tree["m_AssemblyName"] in ASSEMBLIES:
-                    tree["m_AssemblyName"] = ASSEMBLIES[tree["m_AssemblyName"]]
-                    obj.save_typetree(tree)
-                    scripts += 1
-            elif obj.type.name == "MonoBehaviour":
-                raw = obj.get_raw_data()
-                if b"Assembly-CSharp" in raw:
-                    for old, new in MANAGED_REFERENCES:
-                        references += raw.count(old)
-                        raw = raw.replace(old, new)
-                    left += raw.count(b"Assembly-CSharp")
-                    obj.set_raw_data(raw)
-            elif obj.type.name == "Texture2D" and not args.no_textures:
-                tex = obj.read()
-                if TF(tex.m_TextureFormat) in BLOCK_COMPRESSED and tex.m_Width:
-                    key = (name, obj.path_id)
-                    if key not in slices:
-                        pending.append((tex, "texture", None))
-                    elif slices[key] is None:
-                        pending.append((tex, "alpha", None))
-                    else:
-                        pending.append((tex, "rgb", sf.objects[slices[key]].read()))
-    print(f"{ref_types} reference type layouts and {references} managed reference assembly names renamed ({left} other mentions left)")
-    print(f"{len(files)} serialized files, {scripts} scripts renamed, {len(slices) // 2} light volume slices, "
-          f"{len(pending)} textures to convert "
-          f"({time.time() - start:.0f} s)", flush=True)
-
-    # In batches: decoded images of a whole bundle would not fit in memory
-    with ProcessPoolExecutor(args.jobs) as pool:
-        for batch in batches(pending, args.jobs * 8):
-            jobs = [(kind, b"" if kind == "alpha" else bytes(tex.get_image_data()), tex.m_Width, tex.m_Height,
-                     TF(tex.m_TextureFormat), max(1, tex.m_MipCount or 1), alpha and bytes(alpha.get_image_data()))
-                    for tex, kind, alpha in batch]
-            for (tex, kind, _), (data, fmt, mips) in zip(batch, pool.map(encode, jobs)):
-                if kind == "alpha":
-                    tex.m_Width = tex.m_Height = 1
-                if kind == "alpha":
-                    tex.m_IsReadable = False
-                tex.image_data = data
-                tex.m_CompleteImageSize = len(data)
-                tex.m_TextureFormat = fmt
-                tex.m_MipCount = mips
-                tex.m_MipMap = mips > 1
-                if tex.m_StreamData is not None:
-                    tex.m_StreamData.path, tex.m_StreamData.offset, tex.m_StreamData.size = "", 0, 0
-                tex.save()
-                textures += 1
-            print(f"  {textures}/{len(pending)} textures ({time.time() - start:.0f} s)", flush=True)
+    source = SourceBundle(args.source)
+    # First pass: the LightVolume scripts (any file of the bundle may hold them) and the number of textures
+    scripts, total = set(), 0
+    if not args.no_textures:
+        for name, _, data, sf in source.files():
+            if sf is not None:
+                scripts |= light_volume_scripts(name, sf)
+                total += sum(1 for obj in sf.objects.values() if obj.type.name == "Texture2D" and converted(obj))
+            del data, sf
+    print(f"{len(source.nodes)} files, {total} textures to convert ({time.time() - start:.0f} s)", flush=True)
 
     args.target.parent.mkdir(parents=True, exist_ok=True)
-    bundle = next(iter(env.files.values()))
-    args.target.write_bytes(bundle.save(packer="lz4"))
+    out = BundleWriter(source, args.target)
+    script_count = textures = references = left = ref_types = slice_count = 0
+    batch_size = args.jobs * 8
+    with ProcessPoolExecutor(args.jobs) as pool:
+        for name, flags, data, sf in source.files():
+            if sf is None:
+                out.add(name, flags, [data])
+                del data
+                continue
+            sf._m_target_platform = BuildTarget.Android.value
+            sf.target_platform = BuildTarget.Android
+            # The layouts of SerializeReference types, looked up by class, namespace and assembly
+            for ref_type in sf.ref_types or []:
+                if ref_type.m_AssemblyName in ASSEMBLIES:
+                    ref_type.m_AssemblyName = ASSEMBLIES[ref_type.m_AssemblyName]
+                    ref_types += 1
+            slices = {} if args.no_textures else light_volume_slices(name, sf, scripts)
+            slice_count += len(slices) // 2
+            pending = []
+            for obj in sf.objects.values():
+                if obj.type.name == "MonoScript":
+                    tree = obj.read_typetree()
+                    if tree["m_AssemblyName"] in ASSEMBLIES:
+                        tree["m_AssemblyName"] = ASSEMBLIES[tree["m_AssemblyName"]]
+                        obj.save_typetree(tree)
+                        script_count += 1
+                elif obj.type.name == "MonoBehaviour":
+                    raw = obj.get_raw_data()
+                    if b"Assembly-CSharp" in raw:
+                        for old, new in MANAGED_REFERENCES:
+                            references += raw.count(old)
+                            raw = raw.replace(old, new)
+                        left += raw.count(b"Assembly-CSharp")
+                        obj.set_raw_data(raw)
+                elif obj.type.name == "Texture2D" and not args.no_textures and converted(obj):
+                    if obj.path_id not in slices:
+                        pending.append((obj, "texture", None))
+                    elif slices[obj.path_id] is None:
+                        pending.append((obj, "alpha", None))
+                    else:
+                        pending.append((obj, "rgb", sf.objects[slices[obj.path_id]]))
+
+            # In batches: decoded images of a whole file would not fit in memory. A texture is read when its batch
+            # comes, and let go once serialized (its object keeps the serialized copy until the file is written)
+            for i in range(0, len(pending), batch_size):
+                batch = [(obj.read(), kind, alpha and alpha.read()) for obj, kind, alpha in pending[i:i + batch_size]]
+                jobs = [(kind, b"" if kind == "alpha" else image_data(source, tex), tex.m_Width, tex.m_Height,
+                         TF(tex.m_TextureFormat), max(1, tex.m_MipCount or 1), alpha and image_data(source, alpha))
+                        for tex, kind, alpha in batch]
+                results = list(pool.map(encode, jobs))
+                del jobs
+                for (tex, kind, _), (data_, fmt, mips) in zip(batch, results):
+                    if kind == "alpha":
+                        tex.m_Width = tex.m_Height = 1
+                    if kind == "alpha":
+                        tex.m_IsReadable = False
+                    tex.image_data = data_
+                    tex.m_CompleteImageSize = len(data_)
+                    tex.m_TextureFormat = fmt
+                    tex.m_MipCount = mips
+                    tex.m_MipMap = mips > 1
+                    if tex.m_StreamData is not None:
+                        tex.m_StreamData.path, tex.m_StreamData.offset, tex.m_StreamData.size = "", 0, 0
+                    tex.save()
+                    textures += 1
+                del batch, results
+                print(f"  {textures}/{total} textures ({time.time() - start:.0f} s)", flush=True)
+            del pending
+            out.add(name, flags, serialized_file_chunks(sf))
+            del data, sf
+        out.close()
+    print(f"{ref_types} reference type layouts and {references} managed reference assembly names renamed ({left} other mentions left)")
+    print(f"{script_count} scripts renamed, {slice_count} light volume slices")
     print(f"{args.target}: {args.target.stat().st_size / 2**30:.2f} GB, {textures} textures converted "
           f"({time.time() - start:.0f} s)")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (MemoryError, BrokenProcessPool) as e:
+        # A worker that runs out of memory may also just die (BrokenProcessPool)
+        print(f"OUT OF MEMORY ({type(e).__name__}{f': {e}' if str(e) else ''}). Converting a level bundle needs about 4 GB of free memory: "
+              f"close other programs, or let Windows manage the page file size (System > About > Advanced system "
+              f"settings > Performance > Virtual memory) on a disk with 10+ GB free", file=sys.stderr, flush=True)
+        sys.exit(OUT_OF_MEMORY)

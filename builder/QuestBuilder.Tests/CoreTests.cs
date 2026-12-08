@@ -38,6 +38,45 @@ public sealed class CoreTests : IDisposable
         Assert.Equal("55f91cd1d", game.BuildHash());
     }
 
+    [Fact]
+    public void Levels_WorkersFollowFreeMemory()
+    {
+        const long gb = 1L << 30;
+        // The Mac (no free memory figure): half the cores
+        Assert.Equal(5, LevelsStep.Jobs(10, new MemoryStatus(32 * gb, null, null, null)));
+        Assert.Equal(8, LevelsStep.Jobs(32, new MemoryStatus(64 * gb, null, null, null)));
+        // Issue #1: 4 cores, 8 GB, little free and a small page file: one worker, and a warning
+        var weak = new MemoryStatus(8 * gb, 3 * gb, 9 * gb, 3 * gb);
+        Assert.Equal(1, LevelsStep.Jobs(4, weak));
+        Assert.NotNull(LevelsStep.MemoryWarning(weak));
+        // Plenty free: the cores decide
+        var strong = new MemoryStatus(32 * gb, 24 * gb, 40 * gb, 30 * gb);
+        Assert.Equal(4, LevelsStep.Jobs(8, strong));
+        Assert.Null(LevelsStep.MemoryWarning(strong));
+        // Free RAM, but a full commit limit: the commit limit decides
+        Assert.Equal(1, LevelsStep.Jobs(16, new MemoryStatus(32 * gb, 24 * gb, 12 * gb, LevelsStep.MainProcessBytes)));
+        // 8 GB with 5 GB free: two workers on four cores
+        Assert.Equal(2, LevelsStep.Jobs(4, new MemoryStatus(8 * gb, 5 * gb, 16 * gb, 10 * gb)));
+    }
+
+    [Fact]
+    public void Levels_OutOfMemoryHasItsOwnCode()
+    {
+        var spec = new ProcessSpec { FileName = "python", Arguments = ["transcode_levels.py"] };
+        var memory = new MemoryStatus(8L << 30, 1L << 30, 9L << 30, 1L << 30);
+        var oom = LevelsStep.Failure("levels0-31.assetbundle",
+            new ProcessResult(LevelsStep.OutOfMemoryExitCode, ["OUT OF MEMORY: MemoryError: "]), memory, spec);
+        Assert.Equal("levels-memory", oom.Code);
+        // A MemoryError the script could not catch (exit code 1) is still out of memory
+        var uncaught = LevelsStep.Failure("levels0-31.assetbundle",
+            new ProcessResult(1, ["  File \"EndianBinaryWriter.py\", line 37, in write", "MemoryError"]), memory, spec);
+        Assert.Equal("levels-memory", uncaught.Code);
+        var other = LevelsStep.Failure("levels0-31.assetbundle", new ProcessResult(1, ["KeyError: 'lightMapData'"]),
+            memory, spec);
+        Assert.Null(other.Code);
+        Assert.Contains("exit code 1", other.Message);
+    }
+
     [Theory]
     [InlineData("1.2.3", 10203)]
     [InlineData("1.0.0", 10000)]

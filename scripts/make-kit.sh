@@ -71,7 +71,7 @@ cp "$root/builder/licenses/"* "$kit/licenses/" 2>/dev/null || true
 [ -f "$root/builder/SOURCES.md" ] && cp "$root/builder/SOURCES.md" "$kit/"
 
 # Checks: text written with "\n" on every OS (Windows Python would write "\r\n"), and nothing from the game
-bad_writes="$(grep -nE 'write_text\(|open\([^)]*"w' "$kit"/scripts/*.py | grep -v 'newline=' || true)"
+bad_writes="$(grep -nE 'write_text\(|open\([^)]*"w' "$kit"/scripts/*.py | grep -v 'newline=' | grep -vE '"[wa]\+?b"' || true)"
 [ -z "$bad_writes" ] || { echo "kit scripts write text without newline=\"\\n\":" >&2; echo "$bad_writes" >&2; exit 1; }
 suspicious="$(find "$kit" \( -name '*.assets' -o -name '*.resS' -o -name '*.resource' -o -name 'Assembly-CSharp*' \
     -o -name 'PEAK_Data' -o -name 'globalgamemanagers*' -o -name 'level[0-9]*' -o -iname '*.assetbundle' \) -print)"

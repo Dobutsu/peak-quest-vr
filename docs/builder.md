@@ -20,7 +20,9 @@ same scripts and tools from its kit and must keep producing the same project.
   step converts each with `scripts/transcode_levels.py` into `<workspace>/levels/Levels<A>-<B>.assetBundle` (capital
   L and B: MapBundleService lists `*Levels*.assetBundle`, case sensitive on Android). Each bundle has a
   `.stamp` (its size and time, the converter's and the Python lock's hashes): a stopped build resumes with the next
-  bundle, a builder update that leaves the converter alone converts nothing again. Workers: half the cores, at most 8.
+  bundle, a builder update that leaves the converter alone converts nothing again. Workers: half the cores, at most 8,
+  fewer if the free memory (Windows: also the commit limit) cannot hold the main process (~3 GB, one serialized file
+  at a time) and 0.5 GB per worker. Out of memory the script exits with 3, the window explains `levels-memory`.
 - **Installing** pushes the APK, then the level bundles the headset lacks to
   `/sdcard/Android/data/io.peakvr.quest/files/maps` (a bundle counts as there when its size and the `.<name>.stamp`
   next to it match; each goes to a `.part` name first). The backup made before a reinstall (another computer's
