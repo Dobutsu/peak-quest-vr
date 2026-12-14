@@ -47,6 +47,18 @@
 #                            AccessTools.FieldRefAccess: as in 0014, plain FieldInfo reflection instead
 #   (0017-equipped-item-trigger dropped with 2.0.0: upstream's VRHandItems.IsInHand lets the trigger use an item
 #                            equipped from a slot without the grip held, as the patch did; PeakVR#5)
+#   0020-item-duplication   items the VR hands let go of stay in the world, owned by the VR player: the master's
+#                            pickup could not destroy them, so they stayed as copies (PeakVR#7, peak-quest-vr#2), and a
+#                            client's right-hand grab took ownership first and then fell back to that pickup. Ownership
+#                            now goes back to the master before a vanilla pickup and once a released item settles, a
+#                            client's grab no longer asks for it, an item still Held for players without PeakVR (left
+#                            hand, loose right hand, live throw) is respawned as a dropped item once it settles, the
+#                            right-to-left move unequips through the RPC, and [PeakVR][Dup] log lines show each step
+#   0021-throw-sync         a right-hand throw is replaced by a new dropped item at once (it flew backwards for the PC
+#                            players, Held with no holder, until the respawn where it landed); a settled item sends
+#                            where it lies before it goes to the master, and the VR copy forgets the position it last
+#                            received (it pulled a left-hand throw back to where it was picked up); log lines for
+#                            the left hand letting go, a remote VR hand letting go and where the item ends up
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"

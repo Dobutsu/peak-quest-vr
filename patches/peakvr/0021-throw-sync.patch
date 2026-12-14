@@ -1,0 +1,293 @@
+diff --git a/src/PeakVR/VRHandItems.cs b/src/PeakVR/VRHandItems.cs
+--- a/src/PeakVR/VRHandItems.cs
++++ b/src/PeakVR/VRHandItems.cs
+@@ -1901,6 +1901,7 @@
+ 
+         VRItemUse.ClearRopeHold(item);
+         item.GetComponent<ItemPhysicsSyncer>()?.ForceSyncForFrames();
++        VRItemOwnership.Log($"left hand let go: {VRItemOwnership.Describe(item)} at {VRItemOwnership.Pos(item.transform.position)}, {velocity.magnitude:F1} m/s");
+         Log($"left released '{item.name}' at {velocity.magnitude:F1}m/s");
+     }
+ 
+@@ -1947,6 +1948,11 @@
+     private static void StepOthersHeld(Character character)
+     {
+         VRItemOwnership.Step(character);
++    }
++
++    private static bool CanRespawn(Item item)
++    {
++        return item != null && item.photonView != null && item.photonView.IsMine && ItemDatabase.TryGetItem(item.itemID, out _);
+     }
+ 
+     internal static Item RespawnForOthers(Character character, Item item)
+@@ -2107,7 +2113,6 @@
+         item.SetState(ItemState.Ground);
+         VRNetworking.SendGround(item);
+         VRItemUse.ClearRopeHold(item);
+-        VRItemOwnership.Track(item, true, "thrown live");
+ 
+         if (item.rig != null)
+         {
+@@ -2115,6 +2120,32 @@
+             item.rig.angularVelocity = Vector3.zero;
+         }
+ 
++        // A client without PeakVR never hears GroundCode: the live item stayed Held there with no holder and no gravity,
++        // drifted off with whatever velocity its hold spring had (backwards, with the throw swing of the arm) and only
++        // reappeared at the landing spot when it was respawned there. Replaced right away instead, the new item flies
++        // the same way for everyone
++        if (CanRespawn(item))
++        {
++            Vector3 from = item.transform.position;
++            Item thrown = RespawnForOthers(character, item);
++            if (thrown != null)
++            {
++                thrown.photonView.RPC("RPC_SetThrownData", RpcTarget.All, character.photonView.ViewID, charge);
++                if (!PhotonNetwork.IsMasterClient)
++                    VRItemOwnership.Track(thrown, false, $"thrown as a new item from {VRItemOwnership.Pos(from)} at {velocity.magnitude:F1} m/s");
++                else
++                    VRItemOwnership.Log($"thrown as a new item: {VRItemOwnership.Describe(thrown)} at {velocity.magnitude:F1} m/s");
++                character.refs.afflictions?.UpdateWeight();
++                Log($"threw '{thrown.name}' as a new item at {velocity.magnitude:F1}m/s charge={charge:F2}");
++                return;
++            }
++
++            VRItemOwnership.Log($"throw: the new item did not spawn ({VRItemOwnership.Describe(item)})");
++            character.refs.afflictions?.UpdateWeight();
++            return;
++        }
++
++        VRItemOwnership.Track(item, true, "thrown live (no respawn possible)");
+         item.photonView.RPC("RPC_SetThrownData", RpcTarget.All, character.photonView.ViewID, charge);
+         item.GetComponent<ItemPhysicsSyncer>()?.ForceSyncForFrames();
+ 
+diff --git a/src/PeakVR/VRItemOwnership.cs b/src/PeakVR/VRItemOwnership.cs
+--- a/src/PeakVR/VRItemOwnership.cs
++++ b/src/PeakVR/VRItemOwnership.cs
+@@ -1,4 +1,6 @@
+ using System.Collections.Generic;
++using System.Reflection;
++using HarmonyLib;
+ using Photon.Pun;
+ using UnityEngine;
+ 
+@@ -15,20 +17,41 @@
+ //   throw) stays Held on a client without PeakVR, which never hears GroundCode: its ItemPhysicsSyncer drops every
+ //   position and the item hangs where the hand was. Once such an item is out of the hands and settles, it is respawned
+ //   as a dropped item, as RespawnForOthers already did for the right-to-left move.
++// Handing a settled item to the master (0021, PeakVR left-hand throws):
++// - The others may have missed where it landed (their copy ignores positions while a remote VR hand holds it), so its
++//   resting place is sent a few times first, and only then is it handed over.
++// - Our own copy then becomes a receiver: its ItemPhysicsSyncer still had the last position we ever received for it
++//   (from before the grab, next to the player) and pulled the item back there. That data is cleared on the handover.
+ internal static class VRItemOwnership
+ {
+     private const float MinFreeTime = 0.25f;
+     private const float SettleTimeout = 1.5f;
+     private const float SettledSpeed = 0.1f;
++    private const int AnnounceFrames = 3;
++    private const float WatchTime = 3f;
++    private const float WatchDistance = 0.75f;
+ 
++    // Quest port: plain reflection, not AccessTools.FieldRefAccess
++    private static readonly FieldInfo LastReceivedField = AccessTools.Field(typeof(ItemPhysicsSyncer), "lastRecievedPosition");
++
+     private sealed class Entry
+     {
+         public Item item;
+         public bool isStuck;
+         public float freeSince = -1f;
++        public float handoverAt = -1f;
++        public Vector3 restPos;
+     }
+ 
++    private sealed class Watch
++    {
++        public Item item;
++        public Vector3 pos;
++        public float until;
++    }
++
+     private static readonly List<Entry> Entries = new List<Entry>();
++    private static readonly List<Watch> Watches = new List<Watch>();
+ 
+     // isStuck: the item is still Held for players without PeakVR
+     public static void Track(Item item, bool isStuck, string why)
+@@ -36,6 +59,7 @@
+         if (item == null || item.photonView == null)
+             return;
+ 
++        StopWatching(item);
+         foreach (Entry entry in Entries)
+         {
+             if (entry.item != item)
+@@ -43,6 +67,7 @@
+ 
+             entry.isStuck |= isStuck;
+             entry.freeSince = -1f;
++            entry.handoverAt = -1f;
+             Log($"{why}: {Describe(item)} tracked again{(entry.isStuck ? ", Held for vanilla players" : "")}");
+             return;
+         }
+@@ -53,6 +78,7 @@
+ 
+     public static void Forget(Item item)
+     {
++        StopWatching(item);
+         for (int i = Entries.Count - 1; i >= 0; i--)
+         {
+             if (Entries[i].item == item)
+@@ -83,6 +109,9 @@
+ 
+     public static void Step(Character character)
+     {
++        if (Watches.Count > 0)
++            StepWatches();
++
+         if (Entries.Count == 0)
+             return;
+ 
+@@ -113,6 +142,7 @@
+             if (VRHandItems.IsHandHeld(item) || item.itemState != ItemState.Ground)
+             {
+                 entry.freeSince = -1f;
++                entry.handoverAt = -1f;
+                 continue;
+             }
+ 
+@@ -123,23 +153,117 @@
+             bool isSettled = rig == null || rig.isKinematic || rig.IsSleeping()
+                 || rig.linearVelocity.sqrMagnitude < SettledSpeed * SettledSpeed;
+             float free = now - entry.freeSince;
+-            if (free < MinFreeTime || (!isSettled && free < SettleTimeout))
++            if (entry.handoverAt < 0f && (free < MinFreeTime || (!isSettled && free < SettleTimeout)))
+                 continue;
+ 
+-            Entries.RemoveAt(i);
+             if (entry.isStuck)
+             {
++                Entries.RemoveAt(i);
+                 Item spawned = VRHandItems.RespawnForOthers(character, item);
+                 if (spawned != null && !PhotonNetwork.IsMasterClient)
+                     Track(spawned, false, "respawned for the other players");
+                 continue;
+             }
+ 
+-            if (!PhotonNetwork.IsMasterClient && PhotonNetwork.MasterClient != null)
+-                GiveToMaster(item, "settled out of the hands");
++            if (PhotonNetwork.IsMasterClient || PhotonNetwork.MasterClient == null)
++            {
++                Entries.RemoveAt(i);
++                continue;
++            }
++
++            ItemPhysicsSyncer syncer = item.GetComponent<ItemPhysicsSyncer>();
++            if (entry.handoverAt < 0f)
++            {
++                // Where it lies, a few times, while it is still ours to send
++                entry.restPos = item.transform.position;
++                entry.handoverAt = now + AnnounceTime();
++                syncer?.ForceSyncForFrames(AnnounceFrames);
++                Log($"settled out of the hands: {Describe(item)} at {Pos(entry.restPos)}, sending where it lies before the handover");
++                continue;
++            }
++
++            if (now < entry.handoverAt)
++                continue;
++
++            Entries.RemoveAt(i);
++            string stale = "";
++            if (syncer != null)
++            {
++                Vector3? last = LastReceived(syncer);
++                if (last.HasValue && (last.Value - item.transform.position).sqrMagnitude > WatchDistance * WatchDistance)
++                    stale = $", cleared the old received position {Pos(last.Value)}"
++                        + $" ({Vector3.Distance(last.Value, item.transform.position):F1} m away)";
++                syncer.ResetRecievedData();
++            }
++
++            GiveToMaster(item, $"settled out of the hands{stale}");
++            Watches.Add(new Watch { item = item, pos = item.transform.position, until = now + WatchTime });
+         }
+     }
+ 
++    // After the handover: did the item stay where it landed for us?
++    private static void StepWatches()
++    {
++        float now = Time.time;
++        for (int i = Watches.Count - 1; i >= 0; i--)
++        {
++            Watch watch = Watches[i];
++            Item item = watch.item;
++            if (item == null || item.photonView == null || !item.gameObject.activeInHierarchy
++                || item.itemState != ItemState.Ground)
++            {
++                Watches.RemoveAt(i);
++                continue;
++            }
++
++            float moved = Vector3.Distance(item.transform.position, watch.pos);
++            if (moved > WatchDistance)
++            {
++                Watches.RemoveAt(i);
++                Log($"after the handover {Describe(item)} moved {moved:F1} m: {Pos(watch.pos)} -> {Pos(item.transform.position)}");
++                continue;
++            }
++
++            if (now >= watch.until)
++            {
++                Watches.RemoveAt(i);
++                Log($"after the handover {Describe(item)} stayed where it landed");
++            }
++        }
++    }
++
++    private static void StopWatching(Item item)
++    {
++        for (int i = Watches.Count - 1; i >= 0; i--)
++        {
++            if (Watches[i].item == item)
++                Watches.RemoveAt(i);
++        }
++    }
++
++    private static float AnnounceTime()
++    {
++        int rate = PhotonNetwork.SerializationRate;
++        return rate > 0 ? Mathf.Clamp((AnnounceFrames + 1f) / rate, 0.2f, 1f) : 0.4f;
++    }
++
++    private static Vector3? LastReceived(ItemPhysicsSyncer syncer)
++    {
++        try
++        {
++            return LastReceivedField?.GetValue(syncer) as Vector3?;
++        }
++        catch (System.Exception)
++        {
++            return null;
++        }
++    }
++
++    public static string Pos(Vector3 position)
++    {
++        return $"({position.x:F1}, {position.y:F1}, {position.z:F1})";
++    }
++
+     public static string Describe(Item item)
+     {
+         if (item == null)
+diff --git a/src/PeakVR/VRRemoteGrip.cs b/src/PeakVR/VRRemoteGrip.cs
+--- a/src/PeakVR/VRRemoteGrip.cs
++++ b/src/PeakVR/VRRemoteGrip.cs
+@@ -254,6 +254,9 @@
+     private static void Release(Character character, Hold hold, BodypartType part, bool isKept)
+     {
+         Item item = hold.Item;
++        if (item != null && character != null && character.photonView != null)
++            VRItemOwnership.Log($"VR player {character.photonView.OwnerActorNr} {(part == BodypartType.Hand_L ? "left" : "right")} hand"
++                + $" let go of {VRItemOwnership.Describe(item)} at {VRItemOwnership.Pos(item.transform.position)}{(isKept ? ", kept by the other hand" : "")}");
+         bool isCurrent = item != null && character != null && character.data != null && character.data.currentItem == item;
+ 
+         if (part == BodypartType.Hand_L)
