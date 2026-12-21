@@ -128,12 +128,16 @@ namespace PeakQuest.Steam
         }
 
         /// <summary>
-        /// How this device talks to Steam: TCP, and the session's machine id instead of the OS's (see
-        /// <see cref="SessionMachineInfo"/>)
+        /// How this device talks to Steam: WebSocket (wss :443), and the session's machine id instead of the OS's
+        /// (see <see cref="SessionMachineInfo"/>). Since 21.12.2026 Steam's CMs refuse logons over TCP
+        /// (ServiceUnavailable) and GetCMListForConnect lists only WebSocket servers; WebSocket alone, so SteamKit
+        /// never picks a TCP server from its list.
         /// </summary>
+        public const ProtocolTypes Protocol = ProtocolTypes.WebSocket;
+
         public static SteamConfiguration CreateConfiguration(string machineId) =>
             SteamConfiguration.Create(b => b
-                .WithProtocolTypes(ProtocolTypes.Tcp)
+                .WithProtocolTypes(Protocol)
                 .WithMachineInfoProvider(new SessionMachineInfo(machineId)));
 
         /// <summary>A login was saved earlier; without one the game should use the offline backend</summary>

@@ -5,7 +5,7 @@ internal static partial class Strings
 {
     public static readonly IReadOnlyDictionary<string, string> En = new Dictionary<string, string>
     {
-        ["app.subtitle"] = "Builds PEAK for Meta Quest 3 / 3S from your own copy of the game",
+        ["app.subtitle"] = "Builds one PEAK APK for Quest 3 / 3S and Pico 4 / 4 Ultra from your own game",
         ["app.version"] = "version {0}",
         ["lang.tooltip"] = "Interface language",
         ["unit.gb"] = "{0} GB",
@@ -62,12 +62,7 @@ internal static partial class Strings
 
 
         ["headset.title"] = "Headset",
-        ["headset.quest"] = "Meta Quest 3 / 3S",
-        ["headset.pico"] = "Pico 4 / 4 Ultra",
-        ["headset.picoAbout"] =
-            "The Quest build, converted for Pico by ovrport (a free tool, GPL license). Tested on Pico 4. On the first " +
-            "start the game shows \"Preparing graphics\" for about a minute while things appear one by one: Pico 4 " +
-            "hangs otherwise.",
+        ["headset.universal"] = "Meta Quest 3 / 3S and Pico 4 / 4 Ultra. The same APK on both: ovrport's loader selects the headset's VR runtime.",
         ["build.title"] = "Build",
         ["build.about"] =
             "The first build takes 2–3 hours on a fast computer and 5 or more on a slower one, plus downloads: the " +
@@ -78,6 +73,8 @@ internal static partial class Strings
         ["build.running"] = "Building… {0}",
         ["build.stopping"] = "Stopping…",
 
+        ["step.universal-setup.title"] = "Quest and Pico tools",
+        ["step.universal-setup.about"] = "Java and ovrport, which make the APK for both headsets: checked before Unity starts.",
         ["step.unity-setup.title"] = "Unity",
         ["step.unity-setup.about"] = "The engine that builds the Quest version. Installed once, about 15 GB.",
         ["step.setup.title"] = "Build tools",
@@ -94,8 +91,8 @@ internal static partial class Strings
         ["step.unity.title"] = "APK",
         ["step.unity.about"] = "Unity imports everything and builds the game for Quest. The longest step.",
 
-        ["step.pico.title"] = "Pico version",
-        ["step.pico.about"] = "ovrport converts the APK for Pico: its VR runtime and controllers. A few minutes.",
+        ["step.universal.title"] = "Quest + Pico APK",
+        ["step.universal.about"] = "ovrport adds Pico's VR runtime and controllers: one APK for both headsets. A few minutes.",
         ["stage.export.download"] = "Downloading AssetRipper",
         ["stage.export.copy"] = "Copying the game without its levels",
         ["stage.export.load"] = "Reading the game's files",
@@ -118,8 +115,11 @@ internal static partial class Strings
         ["activity.hint"] =
             "Unity can stay quiet for half an hour or longer while it compiles the game's code or packs the APK, more on a " +
             "slower computer. If Task Manager shows Unity, il2cpp or java using the CPU, it is still working.",
-        ["stage.pico.download"] = "Downloading Java and ovrport",
-        ["stage.pico.patch"] = "Converting the APK for Pico",
+        ["stage.universal.download"] = "Downloading Java and ovrport",
+        ["stage.universal-setup.java"] = "Checking Java",
+        ["stage.universal-setup.ovrport"] = "Downloading ovrport",
+        ["stage.universal-setup.openxr"] = "Downloading the OpenXR loaders",
+        ["stage.universal.patch"] = "Making the APK for Quest and Pico",
         ["stage.unity-setup.cli-download"] = "Downloading Unity's installer",
         ["stage.unity-setup.editor"] = "Downloading Unity",
         ["stage.unity-setup.editor-install"] = "Installing Unity",
@@ -409,14 +409,19 @@ internal static partial class Strings
         ["install.install"] = "Installing on the headset (a minute or two)…",
         ["install.backup"] = "Copying your saves from the headset…",
         ["install.uninstall"] = "Removing the old version…",
+        ["install.signature-notice"] = "The game on the headset was signed with another key: reinstalling it, keeping your saves and levels…",
+        ["install.levels-aside"] = "Moving the levels aside on the headset…",
+        ["install.levels-back"] = "Moving the levels back…",
         ["install.restore"] = "Putting your saves back…",
+        ["install.restore-missing"] = "Some saved files could not go back to the headset; their copy stays in the backups folder…",
         ["install.levels"] = "Copying the levels to the headset ({0}, about 2 GB each)…",
         ["install.done.title"] = "Installed on the headset",
         ["install.done.text"] =
             "Find the game on the headset in Library → Unknown Sources (the filter at the top right).",
         ["install.done.reinstalled"] =
-            "The old copy was signed by another computer, so it could not be updated in place: the game was " +
-            "reinstalled, and your saves and settings were copied back.",
+            "The old copy was signed with another key (another computer, or the Quest-only build before the APK for " +
+            "Quest and Pico), so it could not be updated in place: the game was reinstalled, your saves and settings " +
+            "were copied back and the levels kept.",
         ["install.none.title"] = "Headset not found",
         ["install.none.intro"] = "Connect the headset to this computer:",
         ["install.none.step1"] =

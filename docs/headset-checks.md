@@ -5,13 +5,42 @@ was seen) or move a failure into an issue.
 
 Older sections (before 09.11, stages 1-3 and sp24-sp86): docs/headset-checks-archive.md.
 
+## sp120r-uni (27.11): one APK for Quest and Pico (foveation off on a Pico, SpaceWarp's frame cap)
+
+Release, default XR settings (foveation and SpaceWarp features in the build), `work/build/peak-quest-v2-sp120r-uni.apk`,
+then ovrport: `work/pico/peak-pico-sp120r-uni-ovrp3.3.0.apk`. Stereo table identical to sp118r (0.1.1). New:
+patch 0019 (on a Pico, or with `<persistent>/PeakVR/no-foveation`, the OpenXR foveation feature is switched off before
+XR starts and the level stays 0) and `QuestSpaceWarp`'s Pico cadence (half the display rate, vSyncCount 0, as REPO's
+1.5.x). Pico detection: `SystemInfo.deviceModel` contains "pico".
+- [ ] Quest 3, the ovrport APK: starts, stereo right, foveation on (`[PeakVR][Foveation]` level 0.5 after 5 s),
+      SpaceWarp on, no `Pico` lines in the log
+- [ ] Quest 3, the ovrport APK with `files/PeakVR/no-foveation`: `[PeakVR][Foveation] off: PeakVR/no-foveation` and
+      `OpenXR feature FoveatedRenderingFeature off`, the game starts and looks right (the Pico's path)
+- [ ] Pico 4: starts (the 12.11 crash was the foveation feature), `[PeakVR][Foveation] off: Pico (...)`,
+      `[QuestSpaceWarp] Pico: display 72 Hz, frame rate capped to 36`, the light profile; PxrMetric FPS
+- [ ] Pico 4 Ultra: the same, the cap at the display's rate / 2 (72 Hz asked by QuestRefreshRate: 36)
+
+## sp119r-huddiag (25.11): the left hand's line to the right wrist's item slots
+
+The user's report: pointing the left controller at the right wrist's slots shows no line and picks nothing (seen on
+the 18.11 build, PeakVR 97d6f0a). The code is upstream's, unchanged by our patches; the temporary patch
+`patches/peakvr/0018-hud-pointer-diag.patch` logs `[PeakVR HUD-DIAG]` lines (scripts/quest-logs.sh) while the left
+hand is near the right wrist. sp119r-huddiag is also the first PeakVR 2.0.0 build on the headset (see sp118r below).
+- [x] the user points the left hand at the slots and presses the left trigger. **26.11: works on PeakVR 2.0.0**:
+      77 hits (`hit=PeakVR HudCollider ... onCell=True line=True`, slots 0-3), no exception; "всё отлично работает"
+      (the user). The bug was in the 18.11 build (97d6f0a) only. The log also shows why the line is off most of the
+      time: the right wrist's canvas is shown only while it faces the camera (`right=off(back-facing)`), and the
+      first-launch setup and calibration screens hold the pointer (`pointerCanvas=Initial VR Setup`) while open.
+- [x] patch 0018 removed (26.11), never committed
+
 ## sp118r (21.11): PeakVR 2.0.0 (upstream fbcac58, was 97d6f0a)
 
 Release build of branch peakvr-2.0 (`work/build/peak-quest-v2-sp118r.apk`). Upstream's 13 new commits; our patches
 rebased: 0005 (16:9 menus) and 0017 (trigger without the grip) dropped as upstream does the same now, 0014 and 0016
 extended (new `attachVel` reads, the banana peel / cloud fungus / shelf shroom fields through plain reflection).
 - [ ] the first-launch setup screen (new, `InitialSetupPrompt` in the main menu): shows, can be answered with the
-      controllers, does not come back on the next start
+      controllers, does not come back on the next start. **26.11 (sp119r-huddiag): shows and answered with the
+      controllers** ("experienced comfort preset", then VR Calibration); the next start not seen yet
 - [ ] the main menu, the settings and the pause menu at 16:9 (upstream's `VRCanvasSize` in place of our 0005): the
       settings' names not hidden behind their fields; the HUD and the loading screen the right size
 - [ ] the rescue hook from a slot fires with the right trigger without holding the grip (upstream's `IsInHand` in

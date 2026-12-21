@@ -1,13 +1,13 @@
-# PEAK VR on Quest 3, standalone
+# PEAK VR on Quest 3 and Pico 4, standalone
 
-Play [PEAK](https://store.steampowered.com/app/3527290/PEAK/) in VR on a Meta Quest 3 without a PC, and join your
+Play [PEAK](https://store.steampowered.com/app/3527290/PEAK/) in VR on a Meta Quest 3 or a Pico 4 without a PC, and join your
 friends' games on PC by room code. Their game stays vanilla, with no mods.
 
 The game is built **from your own copy of PEAK** on Steam. This repository and its releases contain no game files.
 
 Support me if you want: [ko-fi.com/dobutsu](https://ko-fi.com/dobutsu)
 
-**Status: builder 0.1.1 (PeakVR 2.0.0), for PEAK 3.1 and Quest 3 / 3S.** See [How to get it](#how-to-get-it); the plan
+**Status: builder 0.1.5 (PeakVR 2.1.0), for PEAK 3.2.0; one APK for Quest 3 / 3S and Pico 4 / 4 Ultra (Pico not tested yet).** See [How to get it](#how-to-get-it); the plan
 for the port is in [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Built on PeakVR by Andrey04o
@@ -29,7 +29,7 @@ project that PeakVR's author does not maintain or endorse. The port's changes to
 ## What works (November 2026)
 
 - VR from the main menu through the Airport to the top of the mountain: controllers, walking, climbing, PeakVR's
-  hands and interface (PeakVR 2.0.0: climbing by hand, items held and used in either hand, the backpack by hand,
+  hands and interface (PeakVR 2.1.0: climbing by hand, items held and used in either hand, the backpack by hand,
   cooking, a hand to a friend; other VR players see your hands and poses). The user's own plays run 30 minutes and more without crashes.
 - Playing with friends on vanilla PC copies: the headset logs into Steam (a STEAM page in the main menu), joins
   through Photon with a real Steam ticket, hosts or joins by invite, and voice works both ways.
@@ -50,7 +50,7 @@ Download **PeakQuestBuilder** from [Releases](../../releases/latest): the Window
 Follow the `README.txt` inside (`README-mac.txt` on a Mac). In short:
 
 1. You need Windows 10/11 (64-bit) or an Apple Silicon Mac, 16 GB RAM, about 80 GB of free disk space, PEAK on Steam,
-   a Quest 3 or 3S in developer mode with about 16 GB free and a USB cable, and a free Unity account.
+   a Quest 3 / 3S or a Pico 4 / 4 Ultra in developer mode with about 16 GB free and a USB cable, and a free Unity account.
 2. The builder finds your game (on a Mac it downloads the Windows game with SteamCMD) and downloads everything else
    itself: Unity 6.3, AssetRipper, PeakVR and Python packages, each from its original source with a pinned SHA-256.
 3. It builds the APK on your computer and converts the 208 daily levels for the headset. The first build takes 2-3
@@ -70,7 +70,7 @@ your PEAK (Steam)
   └─ HarmonyBaker ─────────► PeakVR's Harmony patches and the Android overrides baked into the assemblies
   └─ scripts/transcode_levels.py ─► the PC level bundles converted for Android (UnityPy, no Unity)
   └─ scripts/port_shader.py, unity-tools/Shaders ─► the game's shaders with stereo support (ported from your copy)
-  └─ Unity 6 (IL2CPP, OpenXR, Vulkan) ─► Android APK ─► Quest 3
+  └─ Unity 6 (IL2CPP, OpenXR, Vulkan) ─► Android APK ─► ovrport ─► Quest 3 / Pico 4
 ```
 
 - `scripts/` runs the pipeline: `export.sh`, `make-project.sh`, `build-apk.sh` (`sync-project.sh` for the quick loop),

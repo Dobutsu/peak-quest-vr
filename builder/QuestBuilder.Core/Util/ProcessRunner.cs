@@ -13,6 +13,8 @@ public sealed class ProcessSpec
     public IReadOnlyDictionary<string, string?> Environment { get; init; } = new Dictionary<string, string?>();
     /// <summary>Prefix of the output lines in the log ("[python] ..."); null: output is not logged</summary>
     public string? LogPrefix { get; init; } = "";
+    /// <summary>A file fed to the tool's standard input (adb exec-in "cat > file"); null: the input is closed at once</summary>
+    public string? StdinFile { get; init; }
 
     public override string ToString() =>
         string.Join(' ', new[] { FileName }.Concat(Arguments).Select(a => a.Contains(' ') || a.Length == 0 ? $"\"{a}\"" : a));
@@ -89,10 +91,22 @@ public static class ProcessRunner
         {
             throw new BuildException($"Could not start {Path.GetFileName(spec.FileName)}: {e.Message}", spec.ToString(), e);
         }
-        process.StandardInput.Close();  // tools that ask questions get EOF instead of waiting forever
         Running[process.Id] = process;
         process.BeginOutputReadLine();
         process.BeginErrorReadLine();
+        if (spec.StdinFile is not null)
+        {
+            try
+            {
+                await using var input = File.OpenRead(spec.StdinFile);
+                await input.CopyToAsync(process.StandardInput.BaseStream, ct);
+            }
+            catch (IOException e)
+            {
+                Log.Debug($"stdin of {Path.GetFileName(spec.FileName)}: {e.Message}");  // the tool quit early; its exit code tells
+            }
+        }
+        process.StandardInput.Close();  // tools that ask questions get EOF instead of waiting forever
         try
         {
             await process.WaitForExitAsync(ct);

@@ -12,9 +12,19 @@ same scripts and tools from its kit and must keep producing the same project.
 
 ## What differs from the REPO builder
 
-- **Quest 3 / 3S only.** A Pico build of PEAK needs its own Unity build (no foveation; no SpaceWarp on Pico 4:
-  `scripts/make-pico.sh`), so `BuilderService.PicoSupported` is false and the window hides the headset choice. The
-  pico step and ovrport stay in the code for later.
+- **One APK for Quest 3 / 3S and Pico 4 / 4 Ultra**, as REPO's builder since 1.5.0. The **universal** step runs after
+  Unity every time: ovrport (CLI 1.2.3, OpenXR loader release 3.3.0, Java 17) swaps the OpenXR loader for one that picks
+  the headset maker's runtime and adds Pico's manifest entries. Its patches are those of `scripts/make-pico.sh` without
+  `patch_replace_icon_label` (a Meta store lookup) and `patch_mark_as_debuggable` (slower on both headsets). On a Mac it
+  works on a case-sensitive disk image (Unity's APK has `res/` names differing only in case). The game does the
+  Pico-specific rest at runtime: patch 0019 switches the OpenXR foveation feature off on a Pico before XR starts (the Pico
+  4's driver crashed with it), `QuestSpaceWarp` caps the frame rate to half the display rate under SpaceWarp there.
+  `universal-setup` checks Java, ovrport and the loaders before Unity starts, so a blocked download fails in seconds,
+  not after the Unity build (REPO 91f19d5). The CLI's `--quest-only` skips both for quick tests.
+- **Signing.** ovrport signs with a key it makes once in `<workspace>/ovrport`, so later APKs install over earlier
+  ones. The first universal APK cannot replace a Quest-only one (Unity's key): the installer says so, backs up the
+  saves, moves `maps/` aside on the headset (`/sdcard/PeakVR-levels-keep`, a rename, not a 14 GB push), reinstalls and
+  moves the levels back.
 - **Levels.** Since 3.0 the 208 daily levels are seven asset bundles of ~2 GB in `PEAK_Data/StreamingAssets/maps`.
   The export leaves them out (AssetRipper reads a copy of the game without them, 1.8 GB of 16), and the **levels**
   step converts each with `scripts/transcode_levels.py` into `<workspace>/levels/Levels<A>-<B>.assetBundle` (capital
@@ -25,8 +35,9 @@ same scripts and tools from its kit and must keep producing the same project.
   at a time) and 0.5 GB per worker. Out of memory the script exits with 3, the window explains `levels-memory`.
 - **Installing** pushes the APK, then the level bundles the headset lacks to
   `/sdcard/Android/data/io.peakvr.quest/files/maps` (a bundle counts as there when its size and the `.<name>.stamp`
-  next to it match; each goes to a `.part` name first). The backup made before a reinstall (another computer's
-  signature) leaves `maps/` out; the bundles are pushed again.
+  next to it match; each goes to a `.part` name first). The backup made before a reinstall (another signature) leaves
+  `maps/` out; the bundles wait in `/sdcard/PeakVR-levels-keep` meanwhile, with their stamps, so nothing is pushed
+  again. Levels left there by an interrupted install are moved back by the next one.
 - **URP** is embedded from Unity's own built-in packages (`scripts/embed_urp.py`, patches/urp), so the project needs
   no first opening; `scripts/embed-urp.sh` does it from Library/PackageCache for our builds. Same files.
 - **The game's shaders** go into the APK after Unity's build (`scripts/apk_shaders.py`, Android SDK paths from the
@@ -68,7 +79,7 @@ BepInExPack_PEAK 5.4.75301, the NuGet packages BepInEx.BaseLib 5.4.20, BepInEx.C
 PEAKLib.UI 1.6.1, MonoDetour 0.7.9, Unity packages from packages.unity.com, Unity 6000.3.15f1 (c1aa84e375f6) through
 the Hub; on a Mac SteamCMD for the game.
 
-Tested game versions: `testedGames` in kit.json (3.1, 55f91cd1d).
+Tested game versions: `testedGames` in kit.json (3.2.0, a65c90816).
 
 ## Testing on the Mac
 

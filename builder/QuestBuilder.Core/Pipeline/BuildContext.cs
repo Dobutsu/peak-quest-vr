@@ -3,7 +3,7 @@ using PeakQuest.Builder.Setup;
 
 namespace PeakQuest.Builder.Pipeline;
 
-/// <summary>The headset the APK is for: Unity builds for Quest; for Pico the pico step converts that APK</summary>
+/// <summary>Legacy CLI option. Both values now select the universal APK</summary>
 public enum Headset { Quest, Pico }
 
 public sealed class BuildOptions
@@ -20,21 +20,30 @@ public sealed class BuildOptions
     public bool Force { get; init; }
     /// <summary>Run only these steps (ids); null: all that are not up to date</summary>
     public IReadOnlySet<string>? Only { get; init; }
+    /// <summary>Kept for old CLI invocations; no separate Pico APK is made</summary>
     public Headset Headset { get; init; } = Headset.Quest;
+    /// <summary>One APK for Quest and Pico. False only for the CLI's --quest-only test build</summary>
+    public bool Universal { get; init; } = true;
 
-    /// <summary>The APK Unity builds (for Quest)</summary>
+    /// <summary>The APK Unity builds (Quest only)</summary>
     public string ApkPath(Workspace workspace) => Path.Combine(workspace.Build, ApkName + ".apk");
 
-    /// <summary>The APK for <see cref="Headset"/>: Unity's, or the pico step's next to it (PEAK-Quest-1.0.5 -> PEAK-Pico-1.0.5)</summary>
-    public string HeadsetApkPath(Workspace workspace) => Headset == Headset.Pico
-        ? Path.Combine(workspace.Build, PicoApkName(ApkName) + ".apk")
-        : ApkPath(workspace);
+    /// <summary>The universal step's APK next to Unity's (PEAK-Quest-1.0.5 -> PEAK-VR-1.0.5)</summary>
+    public string UniversalApkPath(Workspace workspace) => Path.Combine(workspace.Build, UniversalApkName(ApkName) + ".apk");
 
-    public static string PicoApkName(string apkName) =>
-        apkName.Contains("Quest", StringComparison.Ordinal) ? apkName.Replace("Quest", "Pico", StringComparison.Ordinal) : apkName + "-pico";
+    /// <summary>The final APK, or Unity's for a Quest-only test build</summary>
+    public string FinalApkPath(Workspace workspace) => Universal ? UniversalApkPath(workspace) : ApkPath(workspace);
+
+    public static string UniversalApkName(string apkName) =>
+        apkName.Contains("Quest", StringComparison.Ordinal) ? apkName.Replace("Quest", "VR", StringComparison.Ordinal) : apkName + "-universal";
 
     /// <summary>"quest" or "pico", as state.json and the command line spell it</summary>
     public static string HeadsetId(Headset headset) => headset == Headset.Pico ? "pico" : "quest";
+
+    /// <summary>Whether an APK built for <paramref name="builtFor"/> (state.json lastApkHeadset: null = an old Quest
+    /// one, "quest", "pico" or "universal") installs on <paramref name="headset"/>; the universal one fits both</summary>
+    public static bool ApkFits(string? builtFor, Headset headset) =>
+        builtFor == "universal" || (builtFor ?? "quest") == HeadsetId(headset);
 
     public static Headset ParseHeadset(string? id) => id switch
     {
@@ -62,6 +71,8 @@ public sealed class BuildContext
     public required PythonEnv Python { get; init; }
     public required ToolLauncher Tools { get; init; }
     public required ThirdParty ThirdParty { get; init; }
+    /// <summary>Java and ovrport checked before Unity, or null for a Quest-only test build</summary>
+    public UniversalTools? UniversalTools { get; set; }
     public required BuildState State { get; init; }
     public required BuildOptions Options { get; init; }
     public required IBuildProgress Progress { get; init; }

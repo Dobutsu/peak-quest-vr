@@ -32,7 +32,7 @@ internal static class Commands
     {
         Console.WriteLine("usage: QuestBuilder.Cli build [--dev] [--workspace <dir>] [--game <dir>] [--kit <dir>] [--unity <dir>]");
         Console.WriteLine("                              [--apk-name <name>] [--development] [--profiling] [--force] [--only <steps>]");
-        Console.WriteLine("                              [--headset quest|pico]");
+        Console.WriteLine("                              [--quest-only]   (no universal step: Unity's Quest APK, for quick tests)");
         Console.WriteLine("       QuestBuilder.Cli locate");
         Console.WriteLine("       QuestBuilder.Cli unity-cli [--dev] [--workspace <dir>] [--kit <dir>] [--install]");
         return 64;
@@ -64,7 +64,7 @@ internal static class Commands
             Development = options.Has("development"),
             Profiling = options.Has("profiling"),
             Force = options.Has("force"),
-            Headset = BuildOptions.ParseHeadset(options.Get("headset")),
+            Universal = !options.Has("quest-only"),
             Only = options.Get("only")?.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet(),
             VersionName = options.Get("version-name") ?? (kit.Version == "dev" ? "0.0.0" : kit.Version),
             VersionCode = int.TryParse(options.Get("version-code"), out var code)
@@ -87,10 +87,15 @@ internal static class Commands
         };
         var progress = new ConsoleProgress();
         using var awake = SleepBlocker.Start();
+        // Java, ovrport and its OpenXR loaders first: their failing stops the build in seconds, not after Unity
+        var universalTools = buildOptions.Universal && (buildOptions.Only?.Contains("universal") ?? true)
+            ? await UniversalPreparation.EnsureAsync(workspace, kit, progress, cancel.Token)
+            : null;
         var context = await BuildSession.PrepareAsync(workspace, kit, game, unity, buildOptions, state, progress, cancel.Token);
+        context.UniversalTools = universalTools;
         await BuildPipeline.RunAsync(context, cancel.Token);
-        if (File.Exists(buildOptions.HeadsetApkPath(workspace)))
-            Console.WriteLine($"APK: {buildOptions.HeadsetApkPath(workspace)}");
+        if (File.Exists(buildOptions.FinalApkPath(workspace)))
+            Console.WriteLine($"APK: {buildOptions.FinalApkPath(workspace)}");
         return 0;
     }
 

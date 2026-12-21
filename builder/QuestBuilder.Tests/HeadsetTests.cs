@@ -5,23 +5,6 @@ namespace PeakQuest.Builder.Tests;
 public sealed class HeadsetTests
 {
     [Theory]
-    [InlineData("PEAK-Quest-1.0.5", "PEAK-Pico-1.0.5")]
-    [InlineData("peak-quest-vr", "peak-quest-vr-pico")]
-    public void PicoApk_IsNamedAfterTheQuestOne(string quest, string pico) =>
-        Assert.Equal(pico, BuildOptions.PicoApkName(quest));
-
-    [Fact]
-    public void HeadsetApk_IsUnitysForQuest()
-    {
-        var workspace = new Workspace(Path.Combine(Path.GetTempPath(), "peakquest-headset"));
-        var quest = new BuildOptions { ApkName = "PEAK-Quest-1.0.5" };
-        var pico = new BuildOptions { ApkName = "PEAK-Quest-1.0.5", Headset = Headset.Pico };
-        Assert.Equal(quest.ApkPath(workspace), quest.HeadsetApkPath(workspace));
-        Assert.Equal(quest.ApkPath(workspace), pico.ApkPath(workspace));
-        Assert.Equal(Path.Combine(workspace.Build, "PEAK-Pico-1.0.5.apk"), pico.HeadsetApkPath(workspace));
-    }
-
-    [Theory]
     [InlineData(null, Headset.Quest)]
     [InlineData("quest", Headset.Quest)]
     [InlineData("pico", Headset.Pico)]
@@ -34,14 +17,6 @@ public sealed class HeadsetTests
 
     [Fact]
     public void UnknownHeadset_IsRefused() => Assert.Throws<BuildException>(() => BuildOptions.ParseHeadset("vive"));
-
-    [Fact]
-    public void PicoStep_IsLastAndOnlyForPico()
-    {
-        Assert.Equal("pico", BuildPipeline.Steps[^1].Id);
-        Assert.DoesNotContain("pico", BuilderService.StepsFor(Headset.Quest));
-        Assert.Equal("pico", BuilderService.StepsFor(Headset.Pico)[^1]);
-    }
 
     [Fact]
     public void Kit_PinsJavaAndOvrport()

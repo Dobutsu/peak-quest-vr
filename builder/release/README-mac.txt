@@ -1,22 +1,22 @@
 PEAK Quest Builder for Mac
 ==========================
 
-[EN] Builds a standalone VR version of PEAK for Meta Quest 3 and 3S from your own copy of the game.
-[RU] Сборщик автономной VR-версии PEAK для Meta Quest 3 и 3S из вашей копии игры. (Русский текст ниже.)
+[EN] Builds a standalone VR version of PEAK for Meta Quest 3 / 3S and Pico 4 / 4 Ultra from your own copy of the game.
+[RU] Сборщик автономной VR-версии PEAK для Meta Quest 3 / 3S и Pico 4 / 4 Ultra из вашей копии игры. (Русский текст ниже.)
 
 
 ENGLISH
 -------
 
 The builder puts together PEAK with the PeakVR VR mod (by Andrey04o, https://github.com/Andrey04o/PeakVR) for Meta
-Quest 3 and 3S from your copy of the game on Steam. It all happens on your Mac; the game's files are not
+Quest 3 / 3S and Pico 4 / 4 Ultra from your copy of the game on Steam. It all happens on your Mac; the game's files are not
 sent anywhere. Source code, new versions and issues: https://github.com/Dobutsu/peak-quest-vr
 
 You need
 - A Mac with Apple Silicon (M1 or newer), macOS 12 or later, 16 GB of RAM, about 100 GB of free disk space (the game itself is 16 GB).
 - PEAK on your Steam account. It has no Mac version, so the builder downloads the Windows one with SteamCMD,
   Valve's official command-line Steam client (or finds it in CrossOver/Whisky, or you choose its folder).
-- A Meta Quest 3 or 3S in developer mode with about 16 GB free (the game and its 208 daily levels), and a USB-C
+- A Meta Quest 3 / 3S or Pico 4 / 4 Ultra in developer mode with about 16 GB free (the game and its 208 daily levels), and a USB-C
   cable.
 - A free Unity account (once).
 
@@ -51,19 +51,25 @@ Please note
   Steam's rules do not allow third-party clients; the risk for your account is small, but it is there.
 - If something goes wrong, click "Create report" and send the zip from your desktop.
 
+Pico 4 / 4 Ultra: the same APK. The builder makes the Quest version and converts it with ovrport
+(https://github.com/ovrport/app, GPL-3.0), downloading ovrport and Java 17 for that; the APK picks the headset's own
+runtime when it starts. Over a Quest-only APK from an older builder the game is reinstalled once (another signing
+key): the builder keeps your saves and the levels on the headset. Developer mode on the Pico: Settings → General →
+About, tap "Software version" 7 times, then Settings → Developer → USB debugging.
+
 
 РУССКИЙ
 -------
 
 Программа собирает PEAK с VR-модом PeakVR (автор Andrey04o, https://github.com/Andrey04o/PeakVR) для Meta Quest 3
-и 3S из вашей копии игры в Steam. Сборка идёт на вашем Mac, файлы игры никуда не отправляются.
+/ 3S и Pico 4 / 4 Ultra из вашей копии игры в Steam. Сборка идёт на вашем Mac, файлы игры никуда не отправляются.
 Исходный код, новые версии и вопросы: https://github.com/Dobutsu/peak-quest-vr
 
 Что нужно
 - Mac на Apple Silicon (M1 или новее), macOS 12 или новее, 16 ГБ памяти, около 100 ГБ свободного места (сама игра 16 ГБ).
 - PEAK на вашем аккаунте Steam. Версии для Mac у игры нет, поэтому билдер скачивает Windows-версию через
   SteamCMD, официальный консольный клиент Steam от Valve (или находит её в CrossOver/Whisky, или вы указываете папку).
-- Meta Quest 3 или 3S в режиме разработчика, на шлеме около 16 ГБ свободного места (игра и её 208 ежедневных
+- Meta Quest 3 / 3S или Pico 4 / 4 Ultra в режиме разработчика, на шлеме около 16 ГБ свободного места (игра и её 208 ежедневных
   уровней), и кабель USB-C.
 - Бесплатный аккаунт Unity (понадобится один раз).
 
@@ -97,3 +103,9 @@ Please note
 - Игра с друзьями: войдите в Steam в шлеме (главное меню → кнопка Steam). Это неофициальный клиент Steam: правила
   Steam не разрешают сторонние клиенты; риск для аккаунта небольшой, но он есть.
 - Если что-то пошло не так, нажмите «Создать отчёт» и пришлите zip с рабочего стола.
+
+Pico 4 / 4 Ultra: та же APK. Программа собирает версию для Quest и переделывает её программой ovrport
+(https://github.com/ovrport/app, GPL-3.0), для этого скачивает ovrport и Java 17; при запуске APK сам выбирает
+среду шлема. Поверх APK только для Quest от старой версии программы игра один раз переустанавливается (другой ключ
+подписи): сохранения и уровни на шлеме программа сберегает. Режим разработчика на Pico: Настройки → Общие →
+О устройстве, 7 раз нажмите «Версия ПО», затем Настройки → Разработчик → Отладка по USB.

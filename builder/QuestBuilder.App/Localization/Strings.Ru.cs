@@ -6,7 +6,7 @@ internal static partial class Strings
 {
     public static readonly IReadOnlyDictionary<string, string> Ru = new Dictionary<string, string>
     {
-        ["app.subtitle"] = "Собирает PEAK для Meta Quest 3 / 3S из вашей копии игры",
+        ["app.subtitle"] = "Собирает один APK PEAK для Quest 3 / 3S и Pico 4 / 4 Ultra из вашей копии игры",
         ["app.version"] = "версия {0}",
         ["lang.tooltip"] = "Язык интерфейса",
         ["unit.gb"] = "{0} ГБ",
@@ -65,12 +65,7 @@ internal static partial class Strings
 
 
         ["headset.title"] = "Шлем",
-        ["headset.quest"] = "Meta Quest 3 / 3S",
-        ["headset.pico"] = "Pico 4 / 4 Ultra",
-        ["headset.picoAbout"] =
-            "Версия для Quest, переделанная для Pico программой ovrport (бесплатная, лицензия GPL). Проверено на Pico 4. " +
-            "При первом запуске игра около минуты показывает «Preparing graphics», а предметы появляются по одному: " +
-            "иначе Pico 4 зависает.",
+        ["headset.universal"] = "Meta Quest 3 / 3S и Pico 4 / 4 Ultra. Один APK: загрузчик ovrport выбирает VR-среду шлема.",
         ["build.title"] = "Сборка",
         ["build.about"] =
             "Первая сборка займёт 2–3 часа на быстром компьютере и от 5 часов на медленном, плюс время на " +
@@ -80,6 +75,8 @@ internal static partial class Strings
         ["build.running"] = "Идёт сборка… {0}",
         ["build.stopping"] = "Останавливаем…",
 
+        ["step.universal-setup.title"] = "Инструменты Quest и Pico",
+        ["step.universal-setup.about"] = "Java и ovrport, которые делают APK для обоих шлемов: проверяются до запуска Unity.",
         ["step.unity-setup.title"] = "Unity",
         ["step.unity-setup.about"] = "Движок, который собирает версию для Quest. Ставится один раз, около 15 ГБ.",
         ["step.setup.title"] = "Инструменты",
@@ -96,8 +93,8 @@ internal static partial class Strings
         ["step.unity.title"] = "APK",
         ["step.unity.about"] = "Unity импортирует всё и собирает игру для Quest. Самый долгий шаг.",
 
-        ["step.pico.title"] = "Версия для Pico",
-        ["step.pico.about"] = "ovrport переделывает APK для Pico: его VR-среда и контроллеры. Несколько минут.",
+        ["step.universal.title"] = "APK для Quest и Pico",
+        ["step.universal.about"] = "ovrport добавляет VR-среду и контроллеры Pico: один APK для обоих шлемов. Несколько минут.",
         ["stage.export.download"] = "Скачиваем AssetRipper",
         ["stage.export.copy"] = "Копируем игру без уровней",
         ["stage.export.load"] = "Читаем файлы игры",
@@ -120,8 +117,11 @@ internal static partial class Strings
         ["activity.hint"] =
             "Пока Unity компилирует код игры или упаковывает APK, она может молчать полчаса и дольше, на медленном " +
             "компьютере ещё дольше. Если в диспетчере задач Unity, il2cpp или java нагружают процессор, сборка идёт.",
-        ["stage.pico.download"] = "Скачивание Java и ovrport",
-        ["stage.pico.patch"] = "Переделка APK для Pico",
+        ["stage.universal.download"] = "Скачиваем Java и ovrport",
+        ["stage.universal-setup.java"] = "Проверяем Java",
+        ["stage.universal-setup.ovrport"] = "Скачиваем ovrport",
+        ["stage.universal-setup.openxr"] = "Скачиваем загрузчики OpenXR",
+        ["stage.universal.patch"] = "Делаем APK для Quest и Pico",
         ["stage.unity-setup.cli-download"] = "Скачиваем установщик Unity",
         ["stage.unity-setup.editor"] = "Скачиваем Unity",
         ["stage.unity-setup.editor-install"] = "Устанавливаем Unity",
@@ -410,14 +410,19 @@ internal static partial class Strings
         ["install.install"] = "Устанавливаем на шлем (минуту-другую)…",
         ["install.backup"] = "Копируем сохранения со шлема…",
         ["install.uninstall"] = "Удаляем старую версию…",
+        ["install.signature-notice"] = "Игра на шлеме подписана другим ключом: переустанавливаем, сохранения и уровни остаются…",
+        ["install.levels-aside"] = "Переносим уровни на шлеме в сторону…",
+        ["install.levels-back"] = "Возвращаем уровни на место…",
         ["install.restore"] = "Возвращаем сохранения на шлем…",
+        ["install.restore-missing"] = "Часть файлов сохранений не удалось вернуть на шлем, их копия осталась в папке backups…",
         ["install.levels"] = "Копируем уровни на шлем ({0}, примерно по 2 ГБ)…",
         ["install.done.title"] = "Игра установлена на шлем",
         ["install.done.text"] =
             "В шлеме она в библиотеке: Library → фильтр справа вверху → Unknown Sources («Неизвестные источники»).",
         ["install.done.reinstalled"] =
-            "Старая копия была подписана на другом компьютере, поэтому обновить её поверх не получилось: игру " +
-            "переустановили, а сохранения и настройки перенесли обратно.",
+            "Старая копия была подписана другим ключом (другой компьютер или сборка только для Quest до общей APK " +
+            "для Quest и Pico), поэтому обновить её поверх не получилось: игру переустановили, сохранения и " +
+            "настройки перенесли обратно, уровни сохранили.",
         ["install.none.title"] = "Шлем не найден",
         ["install.none.intro"] = "Подключите шлем к компьютеру:",
         ["install.none.step1"] =

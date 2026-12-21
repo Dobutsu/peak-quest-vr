@@ -1,22 +1,22 @@
 PEAK Quest Builder
 ==================
 
-[EN] Builds a standalone VR version of PEAK for Meta Quest 3 and 3S from your own copy of the game.
-[RU] Сборщик автономной VR-версии PEAK для Meta Quest 3 и 3S из вашей копии игры. (Русский текст ниже.)
+[EN] Builds a standalone VR version of PEAK for Meta Quest 3 / 3S and Pico 4 / 4 Ultra from your own copy of the game.
+[RU] Сборщик автономной VR-версии PEAK для Meta Quest 3 / 3S и Pico 4 / 4 Ultra из вашей копии игры. (Русский текст ниже.)
 
 
 ENGLISH
 -------
 
 The builder puts together PEAK with the PeakVR VR mod (by Andrey04o, https://github.com/Andrey04o/PeakVR) for Meta
-Quest 3 and 3S from your copy of the game on Steam. It all happens on your computer; the game's files are not sent
+Quest 3 / 3S and Pico 4 / 4 Ultra from your copy of the game on Steam. It all happens on your computer; the game's files are not sent
 anywhere.
 Source code, new versions and issues: https://github.com/Dobutsu/peak-quest-vr
 
 You need
 - Windows 10 or 11 (64-bit), 16 GB of RAM, about 80 GB of free disk space.
 - PEAK from Steam, updated to the latest version (the one your friends play).
-- A Meta Quest 3 or 3S in developer mode with about 16 GB free (the game and its 208 daily levels), and a USB cable.
+- A Meta Quest 3 / 3S or Pico 4 / 4 Ultra in developer mode with about 16 GB free (the game and its 208 daily levels), and a USB cable.
 - A free Unity account (once).
 
 How to build
@@ -54,18 +54,24 @@ mode. It needs a free developer organization on developers.meta.com.
 If the headset does not show up over USB, install the Oculus ADB Drivers:
 https://developers.meta.com/horizon/downloads/package/oculus-adb-drivers/
 
+Pico 4 / 4 Ultra: the same APK. The builder makes the Quest version and converts it with ovrport
+(https://github.com/ovrport/app, GPL-3.0), downloading ovrport and Java 17 for that; the APK picks the headset's own
+runtime when it starts. Over a Quest-only APK from an older builder the game is reinstalled once (another signing
+key): the builder keeps your saves and the levels on the headset. Developer mode on the Pico: Settings → General →
+About, tap "Software version" 7 times, then Settings → Developer → USB debugging.
+
 
 РУССКИЙ
 -------
 
 Программа собирает PEAK с VR-модом PeakVR (автор Andrey04o, https://github.com/Andrey04o/PeakVR) для Meta Quest 3
-и 3S из вашей копии игры в Steam. Сборка идёт на вашем компьютере, файлы игры никуда не отправляются.
+/ 3S и Pico 4 / 4 Ultra из вашей копии игры в Steam. Сборка идёт на вашем компьютере, файлы игры никуда не отправляются.
 Исходный код, новые версии и вопросы: https://github.com/Dobutsu/peak-quest-vr
 
 Что нужно
 - Windows 10 или 11 (64-бит), 16 ГБ памяти, около 80 ГБ свободного места на диске.
 - PEAK из Steam, обновлённая до последней версии (как у друзей).
-- Meta Quest 3 или 3S в режиме разработчика, на шлеме около 16 ГБ свободного места (игра и её 208 ежедневных
+- Meta Quest 3 / 3S или Pico 4 / 4 Ultra в режиме разработчика, на шлеме около 16 ГБ свободного места (игра и её 208 ежедневных
   уровней), и USB-кабель.
 - Бесплатный аккаунт Unity (понадобится один раз).
 
@@ -102,3 +108,9 @@ https://developers.meta.com/horizon/downloads/package/oculus-adb-drivers/
 разработчика. Для него нужна бесплатная организация разработчика на developers.meta.com.
 Если шлем не виден по USB, установите Oculus ADB Drivers:
 https://developers.meta.com/horizon/downloads/package/oculus-adb-drivers/
+
+Pico 4 / 4 Ultra: та же APK. Программа собирает версию для Quest и переделывает её программой ovrport
+(https://github.com/ovrport/app, GPL-3.0), для этого скачивает ovrport и Java 17; при запуске APK сам выбирает
+среду шлема. Поверх APK только для Quest от старой версии программы игра один раз переустанавливается (другой ключ
+подписи): сохранения и уровни на шлеме программа сберегает. Режим разработчика на Pico: Настройки → Общие →
+О устройстве, 7 раз нажмите «Версия ПО», затем Настройки → Разработчик → Отладка по USB.

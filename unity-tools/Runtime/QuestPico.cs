@@ -55,11 +55,11 @@ namespace PeakQuest
             SceneManager.sceneLoaded += (_, _) => instance.offlinePressed = false;
         }
 
-        private static bool IsPico => SystemInfo.deviceModel.IndexOf("pico", StringComparison.OrdinalIgnoreCase) >= 0;
+        public static bool IsPico => SystemInfo.deviceModel.IndexOf("pico", StringComparison.OrdinalIgnoreCase) >= 0;
 
         /// <summary>A Pico 4 / 4 Pro (XR2 Gen 1, Adreno 650); a Pico 4 Ultra has an Adreno 740, the Quest 3's class,
         /// and keeps the Quest's settings. Any other Pico GPU gets the light profile too</summary>
-        private static bool IsUltra => SystemInfo.graphicsDeviceName.Contains("740");
+        public static bool IsUltra => SystemInfo.graphicsDeviceName.Contains("740");
 
         private static void ApplyProfile()
         {

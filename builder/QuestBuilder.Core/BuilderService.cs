@@ -57,10 +57,9 @@ public sealed record BuilderStatus(
 /// </summary>
 public sealed class BuilderService
 {
-    /// <summary>Steps as the window lists them: Unity installation, Python, then the pipeline's steps</summary>
-    public static IReadOnlyList<string> StepsFor(Headset headset) => headset == Headset.Pico
-        ? ["unity-setup", "setup", "export", "bake", "levels", "project", "unity", "pico"]
-        : ["unity-setup", "setup", "export", "bake", "levels", "project", "unity"];
+    /// <summary>Universal tools first, so a failed download does not cost an hour of Unity</summary>
+    public static IReadOnlyList<string> Steps { get; } =
+        [UniversalPreparation.StepId, "unity-setup", "setup", "export", "bake", "levels", "project", "unity", "universal"];
 
     /// <summary>A first build: export ~2 GB (plus a 2 GB copy of the game while it runs), the project with Unity's Library
     /// ~28 GB, the levels 14 GB, Gradle, APKs and tools</summary>
@@ -165,12 +164,9 @@ public sealed class BuilderService
         settings.Save();
     }
 
-    /// <summary>The headset the builder builds for (kept in the workspace's state; Quest unless the player chose Pico)</summary>
-    /// <summary>Pico builds of PEAK need their own Unity build (no foveation; no SpaceWarp on Pico 4: scripts/make-pico.sh),
-    /// which the builder does not make yet: Quest only until then</summary>
-    public const bool PicoSupported = false;
+    /// <summary>Legacy state. The GUI offers one universal APK for both headset families</summary>
 
-    public Headset Headset => PicoSupported ? BuildOptions.ParseHeadset(State.Headset) : Headset.Quest;
+    public Headset Headset => BuildOptions.ParseHeadset(State.Headset);
 
     public void SetHeadset(Headset headset)
     {
@@ -187,7 +183,7 @@ public sealed class BuilderService
     };
 
     /// <summary>The APK for the chosen headset</summary>
-    public string ApkPath => Options.HeadsetApkPath(Workspace);
+    public string ApkPath => Options.FinalApkPath(Workspace);
 
     public BuilderStatus GetStatus()
     {
@@ -195,8 +191,8 @@ public sealed class BuilderService
         var pending = Game is null ? BuildPipeline.Steps.Select(s => s.Id).ToList() : PendingSteps(Game);
         var freshProject = !Directory.Exists(Workspace.Library);
         var needed = (freshProject ? FirstBuildBytes : RebuildBytes);
-        // An APK of an earlier version still installs, but only one for the chosen headset
-        var lastFits = (State.LastApkHeadset ?? "quest") == BuildOptions.HeadsetId(Headset);
+        // An APK of an earlier version still installs, but only one for the chosen headset (a universal one fits any)
+        var lastFits = BuildOptions.ApkFits(State.LastApkHeadset, Headset);
         var apk = File.Exists(ApkPath) ? ApkPath : lastFits && State.LastApk is { } last && File.Exists(last) ? last : null;
         return new BuilderStatus(
             Game?.Path,
@@ -283,7 +279,11 @@ public sealed class BuilderService
             throw new OperationCanceledException();
 
         using var awake = SleepBlocker.Start();
-        // Unity installs (Hub CLI) while AssetRipper exports, the patches are baked and the levels converted
+        // Check the small universal tools before Unity can spend an hour building the APK
+        var universalTools = Options.Universal
+            ? await UniversalPreparation.EnsureAsync(Workspace, Kit, progress, ct)
+            : null;
+        // Unity installs while AssetRipper exports, the patches are baked and the levels converted
         using var unityCancel = CancellationTokenSource.CreateLinkedTokenSource(ct);
         var unityTask = EnsureUnityAsync(unityCancel.Token);
         // A failed Unity installation ends the build at once, not after the export and the bake it runs beside
@@ -295,6 +295,7 @@ public sealed class BuilderService
         {
             context = await BuildSession.PrepareAsync(Workspace, Kit, game, null, Options, State, progress,
                 prepareCancel.Token);
+            context.UniversalTools = universalTools;
             await BuildPipeline.RunAsync(context, prepareCancel.Token, until: "levels");
         }
         catch (OperationCanceledException) when (unityTask.IsFaulted && !ct.IsCancellationRequested)
@@ -331,7 +332,7 @@ public sealed class BuilderService
             await EnsureLicenseAsync(afterFailure: true, ct);
             await BuildPipeline.RunAsync(context, ct);
         }
-        return Options.HeadsetApkPath(Workspace);
+        return Options.FinalApkPath(Workspace);
     }
 
     private async Task AskConsentAsync(bool unityNeeded, CancellationToken ct)

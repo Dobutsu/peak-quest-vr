@@ -105,6 +105,17 @@ namespace PeakQuest
             Debug.Log($"[QuestRefreshRate] request {hz} Hz: {(XrResult)result}, {Describe()}");
         }
 
+        /// <summary>The display's rate now (0: no session or no extension)</summary>
+        public static float Current
+        {
+            get
+            {
+                if (get == null || session == 0 || get(session, out var hz) != 0)
+                    return 0f;
+                return hz;
+            }
+        }
+
         /// <summary>The current rate and the ones the display offers</summary>
         public static void Log() => Debug.Log($"[QuestRefreshRate] {Describe()}");
 

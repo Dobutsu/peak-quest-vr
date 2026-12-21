@@ -4,7 +4,7 @@
         xmlns:vm="using:PeakQuest.Builder.App.ViewModels"
         x:Class="PeakQuest.Builder.App.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Title="PEAK Quest Builder"
+        Title="PEAK VR Builder"
         Icon="/Assets/app.ico"
         Width="920" Height="720" MinWidth="720" MinHeight="560"
         WindowStartupLocation="CenterScreen">
@@ -196,15 +196,11 @@
                     </Grid>
                 </Border>
 
-                <!-- Headset: Quest only until the builder makes Pico builds (BuilderService.PicoSupported) -->
-                <Border Classes="card" IsVisible="False">
+                <!-- One APK: ovrport's loader chooses Meta's or Pico's runtime -->
+                <Border Classes="card">
                     <StackPanel Spacing="6">
                         <TextBlock Text="{l:Tr headset.title}" Classes="heading" />
-                        <StackPanel Orientation="Horizontal" Spacing="18" IsEnabled="{Binding IsIdle}">
-                            <RadioButton GroupName="headset" Content="{l:Tr headset.quest}" IsChecked="{Binding IsQuest}" />
-                            <RadioButton GroupName="headset" Content="{l:Tr headset.pico}" IsChecked="{Binding IsPico}" />
-                        </StackPanel>
-                        <TextBlock Text="{l:Tr headset.picoAbout}" Classes="dim" IsVisible="{Binding IsPico}" />
+                        <TextBlock Text="{l:Tr headset.universal}" Classes="dim" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
 

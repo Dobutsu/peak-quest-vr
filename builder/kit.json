@@ -142,8 +142,8 @@
   },
   "testedGames": [
     {
-      "name": "3.1 (55f91cd1d)",
-      "assemblyCSharp": "a3643f11dc444d86491270b224c0a0caf9126a10b26731feb97fc85ad1d82038"
+      "name": "3.2.0 (a65c90816)",
+      "assemblyCSharp": "c1335179372694dcbbfaa36438faab06c78507cdc101232bddd38f3b05caff6b"
     }
   ]
 }

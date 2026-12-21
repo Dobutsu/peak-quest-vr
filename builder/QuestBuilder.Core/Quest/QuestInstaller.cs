@@ -6,7 +6,9 @@ public enum InstallOutcome { Installed, ReinstalledWithData }
 /// Installs the APK on the headset over USB, then the level bundles (files/maps, ~14 GB). An APK signed by another
 /// computer (Android's debug keys differ per machine) cannot replace the installed one; then the game's data (saves,
 /// PeakVR settings, Steam login) is copied to the computer, the old app removed, the new one installed and the data
-/// put back. The level bundles are not part of that copy: they are pushed again from the workspace.
+/// put back. That happens once when a player moves from a Quest-only APK (Unity's key) to the universal one (ovrport's
+/// key). The level bundles are not part of that copy: they are moved aside on the headset's own storage (a rename, not
+/// a 14 GB push) before the app is removed, and moved back after.
 /// </summary>
 public static class QuestInstaller
 {
@@ -14,11 +16,16 @@ public static class QuestInstaller
     public const string DataDir = "/sdcard/Android/data/" + Package + "/files";
     /// <summary>Where the game's MapBundleService looks on the headset (PlatformOverrides.MapBundleRoot)</summary>
     public const string MapsDir = DataDir + "/maps";
+    /// <summary>Where the level bundles wait while the app is removed and installed again (outside Android/data, which
+    /// Android deletes with the app; the same storage, so mv is a rename)</summary>
+    public const string LevelsAside = "/sdcard/PeakVR-levels-keep";
 
     public static async Task<InstallOutcome> InstallAsync(Adb adb, AdbDevice device, string apk,
         IReadOnlyList<string> levels, string backupRoot, IProgress<string>? status, CancellationToken ct)
     {
         var outcome = await InstallApkAsync(adb, device, apk, backupRoot, status, ct);
+        // Also after an install that stopped half way last time: the levels are still aside then
+        await LevelsBackAsync(adb, device, status, ct);
         await PushLevelsAsync(adb, device, levels, status, ct);
         return outcome;
     }
@@ -100,6 +107,7 @@ public static class QuestInstaller
 
         if (output.Contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE") || output.Contains("signatures do not match"))
         {
+            status?.Report("signature-notice");
             await ReinstallKeepingDataAsync(adb, device, apk, backupRoot, status, ct);
             return InstallOutcome.ReinstalledWithData;
         }
@@ -180,6 +188,7 @@ public static class QuestInstaller
         IProgress<string>? status, CancellationToken ct)
     {
         var (backup, hasData) = await BackupDataAsync(adb, device, backupRoot, status, ct);
+        await LevelsAsideAsync(adb, device, status, ct);
 
         status?.Report("uninstall");
         await adb.RunAsync(device.Serial, ["uninstall", Package], ct);
@@ -192,14 +201,93 @@ public static class QuestInstaller
         if (hasData)
         {
             status?.Report("restore");
-            await adb.ShellAsync(device.Serial, $"mkdir -p {DataDir}", ct);
-            // adb pull put the folder itself into the backup: push its content back
-            var restore = await adb.RunAsync(device.Serial, ["push", Path.Combine(backup, "files") + "/.", DataDir], ct);
-            if (restore.ExitCode != 0)
-                throw new BuildException($"The game is installed, but its data could not be put back; it is saved in {backup}",
-                    restore.TailText) { Code = "quest-restore" };
-            // Pushed files belong to the shell user; the game must be able to replace them when it saves
-            await adb.ShellAsync(device.Serial, $"chmod -R 777 {DataDir}", ct);
+            var missing = await RestoreDataAsync(adb, device, Path.Combine(backup, "files"), ct);
+            if (missing.Count > 0)
+            {
+                // Not fatal: the game runs and makes these again; the copy stays on the computer
+                Log.Warn($"{missing.Count} file(s) could not be put back on the headset, they stay in {backup}: " +
+                    string.Join(", ", missing));
+                status?.Report("restore-missing");
+            }
         }
+    }
+
+    /// <summary>
+    /// Puts the backed-up data (<paramref name="local"/> = the pulled files/ folder) back into <see cref="DataDir"/>.
+    /// After a fresh install, one adb push of the whole folder fails on Quest ("remote secure_mkdirs failed: Operation not
+    /// permitted", "remote fchown failed": about a third of the files, 21.12.2026), so: every folder is made through the
+    /// shell first, files go one by one (Steam login and settings first), and a file push refuses is written with
+    /// adb exec-in "cat > file" and its size checked. Returns the files that could still not be written.
+    /// </summary>
+    public static async Task<List<string>> RestoreDataAsync(Adb adb, AdbDevice device, string local, CancellationToken ct)
+    {
+        string Remote(string relative) => DataDir + "/" + relative.Replace('\\', '/');
+        var dirs = Directory.EnumerateDirectories(local, "*", SearchOption.AllDirectories)
+            .Select(d => Path.GetRelativePath(local, d)).OrderBy(d => d, StringComparer.Ordinal).ToList();
+        var files = Directory.EnumerateFiles(local, "*", SearchOption.AllDirectories)
+            .Select(f => Path.GetRelativePath(local, f))
+            .OrderBy(RestoreOrder).ThenBy(f => f, StringComparer.Ordinal).ToList();
+
+        await adb.ShellAsync(device.Serial, $"mkdir -p {Quote(DataDir)}", ct);
+        foreach (var chunk in dirs.Chunk(40))
+            await adb.ShellAsync(device.Serial, "mkdir -p " + string.Join(' ', chunk.Select(d => Quote(Remote(d)))), ct);
+
+        var missing = new List<string>();
+        foreach (var file in files)
+        {
+            var source = Path.Combine(local, file);
+            var target = Remote(file);
+            var push = await adb.RunAsync(device.Serial, ["push", source, target], ct);
+            if (push.ExitCode == 0)
+                continue;
+            Log.Info($"push refused {file}, writing it through exec-in: {push.TailText}");
+            var write = await adb.ExecInAsync(device.Serial, $"cat > {Quote(target)}", source, ct);
+            var size = (await adb.ShellAsync(device.Serial, $"stat -c %s {Quote(target)} 2>/dev/null", ct)).Trim();
+            if (write.ExitCode != 0 || size != new FileInfo(source).Length.ToString())
+                missing.Add(file);
+        }
+        // Pushed files belong to the shell user; the game must be able to replace them when it saves. The app's folders
+        // are setgid with the ext_data_rw group, which adb (shell) is in, so what the game makes later stays readable for
+        // the next backup; folders made by the shell lack both (REPO port, seen 2026-11-26)
+        await adb.ShellAsync(device.Serial,
+            $"chgrp -R ext_data_rw {Quote(DataDir)}; chmod -R 777 {Quote(DataDir)}; find {Quote(DataDir)} -type d -exec chmod 2777 {{}} +", ct);
+        return missing;
+    }
+
+    /// <summary>The Steam login and the settings go back first: without them the player has to log in again</summary>
+    private static int RestoreOrder(string relative)
+    {
+        var path = relative.Replace('\\', '/');
+        if (path == "steam-session.json")
+            return 0;
+        if (path.EndsWith(".cfg", StringComparison.OrdinalIgnoreCase) || path.Contains("/config/", StringComparison.Ordinal) ||
+            path.StartsWith("PeakVR/", StringComparison.Ordinal) && path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+            return 1;
+        return 2;
+    }
+
+    /// <summary>A path as one word for the headset's shell</summary>
+    private static string Quote(string path) => "'" + path.Replace("'", "'\\''") + "'";
+
+    /// <summary>Moves the level bundles out of the app's folder before Android deletes it. Bundles already aside from an
+    /// interrupted run stay there (the app's folder has none then)</summary>
+    private static async Task LevelsAsideAsync(Adb adb, AdbDevice device, IProgress<string>? status, CancellationToken ct)
+    {
+        status?.Report("levels-aside");
+        await adb.ShellAsync(device.Serial,
+            $"if [ -d {MapsDir} ]; then rm -rf {LevelsAside} && mv {MapsDir} {LevelsAside}; fi; [ -d {LevelsAside} ] && echo kept", ct);
+    }
+
+    /// <summary>Puts set-aside level bundles back (with their stamps, so PushLevelsAsync skips them); nothing to do
+    /// when there are none</summary>
+    private static async Task LevelsBackAsync(Adb adb, AdbDevice device, IProgress<string>? status, CancellationToken ct)
+    {
+        if (!(await adb.ShellAsync(device.Serial, $"[ -d {LevelsAside} ] && echo kept", ct)).Contains("kept", StringComparison.Ordinal))
+            return;
+        status?.Report("levels-back");
+        var back = await adb.ShellAsync(device.Serial,
+            $"mkdir -p {DataDir} && rm -rf {MapsDir} && mv {LevelsAside} {MapsDir} && chmod -R 777 {MapsDir} && echo back", ct);
+        if (!back.Contains("back", StringComparison.Ordinal))
+            Log.Info($"levels left in {LevelsAside}, they will be pushed again: {back}");
     }
 }

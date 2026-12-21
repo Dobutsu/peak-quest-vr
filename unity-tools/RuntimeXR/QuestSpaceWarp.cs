@@ -77,6 +77,7 @@ namespace PeakQuest
             if (Time.unscaledTime < nextSettingPoll)
                 return;
             nextSettingPoll = Time.unscaledTime + 1f;
+            KeepCadence();
             if (!settingLooked)
             {
                 const System.Reflection.BindingFlags all = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Instance |
@@ -126,6 +127,7 @@ namespace PeakQuest
             }
             var ok = SpaceWarpFeature.SetSpaceWarp(on);
             On = on && ok;
+            ConfigureCadence(On);
             // Off: the passes back as they were (they draw only while motion vectors are asked for anyway)
             Passes(!On || ObjectMotionVectors);
             if (!hooked)
@@ -136,6 +138,57 @@ namespace PeakQuest
                 UnityEngine.Rendering.RenderPipelineManager.endCameraRendering += (_, camera) => MeasureHistory(camera);
             }
             Debug.Log($"[QuestSpaceWarp] {(on ? "on" : "off")}: {(ok ? "ok" : "refused")}");
+        }
+
+        // ---- The frame rate under SpaceWarp on a Pico ----
+        // The Quest's runtime halves the game's frame rate by itself while SpaceWarp is on (xrWaitFrame paces to two
+        // display frames). Pico's does not: with XR_FB_space_warp on (the REPO port's Pico 4, OS 5.9.9, 25.11, REPO VR
+        // docs/pico.md) Unity went on rendering at the display rate, the synthesized frames wasted. On a Pico the frame
+        // rate is capped to half the display rate (72 Hz: 36, 90 Hz: 45; QuestRefreshRate asks for 72) with the vSync
+        // count 0; SpaceWarp off puts back the vSync count and frame rate cap from before. Checked once a second: the
+        // display rate may change (the system menu), and the game's settings may set the cap again
+        private static (int vSync, int targetFrameRate)? beforeCadence;
+        private static int cadenceCap;
+
+        private static void ConfigureCadence(bool spaceWarpOn)
+        {
+            if (!QuestPico.IsPico)
+                return;
+            if (spaceWarpOn)
+            {
+                beforeCadence ??= (QualitySettings.vSyncCount, Application.targetFrameRate);
+                var hz = QuestRefreshRate.Current;
+                var known = hz >= 50f;
+                cadenceCap = Mathf.RoundToInt((known ? hz : 72f) / 2f);
+                QualitySettings.vSyncCount = 0;
+                Application.targetFrameRate = cadenceCap;
+                Debug.Log($"[QuestSpaceWarp] Pico{(QuestPico.IsUltra ? " 4 Ultra" : "")}: display " +
+                          $"{(known ? hz.ToString("0.#") + " Hz" : "rate unknown, 72 Hz taken")}, frame rate capped to {cadenceCap}, vSyncCount 0");
+            }
+            else if (beforeCadence is { } before)
+            {
+                beforeCadence = null;
+                cadenceCap = 0;
+                QualitySettings.vSyncCount = before.vSync;
+                Application.targetFrameRate = before.targetFrameRate;
+                Debug.Log($"[QuestSpaceWarp] Pico: vSyncCount {before.vSync}, frame rate cap {before.targetFrameRate} as before SpaceWarp");
+            }
+        }
+
+        private static void KeepCadence()
+        {
+            if (!On || cadenceCap == 0)
+                return;
+            var hz = QuestRefreshRate.Current;
+            if (hz >= 50f && Mathf.RoundToInt(hz / 2f) != cadenceCap)
+                ConfigureCadence(true);
+            else if (Application.targetFrameRate != cadenceCap || QualitySettings.vSyncCount != 0)
+            {
+                Debug.Log($"[QuestSpaceWarp] Pico: the frame rate cap was set to {Application.targetFrameRate} " +
+                          $"(vSyncCount {QualitySettings.vSyncCount}), back to {cadenceCap}");
+                QualitySettings.vSyncCount = 0;
+                Application.targetFrameRate = cadenceCap;
+            }
         }
 
         /// <summary>The XRMotionVectors pass of every loaded material on or off (Material.SetShaderPassEnabled): off,
@@ -198,6 +251,8 @@ namespace PeakQuest
             if (feature != null)
                 Debug.Log($"[QuestSpaceWarp] motion vector NDC {(feature.useRightHandedNDC ? "right" : "left")}-handed");
             var space = Head() != null ? Head().transform.parent : null;
+            if (cadenceCap > 0)
+                Debug.Log($"[QuestSpaceWarp] Pico frame rate cap {cadenceCap} (target {Application.targetFrameRate}, vSyncCount {QualitySettings.vSyncCount}, display {QuestRefreshRate.Current:0.#} Hz)");
             Debug.Log($"[QuestSpaceWarp] {(On ? "on" : "off")}, object motion vectors {(ObjectMotionVectors ? "on" : "off")}, app space pose {(AppSpacePose ? "handed over" : "identity")}, extension " +
                       $"{OpenXRRuntime.IsExtensionEnabled(SpaceWarpFeature.k_OpenXRRequestedExtensions)}, app space " +
                       $"{(space != null ? space.name + " at " + space.position.ToString("F2") : "none (identity)")}");

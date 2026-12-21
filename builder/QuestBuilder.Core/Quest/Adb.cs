@@ -46,6 +46,17 @@ public sealed partial class Adb
             LogPrefix = "[adb] ",
         }, ct: ct);
 
+    /// <summary>adb exec-in: runs <paramref name="command"/> on the device with <paramref name="localFile"/> as its input
+    /// (raw, no pty), e.g. "cat > '/sdcard/x'" to write a file where adb push cannot</summary>
+    public Task<ProcessResult> ExecInAsync(string serial, string command, string localFile, CancellationToken ct = default) =>
+        ProcessRunner.RunAsync(new ProcessSpec
+        {
+            FileName = Executable,
+            Arguments = ["-s", serial, "exec-in", command],
+            LogPrefix = "[adb] ",
+            StdinFile = localFile,
+        }, ct: ct);
+
     public async Task<string> ShellAsync(string serial, string command, CancellationToken ct = default)
     {
         var result = await RunAsync(serial, ["shell", command], ct);

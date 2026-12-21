@@ -56,7 +56,7 @@ public sealed partial class MainViewModel : ObservableObject, IBuildProgress
             settings.WorkspacePath = options.Workspace;
         Loc.Instance.SetLanguage(options.Language ?? settings.Language ?? "en"); // English unless the player chose Russian
         Loc.Instance.LanguageChanged += OnLanguageChanged;
-        Steps = new ObservableCollection<StepViewModel>(BuilderService.StepsFor(Headset.Quest).Select(id => new StepViewModel(id)));
+        Steps = new ObservableCollection<StepViewModel>(BuilderService.Steps.Select(id => new StepViewModel(id)));
         clock = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         clock.Tick += (_, _) => OnTick();
         clock.Start();
@@ -74,27 +74,6 @@ public sealed partial class MainViewModel : ObservableObject, IBuildProgress
         {
             if (value)
                 SetLanguage("ru");
-        }
-    }
-
-    /// <summary>The headset choice (Quest unless the player picks Pico); see <see cref="SetHeadsetAsync"/></summary>
-    public bool IsQuest
-    {
-        get => service?.Headset != Headset.Pico;
-        set
-        {
-            if (value)
-                _ = SetHeadsetAsync(Headset.Quest);
-        }
-    }
-
-    public bool IsPico
-    {
-        get => service?.Headset == Headset.Pico;
-        set
-        {
-            if (value)
-                _ = SetHeadsetAsync(Headset.Pico);
         }
     }
 
@@ -143,7 +122,7 @@ public sealed partial class MainViewModel : ObservableObject, IBuildProgress
             service = new BuilderService(settings, view.Prompts, this);
             var kit = options.KitDir;
             await Task.Run(() => service.Initialize(kit));
-            ShowHeadset();
+            ShowSteps();
             IsReady = true;
         }
         catch (Exception e)
@@ -212,22 +191,10 @@ public sealed partial class MainViewModel : ObservableObject, IBuildProgress
         }
     }
 
-    private async Task SetHeadsetAsync(Headset headset)
+    /// <summary>The one build pipeline, with its tools checked before Unity starts</summary>
+    private void ShowSteps()
     {
-        if (service is null || IsBusy || service.Headset == headset)
-            return;
-        service.SetHeadset(headset);
-        ShowHeadset();
-        ShowSuccess = false;
-        await RefreshAsync();
-    }
-
-    /// <summary>The choice and the steps that go with it (Pico has one more)</summary>
-    private void ShowHeadset()
-    {
-        OnPropertyChanged(nameof(IsQuest));
-        OnPropertyChanged(nameof(IsPico));
-        var ids = BuilderService.StepsFor(service?.Headset ?? Headset.Quest);
+        var ids = BuilderService.Steps;
         if (Steps.Select(s => s.Id).SequenceEqual(ids))
             return;
         Steps.Clear();
@@ -405,7 +372,7 @@ public sealed partial class MainViewModel : ObservableObject, IBuildProgress
             BusyText = null;
             if (ready.Count > 0)
                 return ready.Count == 1 ? ready[0] : await view.PickDeviceAsync(ready);
-            if (!await view.ShowInstallHelpAsync(unauthorized: devices.Any(d => d.Unauthorized), pico: IsPico))
+            if (!await view.ShowInstallHelpAsync(unauthorized: devices.Any(d => d.Unauthorized), pico: devices.Any(d => d.IsPico)))
                 return null;
         }
     }
